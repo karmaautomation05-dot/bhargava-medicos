@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhargava MEDICOS | Pharmacy Staff Portal (Admin)</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medical: {
+              navy: '#071B34',
+              royal: '#1E3A8A',
+              gold: '#D4A95F',
+              goldDark: '#B8860B',
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+              text: '#0F172A',
+              muted: '#64748B',
+              emerald: '#059669',
+              danger: '#DC2626'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            'luxury': '0 10px 40px -10px rgba(7, 27, 52, 0.12), 0 2px 10px -2px rgba(7, 27, 52, 0.05)',
+            'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .gradient-header {
+      background: linear-gradient(135deg, #071B34 0%, #0F2E59 60%, #1E3A8A 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- ========================================== -->
+  <!-- 1. LOGIN SCREEN (SHOWN WHEN NOT LOGGED IN) -->
+  <!-- ========================================== -->
+  <div id="loginScreen" class="flex-1 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-luxury border border-slate-200 overflow-hidden">
+      
+      <!-- Top Banner with Zoomed Logo -->
+      <div class="gradient-header text-white p-7 text-center relative">
+        <div class="h-16 sm:h-20 px-4 py-2 mx-auto rounded-2xl bg-white shadow-xl mb-4 flex items-center justify-center w-fit border border-white/25">
+          <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-12 sm:max-h-16 object-contain transform hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&auto=format&fit=crop&q=60';">
+        </div>
+        <h2 class="text-2xl font-serif font-bold">Bhargava <span class="text-medical-gold">MEDICOS</span></h2>
+        <p class="text-xs text-white/70 mt-1">Pharmacy Staff & Excel Upload Portal</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-4">
+        
+        <div id="loginErrorMsg" class="hidden p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-medium">
+          Invalid User ID or Password. Please try again.
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Pharmacy Staff User ID</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="usernameInput" required placeholder="User ID (e.g. admin)" 
+                   class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="passwordInput" required placeholder="••••••••" 
+                   class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-medical-navy hover:bg-blue-950 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
+          <i data-lucide="log-in" class="w-4 h-4 text-medical-gold"></i>
+          <span>Login to Pharmacy Portal</span>
+        </button>
+
+        <div class="text-center pt-3 border-t border-slate-100">
+          <a href="/" class="text-xs text-medical-royal hover:underline font-semibold flex items-center justify-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Back to Public Patient View</span>
+          </a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. ADMIN DASHBOARD (BROADER VIEWPORT & REDUCED MARGINS) -->
+  <!-- ========================================== -->
+  <div id="adminDashboard" class="hidden flex-1 flex flex-col">
+    
+    <!-- Top Admin Header -->
+    <header class="gradient-header text-white border-b border-white/10 sticky top-0 z-40 shadow-luxury">
+      <div class="max-w-[1400px] w-full mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
+        
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3.5">
+          <!-- Zoomed Header Logo Container -->
+          <div class="h-14 sm:h-16 px-3 py-1.5 rounded-2xl bg-white shadow-lg border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-12 sm:max-h-14 object-contain transform hover:scale-105 transition-transform">
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-serif font-bold text-white">Bhargava <span class="text-medical-gold">MEDICOS</span></h1>
+              <span class="bg-red-500/20 text-red-300 text-[10px] font-bold px-2 py-0.5 rounded border border-red-500/30">
+                Staff Admin
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-white/70">Weekly Excel Upload & Internal Pricing Manager</p>
+          </div>
+        </div>
+
+        <!-- User Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-start lg:justify-end">
+          <div class="text-right hidden sm:block">
+            <div id="adminUserDisplay" class="text-xs font-bold text-white">Pharmacist Gaurav Bhargava</div>
+            <div class="text-[10px] text-emerald-400">● Session Active</div>
+          </div>
+          
+          <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/15 transition-colors flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-medical-gold"></i>
+            <span>View Patient Portal</span>
+          </a>
+
+          <button onclick="handleLogout()" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Admin Body -->
+    <main class="max-w-[1400px] w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-5">
+
+      <!-- EXCEL UPLOAD ZONE (PHARMACY EXCLUSIVE) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold shrink-0">
+              <i data-lucide="upload" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-slate-900 text-base sm:text-lg">Upload Weekly Pharmacy Excel Sheet</h3>
+              <p class="text-xs text-slate-500">Upload new medicine stock with Cost Prices & Selling Prices for the week</p>
+            </div>
+          </div>
+
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 w-fit">
+            Protected Pharmacy Uploader
+          </span>
+        </div>
+
+        <!-- Dropzone -->
+        <div id="adminDropzone" 
+             class="border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all">
+          <input type="file" id="adminExcelInput" accept=".xlsx, .xls, .csv" class="hidden">
+          <div class="flex flex-col items-center justify-center gap-2.5">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="text-base font-bold text-slate-800">
+                Click to Browse or Drag & Drop Weekly Spreadsheet
+              </p>
+              <p class="text-xs text-slate-500 mt-1">
+                Reads: <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Medicine Name</code>, 
+                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Cost Price</code>, 
+                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Selling Price</code>, 
+                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Quantity</code>, 
+                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Batch</code>
+              </p>
+            </div>
+            <button type="button" onclick="document.getElementById('adminExcelInput').click()" 
+                    class="bg-medical-royal hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow transition-colors flex items-center gap-1.5 mt-1">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Select Excel File (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Notification -->
+        <div id="uploadResultBanner" class="hidden items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+            <span id="uploadResultText">Successfully synced weekly inventory!</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FINANCIAL SUMMARY KPI CARDS (RESPONSIVE GRID) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Total Medicines -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Medicines</span>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="adminKpiTotal" class="text-2xl font-bold text-slate-900">0</span>
+            <span class="text-xs text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">In Stock</span>
+          </div>
+        </div>
+
+        <!-- Total Cost Price -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Cost Price (CP)</span>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="adminKpiCost" class="text-xl sm:text-2xl font-bold text-blue-900">₹0</span>
+            <span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-semibold">Purchase</span>
+          </div>
+        </div>
+
+        <!-- Total Selling Value -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Selling Value (SP)</span>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="adminKpiSell" class="text-xl sm:text-2xl font-bold text-emerald-700">₹0</span>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">Sales/MRP</span>
+          </div>
+        </div>
+
+        <!-- Profit Margin -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Est. Profit Margin</span>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="adminKpiMargin" class="text-xl sm:text-2xl font-bold text-medical-goldDark">0%</span>
+            <span id="adminKpiProfit" class="text-[11px] font-bold text-emerald-600">+₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL INTERNAL MEDICINE COST & SELL PRICE TABLE -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+        
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/50">
+          <!-- Search -->
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="adminSearchInput" placeholder="Search medicine, batch, salt..." 
+                   class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="downloadAdminExcel()" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span>Export Full Financial Excel</span>
+            </button>
+            <button onclick="window.print()" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar max-h-[520px]">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[700px]">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Item & Category</th>
+                <th class="py-3 px-3">Batch & Expiry</th>
+                <th class="py-3 px-3 text-center">Stock Qty</th>
+                <th class="py-3 px-3 text-right text-blue-900 bg-blue-50/50">Cost Price (CP)</th>
+                <th class="py-3 px-3 text-right text-emerald-900 bg-emerald-50/50">Selling Price (SP)</th>
+                <th class="py-3 px-3 text-right text-amber-900">Profit Margin</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+          <span id="adminShowingCount">Loading...</span>
+          <span class="text-slate-400 text-[11px]">Strictly confidential to pharmacy management</span>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: AUTH & EXCEL UPLOAD LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    let adminMedicines = [];
+    let currentAuthToken = localStorage.getItem('bmtc_admin_token') || null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      checkAuthStatus();
+      setupAdminDropzone();
+
+      document.getElementById('adminSearchInput').addEventListener('input', renderAdminTable);
+    });
+
+    // Check if session token is still valid
+    async function checkAuthStatus() {
+      if (!currentAuthToken) {
+        showLoginScreen();
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/check-auth', {
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          showDashboard(data.displayName || data.username);
+          loadAdminInventory();
+        } else {
+          showLoginScreen();
+        }
+      } catch (e) {
+        showLoginScreen();
+      }
+    }
+
+    function showLoginScreen() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      localStorage.removeItem('bmtc_admin_token');
+      currentAuthToken = null;
+    }
+
+    function showDashboard(userName) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      document.getElementById('adminUserDisplay').textContent = userName || 'Staff User';
+      lucide.createIcons();
+    }
+
+    // Handle Login
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('usernameInput').value.trim();
+      const password = document.getElementById('passwordInput').value.trim();
+      const errorElem = document.getElementById('loginErrorMsg');
+
+      errorElem.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentAuthToken = data.token;
+          localStorage.setItem('bmtc_admin_token', currentAuthToken);
+          showDashboard(data.user.displayName);
+          loadAdminInventory();
+        } else {
+          errorElem.textContent = data.error || 'Invalid credentials.';
+          errorElem.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorElem.textContent = 'Server connection error.';
+        errorElem.classList.remove('hidden');
+      }
+    }
+
+    // Handle Logout
+    async function handleLogout() {
+      try {
+        await fetch('/api/logout', { method: 'POST' });
+      } catch (e) {}
+      showLoginScreen();
+    }
+
+    // Load Admin Inventory with Cost & Sell Rates
+    async function loadAdminInventory() {
+      try {
+        const res = await fetch('/api/admin/inventory', {
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = data.medicines || [];
+          renderAdminTable();
+          updateAdminKPIs();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Render Admin Table
+    function renderAdminTable() {
+      const q = document.getElementById('adminSearchInput').value.toLowerCase().trim();
+      const filtered = adminMedicines.filter(m => 
+        (m.name && m.name.toLowerCase().includes(q)) || 
+        (m.batch && m.batch.toLowerCase().includes(q)) ||
+        (m.category && m.category.toLowerCase().includes(q))
+      );
+
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-12 text-center text-slate-400">
+              No medicines found matching "${q}".
+            </td>
+          </tr>
+        `;
+        document.getElementById('adminShowingCount').textContent = `Showing 0 of ${adminMedicines.length} medicines`;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const costVal = parseFloat(m.cost) || 0;
+        const sellVal = parseFloat(m.sell) || 0;
+        const profit = sellVal - costVal;
+        const marginPct = costVal > 0 ? ((profit / costVal) * 100).toFixed(1) : '0.0';
+
+        let marginClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (marginPct < 10) marginClass = 'bg-red-50 text-red-700 border-red-200';
+        else if (marginPct < 25) marginClass = 'bg-amber-50 text-amber-700 border-amber-200';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 border-b border-slate-100';
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${m.name}</div>
+            <div class="text-[10px] text-slate-500 font-semibold">${m.category || 'General'} · #${m.id}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-mono text-xs font-semibold text-slate-800">${m.batch || '-'}</div>
+            <div class="text-[11px] text-slate-400">${m.expiry || '-'}</div>
+          </td>
+          <td class="py-3 px-3 text-center font-bold text-slate-800">${m.qty}</td>
+          <td class="py-3 px-3 text-right bg-blue-50/20 font-bold text-blue-900">₹${costVal.toFixed(2)}</td>
+          <td class="py-3 px-3 text-right bg-emerald-50/20 font-bold text-emerald-800">₹${sellVal.toFixed(2)}</td>
+          <td class="py-3 px-3 text-right">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${marginClass}">+${marginPct}%</span>
+            <div class="text-[10px] text-slate-500 font-semibold mt-0.5">₹${profit.toFixed(2)} / unit</div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('adminShowingCount').textContent = `Showing ${filtered.length} of ${adminMedicines.length} medicines`;
+    }
+
+    // Update KPI Summary
+    function updateAdminKPIs() {
+      let totalCostSum = 0;
+      let totalSellSum = 0;
+
+      adminMedicines.forEach(m => {
+        const qty = parseInt(m.qty) || 0;
+        const cost = parseFloat(m.cost) || 0;
+        const sell = parseFloat(m.sell) || 0;
+
+        totalCostSum += (cost * qty);
+        totalSellSum += (sell * qty);
+      });
+
+      const grossProfitSum = totalSellSum - totalCostSum;
+      const avgMarginPct = totalCostSum > 0 ? ((grossProfitSum / totalCostSum) * 100).toFixed(1) : 0;
+
+      document.getElementById('adminKpiTotal').textContent = adminMedicines.length.toLocaleString();
+      document.getElementById('adminKpiCost').textContent = '₹' + Math.round(totalCostSum).toLocaleString('en-IN');
+      document.getElementById('adminKpiSell').textContent = '₹' + Math.round(totalSellSum).toLocaleString('en-IN');
+      document.getElementById('adminKpiMargin').textContent = avgMarginPct + '%';
+      document.getElementById('adminKpiProfit').textContent = '+₹' + Math.round(grossProfitSum).toLocaleString('en-IN');
+    }
+
+    // Setup Drag and Drop Uploader
+    function setupAdminDropzone() {
+      const dropzone = document.getElementById('adminDropzone');
+      const fileInput = document.getElementById('adminExcelInput');
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+        if (e.dataTransfer.files.length) {
+          uploadWeeklyExcel(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          uploadWeeklyExcel(e.target.files[0]);
+        }
+      });
+    }
+
+    async function uploadWeeklyExcel(file) {
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('excelFile', file);
+
+      const banner = document.getElementById('uploadResultBanner');
+      const bannerText = document.getElementById('uploadResultText');
+
+      banner.classList.remove('hidden');
+      bannerText.textContent = `Uploading and parsing ${file.name}...`;
+
+      try {
+        const res = await fetch('/api/upload-excel', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = data.medicines;
+          renderAdminTable();
+          updateAdminKPIs();
+
+          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
+          bannerText.textContent = `✅ Successfully uploaded ${file.name} (${data.count} medicines synced with patient view)`;
+        } else {
+          banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+          bannerText.textContent = `❌ Upload failed: ${data.error}`;
+        }
+      } catch (err) {
+        banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+        bannerText.textContent = '❌ Server connection error during upload.';
+      }
+    }
+
+    function downloadAdminExcel() {
+      window.location.href = `/api/admin/export-excel?token=${currentAuthToken}`;
+    }
+  </script>
+</body>
+</html>

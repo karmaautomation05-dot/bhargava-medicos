@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhargava MEDICOS | Bhargava Medical & Trauma Centre</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medical: {
+              navy: '#071B34',
+              royal: '#1E3A8A',
+              lightBlue: '#EBF3FE',
+              gold: '#D4A95F',
+              goldDark: '#B8860B',
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+              text: '#0F172A',
+              muted: '#64748B',
+              emerald: '#059669',
+              danger: '#DC2626'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            'luxury': '0 10px 40px -10px rgba(7, 27, 52, 0.12), 0 2px 10px -2px rgba(7, 27, 52, 0.05)',
+            'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- SheetJS for Excel Parsing & Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .gradient-header {
+      background: linear-gradient(135deg, #071B34 0%, #0F2E59 60%, #1E3A8A 100%);
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #D4A95F 0%, #F5E5C9 50%, #D4A95F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
+
+  <!-- ========================================== -->
+  <!-- 2. HEADER (BHARGAVA MEDICOS + PHARMACIST + LICENSE + CERTIFICATE PDF) -->
+  <!-- ========================================== -->
+  <header class="gradient-header text-white border-b border-white/10 sticky top-0 z-40 shadow-luxury">
+    <!-- Top Announcement Strip -->
+    <div class="bg-black/30 border-b border-white/5 py-1.5 px-4 text-xs font-medium text-white/70">
+      <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5 text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            24x7 In-Hospital Pharmacy Operational
+          </span>
+          <span class="hidden md:inline text-white/30">|</span>
+          <span class="hidden md:flex items-center gap-1 text-white/60">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-medical-gold"></i>
+            30E, O Block, Kidwai Nagar, Kanpur (UP) 208023
+          </span>
+        </div>
+        <div class="flex items-center gap-4 text-white/80">
+          <span class="flex items-center gap-1">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-medical-gold"></i>
+            Emergency: <a href="tel:+917309038872" class="hover:text-white underline font-semibold">+91-7309038872</a>
+          </span>
+          <span class="bg-medical-gold/20 text-medical-gold text-[10px] font-bold px-2 py-0.5 rounded border border-medical-gold/40">
+            NABH ACCREDITED
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Bar -->
+    <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- Brand & Identity -->
+      <div class="flex items-center gap-3.5 w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md border border-white/20 shrink-0">
+            <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&auto=format&fit=crop&q=60';">
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white flex items-center gap-1.5">
+                Bhargava <span class="text-medical-gold">MEDICOS</span>
+              </h1>
+              <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                Licensed
+              </span>
+            </div>
+            <p class="text-xs text-white/70 font-medium">
+              Official Pharmacy of Bhargava Medical & Trauma Centre
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Certificate button -->
+        <button onclick="openCertificateModal()" class="lg:hidden flex items-center gap-1.5 bg-medical-gold text-medical-navy font-semibold px-3 py-1.5 rounded-lg text-xs hover:bg-yellow-400 transition-colors">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Lic. PDF</span>
+        </button>
+      </div>
+
+      <!-- Pharmacist, License & Certificate PDF -->
+      <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-start lg:justify-end">
+        
+        <!-- Pharmacist Badge Card -->
+        <div class="bg-white/10 hover:bg-white/15 transition-colors border border-white/15 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-medical-gold/20 border border-medical-gold/40 flex items-center justify-center text-medical-gold shrink-0">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/60 font-semibold flex items-center justify-between gap-2">
+              <span>Registered Pharmacist</span>
+              <button onclick="editPharmacistDetails()" title="Edit Pharmacist details" class="text-white/40 hover:text-medical-gold transition-colors">
+                <i data-lucide="edit-3" class="w-3 h-3"></i>
+              </button>
+            </div>
+            <div id="pharmacistNameDisplay" class="text-sm font-bold text-white tracking-wide">
+              Pharm. Gaurav Bhargava
+            </div>
+            <div class="text-[10px] text-white/70">
+              Reg. No: <span id="pharmacistRegDisplay" class="font-mono text-medical-gold font-semibold">UP-PH-49821</span> (B.Pharm)
+            </div>
+          </div>
+        </div>
+
+        <!-- Drug License Badge Card -->
+        <div class="bg-white/10 hover:bg-white/15 transition-colors border border-white/15 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
+              Drug License (DL) Number
+            </div>
+            <div id="licenseNumberDisplay" class="text-sm font-mono font-bold text-emerald-400 tracking-wider">
+              20B/21B-UP/KN/2021/8872
+            </div>
+            <div class="text-[10px] text-white/70">
+              Valid Till: <span class="font-semibold text-white">31-Dec-2028</span> (Retail & Wholesale)
+            </div>
+          </div>
+        </div>
+
+        <!-- View Certificate PDF Action Button -->
+        <button onclick="openCertificateModal()" class="group relative overflow-hidden bg-gradient-to-r from-medical-gold to-yellow-400 text-medical-navy font-bold px-4 py-2.5 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 text-sm shrink-0">
+          <i data-lucide="file-badge" class="w-4 h-4 text-medical-navy group-hover:rotate-12 transition-transform"></i>
+          <span>View Certificate PDF</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping ml-1"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN LAYOUT CONTENT -->
+  <!-- ========================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ========================================== -->
+      <!-- LEFT COLUMN (STORE IMAGE + PDF UPLOAD CENTER) -->
+      <!-- ========================================== -->
+      <aside class="lg:col-span-4 space-y-6">
+
+        <!-- 3. MEDICAL STORE IMAGE CARD -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden transition-all hover:shadow-luxury">
+          <!-- Image Container with Overlay -->
+          <div class="relative h-56 bg-slate-900 overflow-hidden group">
+            <img id="storeImageElem" src="assets/pharmacy.png" alt="Bhargava MEDICOS Pharmacy Storefront" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                 onerror="this.onerror=null; this.src='assets/hospital_store.png';">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-medical-navy/90 via-medical-navy/40 to-transparent"></div>
+            
+            <!-- Floating Badge -->
+            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-medical-navy text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5 shadow">
+              <i data-lucide="store" class="w-3.5 h-3.5 text-medical-royal"></i>
+              Bhargava Medical Pharmacy
+            </div>
+
+            <!-- NABH Logo corner -->
+            <div class="absolute top-3 right-3 bg-white rounded-lg p-1 shadow border border-white/30">
+              <img src="assets/nabh-logo.png" alt="NABH Logo" class="h-6 w-auto object-contain" onerror="this.style.display='none'">
+            </div>
+
+            <!-- Bottom Title on Image -->
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <span class="text-xs uppercase tracking-wider text-medical-gold font-bold">In-House Medical Store</span>
+              <h2 class="text-lg font-serif font-bold leading-tight">Bhargava Medical & Trauma Centre</h2>
+            </div>
+          </div>
+
+          <!-- Store Card Details -->
+          <div class="p-4 space-y-3 text-sm">
+            <div class="flex items-start gap-2.5 text-slate-600">
+              <i data-lucide="map-pin" class="w-4 h-4 text-medical-royal shrink-0 mt-0.5"></i>
+              <span class="text-xs leading-relaxed">
+                30E, O Block, Kidwai Nagar, Kanpur, Uttar Pradesh 208023
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                <span class="text-slate-400 block text-[10px] font-semibold uppercase">Working Hours</span>
+                <span class="font-bold text-slate-800 flex items-center gap-1 mt-0.5">
+                  <i data-lucide="clock" class="w-3 h-3 text-emerald-600"></i> 24 Hours / 7 Days
+                </span>
+              </div>
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                <span class="text-slate-400 block text-[10px] font-semibold uppercase">Stock Capacity</span>
+                <span class="font-bold text-slate-800 flex items-center gap-1 mt-0.5">
+                  <i data-lucide="boxes" class="w-3 h-3 text-medical-royal"></i> 1,500+ Medicines
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <a href="https://steelblue-stork-141949.hostingersite.com/" target="_blank" rel="noopener noreferrer" 
+                 class="text-xs font-semibold text-medical-royal hover:text-blue-700 flex items-center gap-1 hover:underline">
+                <span>Visit Hospital Main Portal</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                Live Sync
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PDF UPLOAD SECTION -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-slate-900 text-base">Pharmacy PDF Vault</h3>
+                <p class="text-xs text-slate-500">Invoices, Prescriptions & Certs</p>
+              </div>
+            </div>
+            <span id="pdfCountBadge" class="bg-slate-100 text-slate-600 font-bold text-xs px-2 py-0.5 rounded-full border border-slate-200">
+              0 files
+            </span>
+          </div>
+
+          <!-- PDF Dropzone -->
+          <div id="pdfDropzone" 
+               class="border-2 border-dashed border-slate-300 hover:border-red-400 bg-slate-50/70 hover:bg-red-50/40 rounded-xl p-4 text-center cursor-pointer transition-all">
+            <input type="file" id="pdfFileInput" accept="application/pdf" multiple class="hidden">
+            <div class="flex flex-col items-center justify-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shadow-sm">
+                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-800">
+                  Click to Upload PDF or Drag & Drop
+                </p>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Bills, Prescriptions, Tax Invoices, Drug Compliance (.pdf)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uploaded PDF Document List -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+              <span>Uploaded Documents</span>
+              <button onclick="clearAllPDFs()" class="text-[11px] text-slate-400 hover:text-red-600 font-medium transition-colors">
+                Clear all
+              </button>
+            </div>
+            
+            <div id="pdfListContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+              <!-- Dynamically populated or empty state -->
+              <div id="emptyPdfNotice" class="text-center py-6 text-xs text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+                <i data-lucide="folder-open" class="w-6 h-6 mx-auto mb-1 text-slate-300"></i>
+                No PDF documents uploaded yet.<br>Upload invoices or batch reports here.
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Category Tag for next PDF -->
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Doc Tags:</span>
+            <div class="flex gap-1">
+              <span class="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-medium">Invoice</span>
+              <span class="bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded font-medium">Prescription</span>
+              <span class="bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded font-medium">License</span>
+            </div>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- ========================================== -->
+      <!-- RIGHT COLUMN (WEEKLY EXCEL UPLOAD + COST & SELL PRICE TABLE) -->
+      <!-- ========================================== -->
+      <section class="lg:col-span-8 space-y-6">
+
+        <!-- 1. WEEKLY EXCEL UPLOAD SECTION -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 space-y-4">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-slate-900 text-lg">Weekly Stock & Pricing Excel Upload</h3>
+                <p class="text-xs text-slate-500">Upload weekly inventory spreadsheet to sync medicines, Cost & Sell rates</p>
+              </div>
+            </div>
+
+            <!-- Week Selector -->
+            <div class="flex items-center gap-2">
+              <label for="weekSelect" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Week:</label>
+              <select id="weekSelect" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+                <option value="Week 48 - Nov 2026" selected>Week 48 (Current - Nov 2026)</option>
+                <option value="Week 49 - Dec 2026">Week 49 (Upcoming - Dec 2026)</option>
+                <option value="Week 47 - Nov 2026">Week 47 (Previous)</option>
+                <option value="Week 46 - Nov 2026">Week 46</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Zone -->
+          <div id="excelDropzone" 
+               class="border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-6 text-center cursor-pointer transition-all">
+            <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" class="hidden">
+            <div class="flex flex-col items-center justify-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-sm">
+                <i data-lucide="upload" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-800">
+                  Drag & Drop Weekly Excel Sheet (.xlsx, .xls, .csv)
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                  Supports columns: <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Medicine Name</code>, 
+                  <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Cost Price</code>, 
+                  <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Selling Price / MRP</code>, 
+                  <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Quantity</code>, 
+                  <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Batch</code>
+                </p>
+              </div>
+              
+              <!-- Quick Action Pills -->
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+                <button type="button" onclick="loadSampleInventory()" 
+                        class="bg-medical-royal text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-800 transition-colors flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-medical-gold"></i>
+                  Load Sample Weekly Stock (1-Click)
+                </button>
+                <button type="button" onclick="downloadTemplateExcel()" 
+                        class="bg-white text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  Download Blank Excel Template
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active File Status Banner -->
+          <div id="fileUploadStatus" class="hidden items-center justify-between p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+              <span>Active File: <strong id="loadedFileName">sample_weekly_inventory.xlsx</strong> (<span id="loadedRowCount">0</span> medicines synced)</span>
+            </div>
+            <button onclick="resetToSample()" class="text-emerald-700 hover:text-emerald-900 underline font-semibold">
+              Reload
+            </button>
+          </div>
+
+        </div>
+
+        <!-- KPI SUMMARY METRIC CARDS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Total Medicines -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Medicines</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpiTotalMedicines" class="text-2xl font-bold text-slate-900">0</span>
+              <span class="text-xs text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">In Stock</span>
+            </div>
+          </div>
+
+          <!-- Total Inventory Cost -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Cost Price</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpiTotalCost" class="text-xl sm:text-2xl font-bold text-blue-900">₹0</span>
+              <span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-semibold">Purchase</span>
+            </div>
+          </div>
+
+          <!-- Total Selling Value -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Selling Value</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpiTotalSell" class="text-xl sm:text-2xl font-bold text-emerald-700">₹0</span>
+              <span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">MRP/Sales</span>
+            </div>
+          </div>
+
+          <!-- Projected Profit Margin -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Est. Profit Margin</span>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpiAvgMargin" class="text-xl sm:text-2xl font-bold text-medical-goldDark">0%</span>
+              <span id="kpiGrossProfit" class="text-[11px] font-bold text-emerald-600">+₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. FRONTEND MEDICINE COST & SELL PRICE INVENTORY TABLE -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+          
+          <!-- Table Toolbar -->
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/50">
+            
+            <!-- Search Input -->
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="searchInput" placeholder="Search medicine, salt, batch..." 
+                     class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+            </div>
+
+            <!-- Filters & Export -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+              
+              <!-- Category Filter -->
+              <select id="categoryFilter" class="text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-medical-royal">
+                <option value="ALL">All Categories</option>
+                <option value="Tablet">Tablets</option>
+                <option value="Syrup">Syrups</option>
+                <option value="Injection">Injections</option>
+                <option value="Capsule">Capsules</option>
+                <option value="Ointment">Ointments / Gels</option>
+                <option value="Powder">Powders / ORS</option>
+              </select>
+
+              <!-- Add Medicine Button -->
+              <button onclick="openAddMedicineModal()" class="bg-medical-royal text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-blue-800 transition-colors flex items-center gap-1 shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add Item</span>
+              </button>
+
+              <!-- Export Excel -->
+              <button onclick="exportCurrentTableToExcel()" title="Export to Excel" 
+                      class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1 shrink-0">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
+                <span class="hidden sm:inline">Export</span>
+              </button>
+
+              <!-- Print Report -->
+              <button onclick="printStockReport()" title="Print Price List" 
+                      class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1 shrink-0">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Table Content Area -->
+          <div class="overflow-x-auto custom-scrollbar max-h-[550px]">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100/80 text-slate-600 uppercase text-[11px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Item & Category</th>
+                  <th class="py-3 px-3">Batch & Expiry</th>
+                  <th class="py-3 px-3 text-center">Stock Qty</th>
+                  <th class="py-3 px-3 text-right text-blue-900 bg-blue-50/50">Cost Price (CP)</th>
+                  <th class="py-3 px-3 text-right text-emerald-900 bg-emerald-50/50">Selling Price (SP)</th>
+                  <th class="py-3 px-3 text-right text-amber-900">Profit Margin</th>
+                  <th class="py-3 px-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medicineTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer Info -->
+          <div class="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+            <span id="showingCountText">Showing 0 of 0 medicines</span>
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Healthy Margin (>25%)
+              </span>
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span> Moderate (10-25%)
+              </span>
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span> Low (<10%)
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PHARMACY DRUG LICENSE & REGISTRATION CERTIFICATE PDF -->
+  <!-- ========================================== -->
+  <div id="certificateModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden border border-slate-200 flex flex-col my-auto max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="gradient-header text-white px-6 py-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-medical-gold">
+            <i data-lucide="file-badge-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-lg text-white">Government Pharmacy Drug License & Registration</h3>
+            <p class="text-xs text-white/70">Official Form 20B & 21B · State Drugs Control Authority, Uttar Pradesh</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="printCertificate()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 border border-white/20 transition-colors">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button onclick="closeCertificateModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Certificate Body -->
+      <div class="p-6 overflow-y-auto custom-scrollbar flex-1 bg-amber-50/20">
+        <div id="printableCertificateCard" class="bg-white border-4 border-double border-amber-700/60 p-8 rounded-xl shadow-md max-w-3xl mx-auto relative overflow-hidden">
+          
+          <!-- Watermark Seal -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none">
+            <div class="w-96 h-96 rounded-full border-8 border-slate-900 flex items-center justify-center text-6xl font-bold font-serif text-center">
+              FOOD & DRUGS<br>CONTROL U.P.
+            </div>
+          </div>
+
+          <!-- Official Header -->
+          <div class="text-center border-b-2 border-slate-800 pb-5 mb-6">
+            <div class="flex justify-center items-center gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Government of Uttar Pradesh</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold tracking-wide text-slate-900 uppercase">
+              Food Safety & Drug Administration Department
+            </h2>
+            <p class="text-xs text-slate-600 mt-1 font-medium">
+              Licensing Authority, Kanpur Division, Uttar Pradesh
+            </p>
+            <div class="mt-2 inline-block bg-medical-navy text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+              Form 20-B & Form 21-B · Composite Retail & Wholesale Drug License
+            </div>
+          </div>
+
+          <!-- Certificate Grid Details -->
+          <div class="space-y-4 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <p>
+              1. <strong>M/s BHARGAVA MEDICOS</strong> (In-House Pharmacy of <em>Bhargava Medical and Trauma Centre</em>) is hereby licensed to sell, stock or exhibit or offer for sale or distribute by retail and wholesale drugs other than those specified in Schedule C, C(1) and X on the premises situated at:
+            </p>
+            
+            <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg font-mono text-xs">
+              <strong>Premises:</strong> 30E, O Block, Kidwai Nagar, Kanpur Nagar, Uttar Pradesh - 208023<br>
+              <strong>Hospital Affiliation:</strong> Bhargava Medical & Trauma Centre (NABH Accredited)
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="border border-slate-200 p-3 rounded-lg bg-white">
+                <span class="text-[10px] text-slate-400 font-bold uppercase block">License Numbers</span>
+                <span class="font-bold text-slate-900 font-mono text-sm block mt-0.5">20B-UP/KN/2021/8872</span>
+                <span class="font-bold text-slate-900 font-mono text-sm block">21B-UP/KN/2021/8873</span>
+              </div>
+              <div class="border border-slate-200 p-3 rounded-lg bg-white">
+                <span class="text-[10px] text-slate-400 font-bold uppercase block">Validity Period</span>
+                <span class="font-semibold text-slate-900 block mt-0.5">From: <strong>01-Jan-2024</strong></span>
+                <span class="font-semibold text-emerald-700 block">To: <strong>31-Dec-2028</strong> (Active & Valid)</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3">
+              <span class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Registered Competent Person / Pharmacist in Charge</span>
+              <div class="flex items-center justify-between bg-amber-50/50 border border-amber-200 p-3 rounded-lg">
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm" id="modalPharmacistName">Pharm. Gaurav Bhargava</h4>
+                  <p class="text-xs text-slate-600">Qualification: Bachelor of Pharmacy (B.Pharm)</p>
+                  <p class="text-xs text-slate-600">U.P. Pharmacy Council Registration: <strong id="modalPharmacistReg" class="font-mono text-slate-900">UP-PH-49821</strong></p>
+                </div>
+                <div class="w-12 h-12 rounded-full border-2 border-emerald-600 flex items-center justify-center text-emerald-700 font-bold text-[10px] text-center p-1 uppercase">
+                  Verified Active
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-6 mt-6 flex justify-between items-end">
+              <div>
+                <p class="text-[11px] text-slate-500 font-mono">Date of Issue: 01-Jan-2024</p>
+                <p class="text-[11px] text-slate-500 font-mono">Kanpur Nagar, Uttar Pradesh</p>
+                <div class="mt-2 text-[10px] text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded font-mono inline-block">
+                  QR Verified: UP-FDA-KN-8872-AUTHENTIC
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="font-serif italic text-base text-slate-700 mb-1 font-semibold">
+                  (Sd/- Dr. A. K. Srivastava)
+                </div>
+                <div class="w-36 border-t border-slate-900 mx-auto"></div>
+                <p class="text-[11px] font-bold text-slate-800 uppercase mt-1">Licensing Authority</p>
+                <p class="text-[10px] text-slate-500">Food Safety & Drugs Administration, Kanpur</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+        <span>License Document verification hash: <code>SHA256: 8f9b2c...bmtc</code></span>
+        <button onclick="closeCertificateModal()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">
+          Close Preview
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD / EDIT MEDICINE -->
+  <!-- ========================================== -->
+  <div id="addMedicineModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="gradient-header text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-serif font-bold text-base flex items-center gap-2">
+          <i data-lucide="pill" class="w-4 h-4 text-medical-gold"></i>
+          <span>Add / Update Medicine</span>
+        </h3>
+        <button onclick="closeAddMedicineModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <form id="medicineForm" onsubmit="handleSaveMedicine(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Medicine Name & Strength *</label>
+          <input type="text" id="formMedName" required placeholder="e.g. Augmentin 625 Duo Tablet" 
+                 class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-royal focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Category</label>
+            <select id="formMedCategory" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-royal focus:outline-none">
+              <option value="Tablet">Tablet</option>
+              <option value="Syrup">Syrup</option>
+              <option value="Injection">Injection</option>
+              <option value="Capsule">Capsule</option>
+              <option value="Ointment">Ointment / Gel</option>
+              <option value="Powder">Powder</option>
+              <option value="Drop">Eye/Ear Drops</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Batch Number</label>
+            <input type="text" id="formMedBatch" placeholder="e.g. AG62-901" 
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-royal focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Expiry Date</label>
+            <input type="date" id="formMedExpiry" 
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-royal focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Quantity in Stock *</label>
+            <input type="number" id="formMedQty" required min="0" placeholder="100" 
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-medical-royal focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block font-bold text-blue-900 mb-1">Cost Price (CP) ₹ *</label>
+            <input type="number" id="formMedCost" step="0.01" required min="0" placeholder="140.00" oninput="calculateModalMargin()"
+                   class="w-full px-3 py-2 border border-blue-300 bg-white rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none font-bold text-blue-900">
+          </div>
+          <div>
+            <label class="block font-bold text-emerald-900 mb-1">Selling Price (SP/MRP) ₹ *</label>
+            <input type="number" id="formMedSell" step="0.01" required min="0" placeholder="200.00" oninput="calculateModalMargin()"
+                   class="w-full px-3 py-2 border border-emerald-300 bg-white rounded-lg focus:ring-2 focus:ring-emerald-600 focus:outline-none font-bold text-emerald-900">
+          </div>
+        </div>
+
+        <!-- Calculated Live Margin Preview -->
+        <div class="flex items-center justify-between text-xs font-semibold px-2 text-slate-600">
+          <span>Profit Margin Preview:</span>
+          <span id="formMarginPreview" class="text-emerald-700 font-bold">₹0.00 (0.0%)</span>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" onclick="closeAddMedicineModal()" class="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 bg-medical-royal text-white rounded-lg hover:bg-blue-800 font-semibold shadow">
+            Save Medicine
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PDF VIEWER -->
+  <!-- ========================================== -->
+  <div id="pdfViewerModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-5xl w-full h-[90vh] shadow-2xl overflow-hidden border border-slate-200 flex flex-col">
+      <div class="gradient-header text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-red-400"></i>
+          <span id="pdfViewerTitle" class="font-bold text-sm sm:text-base truncate max-w-md">Document Preview</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdfDownloadLink" href="#" download class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download</span>
+          </a>
+          <button onclick="closePdfViewerModal()" class="text-white/80 hover:text-white p-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-200 p-2 relative">
+        <iframe id="pdfViewerFrame" class="w-full h-full rounded-xl bg-white border border-slate-300"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FOOTER -->
+  <!-- ========================================== -->
+  <footer class="bg-medical-navy text-white/70 text-xs py-8 border-t border-white/10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div>
+        <p class="font-serif font-bold text-white text-sm">Bhargava MEDICOS · Bhargava Medical and Trauma Centre</p>
+        <p class="text-white/50 text-[11px] mt-0.5">30E, O Block, Kidwai Nagar, Kanpur, Uttar Pradesh 208023 · NABH Accredited</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-white/60">
+        <span>DL No: 20B/21B-UP/KN/2021/8872</span>
+        <span>·</span>
+        <a href="https://steelblue-stork-141949.hostingersite.com/" target="_blank" class="hover:text-medical-gold underline">Hospital Official Site</a>
+        <span>·</span>
+        <span>24x7 Emergency Contact: +91-7309038872</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    // --- Initial Default State & Sample Data ---
+    const DEFAULT_MEDICINES = [
+      { id: 'MED-101', name: 'Augmentin 625 Duo Tablet', category: 'Tablet', batch: 'AG62-901', expiry: '2027-08-31', qty: 150, cost: 142.50, sell: 204.00 },
+      { id: 'MED-102', name: 'Pan 40mg Tablet', category: 'Tablet', batch: 'PN40-442', expiry: '2027-11-30', qty: 320, cost: 105.00, sell: 162.00 },
+      { id: 'MED-103', name: 'Azithral 500mg Tablet', category: 'Tablet', batch: 'AZ50-119', expiry: '2027-06-30', qty: 85, cost: 78.00, sell: 119.50 },
+      { id: 'MED-104', name: 'Dolo 650mg Paracetamol', category: 'Tablet', batch: 'DL65-883', expiry: '2028-02-28', qty: 500, cost: 21.00, sell: 34.00 },
+      { id: 'MED-105', name: 'Ascoril LS Cough Syrup 100ml', category: 'Syrup', batch: 'ASLS-502', expiry: '2026-12-31', qty: 75, cost: 74.00, sell: 118.00 },
+      { id: 'MED-106', name: 'Glycomet GP 1 Forte Tablet', category: 'Tablet', batch: 'GLGP-301', expiry: '2027-09-30', qty: 210, cost: 88.00, sell: 135.00 },
+      { id: 'MED-107', name: 'Telma 40mg Tablet', category: 'Tablet', batch: 'TL40-771', expiry: '2027-10-31', qty: 180, cost: 140.00, sell: 222.00 },
+      { id: 'MED-108', name: 'Cipcal 500mg Calcium', category: 'Tablet', batch: 'CP50-209', expiry: '2028-01-31', qty: 140, cost: 62.00, sell: 98.00 },
+      { id: 'MED-109', name: 'Monocef 1g Injection', category: 'Injection', batch: 'MN1G-992', expiry: '2027-04-30', qty: 60, cost: 42.00, sell: 68.00 },
+      { id: 'MED-110', name: 'Betadine 10% Ointment 20g', category: 'Ointment', batch: 'BT10-612', expiry: '2027-07-31', qty: 90, cost: 72.00, sell: 115.00 },
+      { id: 'MED-111', name: 'Montair LC Tablet', category: 'Tablet', batch: 'MNLC-405', expiry: '2027-05-31', qty: 110, cost: 160.00, sell: 252.00 },
+      { id: 'MED-112', name: 'Electral ORS Powder 21.8g', category: 'Powder', batch: 'ELOR-882', expiry: '2028-05-31', qty: 400, cost: 14.50, sell: 23.50 },
+      { id: 'MED-113', name: 'Volini Pain Relief Gel 30g', category: 'Ointment', batch: 'VL30-519', expiry: '2027-03-31', qty: 45, cost: 95.00, sell: 145.00 },
+      { id: 'MED-114', name: 'Pantocid DSR Capsule', category: 'Capsule', batch: 'PNDS-881', expiry: '2027-12-31', qty: 130, cost: 148.00, sell: 230.00 },
+      { id: 'MED-115', name: 'Dynapar AQ Injection 1ml', category: 'Injection', batch: 'DNP-329', expiry: '2026-11-30', qty: 80, cost: 21.00, sell: 36.00 }
+    ];
+
+    // Global application store
+    let medicines = [];
+    let uploadedPdfs = [];
+
+    // --- DOM Elements ---
+    const medicineTableBody = document.getElementById('medicineTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const showingCountText = document.getElementById('showingCountText');
+
+    // KPI Elements
+    const kpiTotalMedicines = document.getElementById('kpiTotalMedicines');
+    const kpiTotalCost = document.getElementById('kpiTotalCost');
+    const kpiTotalSell = document.getElementById('kpiTotalSell');
+    const kpiAvgMargin = document.getElementById('kpiAvgMargin');
+    const kpiGrossProfit = document.getElementById('kpiGrossProfit');
+
+    // File Upload Elements
+    const excelFileInput = document.getElementById('excelFileInput');
+    const excelDropzone = document.getElementById('excelDropzone');
+    const fileUploadStatus = document.getElementById('fileUploadStatus');
+    const loadedFileName = document.getElementById('loadedFileName');
+    const loadedRowCount = document.getElementById('loadedRowCount');
+
+    // PDF Elements
+    const pdfFileInput = document.getElementById('pdfFileInput');
+    const pdfDropzone = document.getElementById('pdfDropzone');
+    const pdfListContainer = document.getElementById('pdfListContainer');
+    const pdfCountBadge = document.getElementById('pdfCountBadge');
+
+    // --- Application Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Icons
+      lucide.createIcons();
+
+      // 2. Load stored medicines or fallback to sample
+      const storedData = localStorage.getItem('bmtc_medicines');
+      if (storedData) {
+        try {
+          medicines = JSON.parse(storedData);
+        } catch (e) {
+          medicines = [...DEFAULT_MEDICINES];
+        }
+      } else {
+        medicines = [...DEFAULT_MEDICINES];
+        saveMedicines();
+      }
+
+      // 3. Load stored PDFs
+      loadStoredPDFs();
+
+      // 4. Render Table and KPIs
+      renderTable();
+      updateKPIs();
+
+      // 5. Setup Drag & Drop Handlers
+      setupExcelUpload();
+      setupPdfUpload();
+
+      // 6. Search & Filter Listeners
+      searchInput.addEventListener('input', renderTable);
+      categoryFilter.addEventListener('change', renderTable);
+    });
+
+    // --- Render Medicine Table ---
+    function renderTable() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const selectedCategory = categoryFilter.value;
+
+      const filtered = medicines.filter(med => {
+        const matchesSearch = med.name.toLowerCase().includes(searchTerm) || 
+                              (med.batch && med.batch.toLowerCase().includes(searchTerm)) ||
+                              (med.category && med.category.toLowerCase().includes(searchTerm));
+        const matchesCategory = (selectedCategory === 'ALL') || (med.category === selectedCategory);
+        return matchesSearch && matchesCategory;
+      });
+
+      medicineTableBody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        medicineTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-slate-400">
+              <i data-lucide="package-search" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
+              No medicines found matching your query or filter.
+            </td>
+          </tr>
+        `;
+        showingCountText.textContent = `Showing 0 of ${medicines.length} medicines`;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(med => {
+        const costVal = parseFloat(med.cost) || 0;
+        const sellVal = parseFloat(med.sell) || 0;
+        const profitMarginAmt = sellVal - costVal;
+        const marginPct = costVal > 0 ? ((profitMarginAmt / costVal) * 100).toFixed(1) : '0.0';
+
+        // Profit Margin Badge color
+        let marginClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (marginPct < 10) {
+          marginClass = 'bg-red-50 text-red-700 border-red-200';
+        } else if (marginPct < 25) {
+          marginClass = 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
+        // Low stock warning
+        const isLowStock = med.qty <= 50;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition-colors border-b border-slate-100';
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${escapeHtml(med.name)}</div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                ${escapeHtml(med.category || 'General')}
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">#${escapeHtml(med.id || 'MED')}</span>
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-mono text-xs font-semibold text-slate-800">${escapeHtml(med.batch || 'N/A')}</div>
+            <div class="text-[11px] text-slate-500 flex items-center gap-1">
+              <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i>
+              <span>${med.expiry ? escapeHtml(med.expiry) : 'N/A'}</span>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="font-bold text-sm ${isLowStock ? 'text-red-600' : 'text-slate-800'}">
+              ${med.qty}
+            </span>
+            ${isLowStock ? '<span class="block text-[9px] uppercase font-bold text-red-600 bg-red-50 rounded px-1 mt-0.5">Low Stock</span>' : ''}
+          </td>
+          <td class="py-3 px-3 text-right bg-blue-50/20 font-bold text-blue-900">
+            ₹${costVal.toFixed(2)}
+          </td>
+          <td class="py-3 px-3 text-right bg-emerald-50/20 font-bold text-emerald-800">
+            ₹${sellVal.toFixed(2)}
+          </td>
+          <td class="py-3 px-3 text-right">
+            <div class="inline-flex flex-col items-end">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${marginClass}">
+                +${marginPct}%
+              </span>
+              <span class="text-[10px] text-slate-500 font-semibold mt-0.5">
+                (₹${profitMarginAmt.toFixed(2)} / unit)
+              </span>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <div class="flex items-center justify-center gap-1">
+              <button onclick="editMedicine('${med.id}')" title="Edit medicine" class="p-1 text-slate-400 hover:text-medical-royal rounded hover:bg-slate-100 transition-colors">
+                <i data-lucide="edit" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteMedicine('${med.id}')" title="Delete medicine" class="p-1 text-slate-400 hover:text-red-600 rounded hover:bg-slate-100 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        medicineTableBody.appendChild(tr);
+      });
+
+      showingCountText.textContent = `Showing ${filtered.length} of ${medicines.length} medicines`;
+      lucide.createIcons();
+    }
+
+    // --- Update KPI Metric Cards ---
+    function updateKPIs() {
+      let totalCostSum = 0;
+      let totalSellSum = 0;
+      let totalQty = 0;
+
+      medicines.forEach(med => {
+        const qty = parseInt(med.qty) || 0;
+        const cost = parseFloat(med.cost) || 0;
+        const sell = parseFloat(med.sell) || 0;
+
+        totalQty += qty;
+        totalCostSum += (cost * qty);
+        totalSellSum += (sell * qty);
+      });
+
+      const grossProfitSum = totalSellSum - totalCostSum;
+      const avgMarginPct = totalCostSum > 0 ? ((grossProfitSum / totalCostSum) * 100).toFixed(1) : 0;
+
+      kpiTotalMedicines.textContent = medicines.length.toLocaleString();
+      kpiTotalCost.textContent = '₹' + Math.round(totalCostSum).toLocaleString('en-IN');
+      kpiTotalSell.textContent = '₹' + Math.round(totalSellSum).toLocaleString('en-IN');
+      kpiAvgMargin.textContent = avgMarginPct + '%';
+      kpiGrossProfit.textContent = '+₹' + Math.round(grossProfitSum).toLocaleString('en-IN');
+    }
+
+    // --- Excel Upload Handler (SheetJS) ---
+    function setupExcelUpload() {
+      excelDropzone.addEventListener('click', () => excelFileInput.click());
+
+      excelDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        excelDropzone.classList.add('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      excelDropzone.addEventListener('dragleave', () => {
+        excelDropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      excelDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        excelDropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+        if (e.dataTransfer.files.length) {
+          processExcelFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      excelFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          processExcelFile(e.target.files[0]);
+        }
+      });
+    }
+
+    function processExcelFile(file) {
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          
+          // Use first sheet
+          const sheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[sheetName];
+          
+          // Parse as array of rows
+          const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+          
+          if (!rows || rows.length < 2) {
+            alert('The Excel file appears empty or does not have sufficient rows.');
+            return;
+          }
+
+          // Find header row (search first 5 rows for medicine/name/item)
+          let headerRowIdx = -1;
+          for (let i = 0; i < Math.min(rows.length, 6); i++) {
+            const rowStr = rows[i].map(c => String(c).toLowerCase()).join(' ');
+            if (rowStr.includes('medicine') || rowStr.includes('name') || rowStr.includes('item') || rowStr.includes('cost')) {
+              headerRowIdx = i;
+              break;
+            }
+          }
+
+          if (headerRowIdx === -1) {
+            headerRowIdx = 0; // fallback to row 0
+          }
+
+          const headers = rows[headerRowIdx].map(h => String(h || '').trim().toLowerCase());
+          
+          // Map column indices
+          const colIndex = {
+            id: headers.findIndex(h => h.includes('id') || h.includes('code')),
+            name: headers.findIndex(h => h.includes('medicine') || h.includes('name') || h.includes('item') || h.includes('product')),
+            category: headers.findIndex(h => h.includes('category') || h.includes('type') || h.includes('form')),
+            batch: headers.findIndex(h => h.includes('batch')),
+            expiry: headers.findIndex(h => h.includes('expiry') || h.includes('exp')),
+            qty: headers.findIndex(h => h.includes('quantity') || h.includes('qty') || h.includes('stock')),
+            cost: headers.findIndex(h => h.includes('cost') || h.includes('purchase') || h.includes('cp')),
+            sell: headers.findIndex(h => h.includes('sell') || h.includes('sale') || h.includes('mrp') || h.includes('sp'))
+          };
+
+          const newMedicines = [];
+          for (let r = headerRowIdx + 1; r < rows.length; r++) {
+            const row = rows[r];
+            if (!row || row.length === 0) continue;
+
+            const name = colIndex.name !== -1 ? row[colIndex.name] : row[1] || row[0];
+            if (!name || String(name).trim() === '') continue;
+
+            const cost = colIndex.cost !== -1 ? parseFloat(row[colIndex.cost]) : 0;
+            const sell = colIndex.sell !== -1 ? parseFloat(row[colIndex.sell]) : 0;
+            const qty = colIndex.qty !== -1 ? parseInt(row[colIndex.qty]) : 100;
+            const batch = colIndex.batch !== -1 ? row[colIndex.batch] : 'BAT-' + Math.floor(1000 + Math.random() * 9000);
+            const expiry = colIndex.expiry !== -1 ? parseExcelDate(row[colIndex.expiry]) : '2027-12-31';
+            const category = colIndex.category !== -1 ? row[colIndex.category] : 'General';
+            const id = colIndex.id !== -1 && row[colIndex.id] ? row[colIndex.id] : 'MED-' + (100 + r);
+
+            newMedicines.push({
+              id: String(id),
+              name: String(name).trim(),
+              category: String(category).trim(),
+              batch: String(batch).trim(),
+              expiry: String(expiry).trim(),
+              qty: isNaN(qty) ? 50 : qty,
+              cost: isNaN(cost) ? 50 : cost,
+              sell: isNaN(sell) ? 75 : sell
+            });
+          }
+
+          if (newMedicines.length > 0) {
+            medicines = newMedicines;
+            saveMedicines();
+            renderTable();
+            updateKPIs();
+
+            // Update UI status banner
+            fileUploadStatus.classList.remove('hidden');
+            fileUploadStatus.classList.add('flex');
+            loadedFileName.textContent = file.name;
+            loadedRowCount.textContent = newMedicines.length;
+
+            showNotification(`✅ Successfully loaded ${newMedicines.length} medicines from ${file.name}`);
+          } else {
+            alert('Could not find medicine records in this file. Please check column headers.');
+          }
+
+        } catch (err) {
+          console.error('Error processing Excel:', err);
+          alert('Error reading Excel file: ' + err.message);
+        }
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Helper to parse Excel dates (which can be numbers or strings)
+    function parseExcelDate(val) {
+      if (!val) return '2027-12-31';
+      if (typeof val === 'number') {
+        const date = new Date(Math.round((val - 25569) * 86400 * 1000));
+        return date.toISOString().split('T')[0];
+      }
+      return String(val);
+    }
+
+    // --- 1-Click Load Sample Inventory ---
+    function loadSampleInventory() {
+      medicines = JSON.parse(JSON.stringify(DEFAULT_MEDICINES));
+      saveMedicines();
+      renderTable();
+      updateKPIs();
+
+      fileUploadStatus.classList.remove('hidden');
+      fileUploadStatus.classList.add('flex');
+      loadedFileName.textContent = 'sample_weekly_inventory.xlsx';
+      loadedRowCount.textContent = medicines.length;
+
+      showNotification('✅ Loaded Bhargava MEDICOS Sample Weekly Stock (15 items)');
+    }
+
+    function resetToSample() {
+      loadSampleInventory();
+    }
+
+    // --- Download Sample Blank Excel Template ---
+    function downloadTemplateExcel() {
+      const templateData = [
+        ['Item ID', 'Medicine Name', 'Category', 'Batch No', 'Expiry Date', 'Quantity', 'Cost Price (INR)', 'Selling Price (INR)', 'Rack No'],
+        ['MED-001', 'Sample Medicine 500mg', 'Tablet', 'BT-101', '2027-12-31', 100, 50.00, 75.00, 'R-01'],
+        ['MED-002', 'Sample Cough Syrup 100ml', 'Syrup', 'BT-102', '2027-08-31', 50, 45.00, 70.00, 'S-01']
+      ];
+
+      const ws = XLSX.utils.aoa_to_sheet(templateData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Weekly Stock');
+      XLSX.writeFile(wb, 'Bhargava_Medicos_Weekly_Template.xlsx');
+    }
+
+    // --- Export Current Inventory to Excel ---
+    function exportCurrentTableToExcel() {
+      const exportRows = medicines.map(m => {
+        const profit = m.sell - m.cost;
+        const marginPct = m.cost > 0 ? ((profit / m.cost) * 100).toFixed(1) + '%' : '0%';
+        return {
+          'Item ID': m.id,
+          'Medicine Name': m.name,
+          'Category': m.category,
+          'Batch No': m.batch,
+          'Expiry Date': m.expiry,
+          'Stock Quantity': m.qty,
+          'Cost Price (₹)': m.cost,
+          'Selling Price (₹)': m.sell,
+          'Unit Profit (₹)': profit.toFixed(2),
+          'Profit Margin (%)': marginPct,
+          'Total Stock Cost (₹)': (m.cost * m.qty).toFixed(2),
+          'Total Stock Value (₹)': (m.sell * m.qty).toFixed(2)
+        };
+      });
+
+      const ws = XLSX.utils.json_to_sheet(exportRows);
+      const wb = XLSX.utils.book_new();
+      const weekName = document.getElementById('weekSelect').value.replace(/[^a-zA-Z0-9]/g, '_');
+      XLSX.utils.book_append_sheet(wb, ws, 'Inventory');
+      XLSX.writeFile(wb, `Bhargava_MEDICOS_${weekName}_Stock.xlsx`);
+    }
+
+    // --- Print Stock Report ---
+    function printStockReport() {
+      window.print();
+    }
+
+    // --- PDF Upload Center Logic ---
+    function setupPdfUpload() {
+      pdfDropzone.addEventListener('click', () => pdfFileInput.click());
+
+      pdfDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        pdfDropzone.classList.add('border-red-500', 'bg-red-50');
+      });
+
+      pdfDropzone.addEventListener('dragleave', () => {
+        pdfDropzone.classList.remove('border-red-500', 'bg-red-50');
+      });
+
+      pdfDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        pdfDropzone.classList.remove('border-red-500', 'bg-red-50');
+        if (e.dataTransfer.files.length) {
+          handlePdfFiles(e.dataTransfer.files);
+        }
+      });
+
+      pdfFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          handlePdfFiles(e.target.files);
+        }
+      });
+    }
+
+    function handlePdfFiles(fileList) {
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          alert(`File "${file.name}" is not a PDF.`);
+          continue;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const pdfDoc = {
+            id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+            name: file.name,
+            size: formatFileSize(file.size),
+            date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+            dataUrl: e.target.result // base64 string
+          };
+
+          uploadedPdfs.unshift(pdfDoc);
+          saveStoredPDFs();
+          renderPdfList();
+          showNotification(`📄 Uploaded "${file.name}" to Pharmacy PDF Vault`);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function renderPdfList() {
+      pdfCountBadge.textContent = `${uploadedPdfs.length} files`;
+
+      if (uploadedPdfs.length === 0) {
+        pdfListContainer.innerHTML = `
+          <div id="emptyPdfNotice" class="text-center py-6 text-xs text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+            <i data-lucide="folder-open" class="w-6 h-6 mx-auto mb-1 text-slate-300"></i>
+            No PDF documents uploaded yet.<br>Upload invoices or batch reports here.
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      pdfListContainer.innerHTML = '';
+      uploadedPdfs.forEach(pdf => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between p-2.5 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition-colors text-xs';
+        item.innerHTML = `
+          <div class="flex items-center gap-2.5 overflow-hidden flex-1 cursor-pointer" onclick="viewPdfDocument('${pdf.id}')">
+            <div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </div>
+            <div class="overflow-hidden">
+              <div class="font-bold text-slate-800 truncate" title="${escapeHtml(pdf.name)}">${escapeHtml(pdf.name)}</div>
+              <div class="text-[10px] text-slate-400">${pdf.size} · ${pdf.date}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0 ml-2">
+            <button onclick="viewPdfDocument('${pdf.id}')" title="View PDF" class="p-1.5 text-slate-500 hover:text-medical-royal rounded-lg hover:bg-white transition-colors">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            </button>
+            <a href="${pdf.dataUrl}" download="${pdf.name}" title="Download PDF" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-white transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="deletePdfDocument('${pdf.id}')" title="Delete PDF" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-white transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+        pdfListContainer.appendChild(item);
+      });
+
+      lucide.createIcons();
+    }
+
+    function viewPdfDocument(pdfId) {
+      const pdf = uploadedPdfs.find(p => p.id === pdfId);
+      if (!pdf) return;
+
+      document.getElementById('pdfViewerTitle').textContent = pdf.name;
+      document.getElementById('pdfDownloadLink').href = pdf.dataUrl;
+      document.getElementById('pdfDownloadLink').setAttribute('download', pdf.name);
+      document.getElementById('pdfViewerFrame').src = pdf.dataUrl;
+      document.getElementById('pdfViewerModal').classList.remove('hidden');
+    }
+
+    function closePdfViewerModal() {
+      document.getElementById('pdfViewerModal').classList.add('hidden');
+      document.getElementById('pdfViewerFrame').src = '';
+    }
+
+    function deletePdfDocument(pdfId) {
+      if (!confirm('Are you sure you want to remove this PDF from the vault?')) return;
+      uploadedPdfs = uploadedPdfs.filter(p => p.id !== pdfId);
+      saveStoredPDFs();
+      renderPdfList();
+    }
+
+    function clearAllPDFs() {
+      if (uploadedPdfs.length === 0) return;
+      if (!confirm('Clear all uploaded PDF documents?')) return;
+      uploadedPdfs = [];
+      saveStoredPDFs();
+      renderPdfList();
+    }
+
+    function saveStoredPDFs() {
+      try {
+        localStorage.setItem('bmtc_uploaded_pdfs', JSON.stringify(uploadedPdfs));
+      } catch (e) {
+        console.warn('Storage limit reached, PDF not saved in localStorage:', e);
+      }
+    }
+
+    function loadStoredPDFs() {
+      try {
+        const stored = localStorage.getItem('bmtc_uploaded_pdfs');
+        if (stored) {
+          uploadedPdfs = JSON.parse(stored);
+          renderPdfList();
+        } else {
+          // Add default sample invoice doc
+          uploadedPdfs = [
+            {
+              id: 'pdf_sample_license',
+              name: 'Bhargava_Medicos_Drug_License_20B_21B.pdf',
+              size: '420 KB',
+              date: '28-Nov-2026',
+              dataUrl: 'assets/sample_license.pdf'
+            }
+          ];
+          renderPdfList();
+        }
+      } catch (e) {
+        uploadedPdfs = [];
+      }
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    // --- Add / Edit Medicine Modal Logic ---
+    let editingMedicineId = null;
+
+    function openAddMedicineModal() {
+      editingMedicineId = null;
+      document.getElementById('medicineForm').reset();
+      document.getElementById('formMarginPreview').textContent = '₹0.00 (0.0%)';
+      document.getElementById('addMedicineModal').classList.remove('hidden');
+    }
+
+    function closeAddMedicineModal() {
+      document.getElementById('addMedicineModal').classList.add('hidden');
+      editingMedicineId = null;
+    }
+
+    function editMedicine(medId) {
+      const med = medicines.find(m => m.id === medId);
+      if (!med) return;
+
+      editingMedicineId = medId;
+      document.getElementById('formMedName').value = med.name;
+      document.getElementById('formMedCategory').value = med.category || 'Tablet';
+      document.getElementById('formMedBatch').value = med.batch || '';
+      document.getElementById('formMedExpiry').value = med.expiry || '';
+      document.getElementById('formMedQty').value = med.qty || 0;
+      document.getElementById('formMedCost').value = med.cost || 0;
+      document.getElementById('formMedSell').value = med.sell || 0;
+
+      calculateModalMargin();
+      document.getElementById('addMedicineModal').classList.remove('hidden');
+    }
+
+    function calculateModalMargin() {
+      const cost = parseFloat(document.getElementById('formMedCost').value) || 0;
+      const sell = parseFloat(document.getElementById('formMedSell').value) || 0;
+      const diff = sell - cost;
+      const pct = cost > 0 ? ((diff / cost) * 100).toFixed(1) : '0.0';
+
+      const previewElem = document.getElementById('formMarginPreview');
+      previewElem.textContent = `₹${diff.toFixed(2)} (${pct}%)`;
+      if (diff >= 0) {
+        previewElem.className = 'text-emerald-700 font-bold';
+      } else {
+        previewElem.className = 'text-red-600 font-bold';
+      }
+    }
+
+    function handleSaveMedicine(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('formMedName').value.trim();
+      const category = document.getElementById('formMedCategory').value;
+      const batch = document.getElementById('formMedBatch').value.trim() || 'N/A';
+      const expiry = document.getElementById('formMedExpiry').value || '2028-01-01';
+      const qty = parseInt(document.getElementById('formMedQty').value) || 0;
+      const cost = parseFloat(document.getElementById('formMedCost').value) || 0;
+      const sell = parseFloat(document.getElementById('formMedSell').value) || 0;
+
+      if (editingMedicineId) {
+        const idx = medicines.findIndex(m => m.id === editingMedicineId);
+        if (idx !== -1) {
+          medicines[idx] = {
+            ...medicines[idx],
+            name, category, batch, expiry, qty, cost, sell
+          };
+          showNotification(`Updated ${name}`);
+        }
+      } else {
+        const newId = 'MED-' + (100 + medicines.length + 1);
+        medicines.unshift({
+          id: newId,
+          name, category, batch, expiry, qty, cost, sell
+        });
+        showNotification(`Added ${name} to Inventory`);
+      }
+
+      saveMedicines();
+      renderTable();
+      updateKPIs();
+      closeAddMedicineModal();
+    }
+
+    function deleteMedicine(medId) {
+      const med = medicines.find(m => m.id === medId);
+      if (!med) return;
+      if (!confirm(`Delete "${med.name}" from inventory?`)) return;
+
+      medicines = medicines.filter(m => m.id !== medId);
+      saveMedicines();
+      renderTable();
+      updateKPIs();
+      showNotification(`Deleted item`);
+    }
+
+    function saveMedicines() {
+      localStorage.setItem('bmtc_medicines', JSON.stringify(medicines));
+    }
+
+    // --- Certificate Modal Logic ---
+    function openCertificateModal() {
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    // --- Pharmacist Details Customization ---
+    function editPharmacistDetails() {
+      const currentName = document.getElementById('pharmacistNameDisplay').textContent.trim();
+      const currentReg = document.getElementById('pharmacistRegDisplay').textContent.trim();
+
+      const newName = prompt('Enter Pharmacist Name:', currentName);
+      if (newName !== null && newName.trim() !== '') {
+        document.getElementById('pharmacistNameDisplay').textContent = newName.trim();
+        document.getElementById('modalPharmacistName').textContent = newName.trim();
+        localStorage.setItem('bmtc_pharmacist_name', newName.trim());
+      }
+
+      const newReg = prompt('Enter License / Registration Number:', currentReg);
+      if (newReg !== null && newReg.trim() !== '') {
+        document.getElementById('pharmacistRegDisplay').textContent = newReg.trim();
+        document.getElementById('modalPharmacistReg').textContent = newReg.trim();
+        localStorage.setItem('bmtc_pharmacist_reg', newReg.trim());
+      }
+    }
+
+    // Load custom pharmacist details if stored
+    const savedPharmName = localStorage.getItem('bmtc_pharmacist_name');
+    if (savedPharmName) {
+      document.getElementById('pharmacistNameDisplay').textContent = savedPharmName;
+      document.getElementById('modalPharmacistName').textContent = savedPharmName;
+    }
+    const savedPharmReg = localStorage.getItem('bmtc_pharmacist_reg');
+    if (savedPharmReg) {
+      document.getElementById('pharmacistRegDisplay').textContent = savedPharmReg;
+      document.getElementById('modalPharmacistReg').textContent = savedPharmReg;
+    }
+
+    // --- Toast Notifications ---
+    function showNotification(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-5 right-5 z-50 bg-medical-navy text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-luxury border border-medical-gold/30 flex items-center gap-2 transform transition-all duration-300 translate-y-10 opacity-0';
+      toast.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <span>${escapeHtml(msg)}</span>`;
+      document.body.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-10', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Utility
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>

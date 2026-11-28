@@ -1,0 +1,25 @@
+{
+  "name": "bhargava-medicos-uploader",
+  "version": "1.0.0",
+  "description": "Bhargava MEDICOS - Pharmacy Weekly Excel & PDF Management Portal (Bhargava Medical and Trauma Centre)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "pharmacy",
+    "excel-uploader",
+    "medical-store",
+    "express",
+    "nodejs"
+  ],
+  "author": "Bhargava Medical and Trauma Centre",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "multer": "^1.4.5-lts.1",
+    "xlsx": "^0.18.5"
+  }
+}
