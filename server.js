@@ -22,7 +22,11 @@ const PHARMACIST_FILE = path.join(DATA_DIR, 'pharmacist.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
 
 [DATA_DIR, BACKEND_EXCEL_DIR].forEach(dir => {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch (e) {
+    // Read-only filesystem in serverless environments
+  }
 });
 
 // Static files
@@ -36,10 +40,18 @@ const uploadExcel = multer({
 
 // Active Session Storage (Single User Session)
 let activeSessionToken = null;
+let inMemoryInventory = null;
 
-// Helper Functions
+// Helper Functions (with /tmp fallback for Vercel read-only filesystem)
 function readJson(filePath, defaultValue = {}) {
   try {
+    if (filePath === INVENTORY_FILE && inMemoryInventory) {
+      return inMemoryInventory;
+    }
+    const tmpPath = path.join('/tmp', path.basename(filePath));
+    if (process.env.VERCEL && fs.existsSync(tmpPath)) {
+      return JSON.parse(fs.readFileSync(tmpPath, 'utf8'));
+    }
     if (fs.existsSync(filePath)) {
       return JSON.parse(fs.readFileSync(filePath, 'utf8'));
     }
@@ -51,10 +63,20 @@ function readJson(filePath, defaultValue = {}) {
 
 function writeJson(filePath, data) {
   try {
+    if (filePath === INVENTORY_FILE) {
+      inMemoryInventory = data;
+    }
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
     return true;
   } catch (err) {
-    console.error(`Error writing ${filePath}:`, err);
+    // If running on Vercel / read-only filesystem, fallback to /tmp
+    try {
+      const tmpPath = path.join('/tmp', path.basename(filePath));
+      fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+      return true;
+    } catch (e) {
+      console.error('Fallback /tmp write failed:', e);
+    }
     return false;
   }
 }
@@ -308,13 +330,18 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
       return res.status(400).json({ success: false, error: 'No Excel file provided.' });
     }
 
+    const month = req.body.month || 'November 2026';
+    const week = req.body.week || 'Week 4 (22nd - 28th)';
+
     const parsedMedicines = parseExcelData(req.file.buffer, req.file.originalname);
     if (parsedMedicines.length === 0) {
-      return res.status(400).json({ success: false, error: 'Could not extract valid medicine records from this Excel file.' });
+      return res.status(400).json({ success: false, error: 'Could not extract valid medicine records from this Excel file. Ensure columns include Medicine Name, Price, Qty.' });
     }
 
     const payload = {
       sourceFile: req.file.originalname,
+      month: month,
+      week: week,
       lastUpdated: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
       medicines: parsedMedicines
     };
@@ -322,16 +349,24 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
     // Save to inventory file
     writeJson(INVENTORY_FILE, payload);
 
-    // Also backup copy to weekly_excel/
+    // Save physical backup copy to weekly_excel/
     try {
-      const backupPath = path.join(BACKEND_EXCEL_DIR, `uploaded_${Date.now()}_${req.file.originalname}`);
+      const safeMonth = month.replace(/[^a-zA-Z0-9]/g, '_');
+      const safeWeek = week.replace(/[^a-zA-Z0-9]/g, '_');
+      const backupDir = process.env.VERCEL ? '/tmp' : BACKEND_EXCEL_DIR;
+      if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+      const backupPath = path.join(backupDir, `${safeMonth}_${safeWeek}_${req.file.originalname}`);
       fs.writeFileSync(backupPath, req.file.buffer);
-    } catch (e) {}
+    } catch (e) {
+      console.warn('Backup save warning:', e.message);
+    }
 
     res.json({
       success: true,
-      message: `Successfully uploaded and synced ${parsedMedicines.length} medicines.`,
+      message: `Successfully uploaded ${req.file.originalname} for ${month} · ${week}.`,
       filename: req.file.originalname,
+      month: month,
+      week: week,
       count: parsedMedicines.length,
       medicines: parsedMedicines
     });
@@ -407,12 +442,16 @@ app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(`🏥 Bhargava MEDICOS Server running on Node.js!`);
-  console.log(`🌐 Patient Portal:  http://localhost:${PORT}`);
-  console.log(`🔒 Pharmacy Admin:   http://localhost:${PORT}/admin`);
-  console.log(`👤 Admin Login ID:  admin | Password: medicos123`);
-  console.log(`=======================================================`);
-});
+// Start Server (only when run directly with `node server.js`, not when required by Vercel serverless)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`=======================================================`);
+    console.log(`🏥 Bhargava MEDICOS Server running on Node.js!`);
+    console.log(`🌐 Patient Portal:  http://localhost:${PORT}`);
+    console.log(`🔒 Pharmacy Admin:   http://localhost:${PORT}/admin`);
+    console.log(`👤 Admin Login ID:  admin | Password: medicos123`);
+    console.log(`=======================================================`);
+  });
+}
+
+module.exports = app;

@@ -565,13 +565,30 @@
 
     function renderPatientTable() {
       const q = document.getElementById('patientSearch').value.toLowerCase().trim();
+      const tbody = document.getElementById('patientTableBody');
+      tbody.innerHTML = '';
+
+      if (patientMeds.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-14 text-center">
+              <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
+                <i data-lucide="package-search" class="w-10 h-10 text-slate-300"></i>
+                <p class="font-bold text-sm text-slate-700">No Weekly Medicine List Uploaded Yet</p>
+                <p class="text-xs text-slate-400 max-w-sm">The hospital pharmacy updates the weekly availability list every week. Please check back shortly or call the pharmacy counter.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        document.getElementById('patientCountText').textContent = '0 available medicines';
+        lucide.createIcons();
+        return;
+      }
+
       const filtered = patientMeds.filter(m => 
         (m.name && m.name.toLowerCase().includes(q)) || 
         (m.category && m.category.toLowerCase().includes(q))
       );
-
-      const tbody = document.getElementById('patientTableBody');
-      tbody.innerHTML = '';
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
