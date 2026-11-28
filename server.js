@@ -289,7 +289,7 @@ app.get('/api/download-weekly-report', (req, res) => {
 // 2. PHARMACY ADMIN ROUTES (PROTECTED WITH USER ID & PASSWORD)
 // -------------------------------------------------------------
 
-// GET: Full Admin Inventory with Cost Price, Selling Price & Margins
+// GET: Full Admin Inventory with Cost Price & Selling Price (Protected)
 app.get('/api/admin/inventory', requireAuth, (req, res) => {
   const inv = readJson(INVENTORY_FILE, { medicines: [] });
   res.json({
@@ -348,8 +348,6 @@ app.get('/api/admin/export-excel', requireAuth, (req, res) => {
     const meds = inv.medicines || [];
 
     const exportRows = meds.map(m => {
-      const profit = m.sell - m.cost;
-      const marginPct = m.cost > 0 ? ((profit / m.cost) * 100).toFixed(1) + '%' : '0%';
       return {
         'Item ID': m.id,
         'Medicine Name': m.name,
@@ -359,8 +357,6 @@ app.get('/api/admin/export-excel', requireAuth, (req, res) => {
         'Stock Qty': m.qty,
         'Cost Price (₹)': m.cost,
         'Selling Price (₹)': m.sell,
-        'Unit Margin (₹)': profit.toFixed(2),
-        'Margin (%)': marginPct,
         'Total Cost Value (₹)': (m.cost * m.qty).toFixed(2),
         'Total Sales Value (₹)': (m.sell * m.qty).toFixed(2)
       };
