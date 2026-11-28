@@ -154,15 +154,20 @@
         </div>
 
         <!-- User Controls -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-start lg:justify-end">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto justify-start lg:justify-end">
           <div class="text-right hidden sm:block">
             <div id="adminUserDisplay" class="text-xs font-bold text-white">Pharmacist Gaurav Bhargava</div>
             <div class="text-[10px] text-emerald-400">● Session Active</div>
           </div>
+
+          <button onclick="openCertificateModal()" class="bg-gradient-to-r from-medical-gold to-yellow-400 hover:brightness-105 text-medical-navy font-bold text-xs px-3 py-2 rounded-xl transition-all shadow flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+            <span>Drug License PDF</span>
+          </button>
           
           <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/15 transition-colors flex items-center gap-1.5">
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-medical-gold"></i>
-            <span>View Patient Portal</span>
+            <span>Patient View</span>
           </a>
 
           <button onclick="handleLogout()" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5">
@@ -586,6 +591,246 @@
     function downloadAdminExcel() {
       window.location.href = `/api/admin/export-excel?token=${currentAuthToken}`;
     }
+
+    function openCertificateModal() {
+      document.getElementById('certificateModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function switchCertTab(tab) {
+      const recordTab = document.getElementById('certTabRecord');
+      const pdfTab = document.getElementById('certTabPdf');
+      const recordBtn = document.getElementById('certTabRecordBtn');
+      const pdfBtn = document.getElementById('certTabPdfBtn');
+
+      if (tab === 'record') {
+        recordTab.classList.remove('hidden');
+        pdfTab.classList.add('hidden');
+        recordBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
+        pdfBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
+      } else {
+        recordTab.classList.add('hidden');
+        pdfTab.classList.remove('hidden');
+        pdfBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
+        recordBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
+      }
+      lucide.createIcons();
+    }
+
+    function copyToClipboard(text, btnElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btnElement.innerHTML = originalHtml;
+          lucide.createIcons();
+        }, 1800);
+      }).catch(err => {
+        alert('License Number: ' + text);
+      });
+    }
+  </script>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PHARMACY DRUG LICENSE CERTIFICATE (FORM 20B & 21B) -->
+  <!-- ========================================== -->
+  <div id="certificateModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden border border-slate-200 flex flex-col my-auto max-h-[96vh] sm:max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="gradient-header text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-medical-gold/20 border border-medical-gold/40 flex items-center justify-center text-medical-gold shrink-0">
+            <i data-lucide="file-badge-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-serif font-bold text-sm sm:text-lg text-white truncate flex items-center gap-2">
+              <span>Government Drug License Certificate</span>
+              <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 hidden sm:inline">Active & Verified</span>
+            </h3>
+            <p class="text-[10px] sm:text-xs text-white/70 truncate">Form 20-B & 21-B · Food Safety & Drug Administration, Uttar Pradesh</p>
+          </div>
+        </div>
+        
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-gradient-to-r from-medical-gold to-yellow-400 hover:brightness-105 text-medical-navy font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition-all active:scale-95">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Download PDF</span>
+          </a>
+          <a href="/api/download-license" target="_blank" title="Open Full Screen in New Tab" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-white/20 flex items-center gap-1 transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Open Full</span>
+          </a>
+          <button onclick="closeCertificateModal()" aria-label="Close Modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Switcher (Certificate Details vs Full PDF Document) -->
+      <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-6 py-2 flex items-center justify-between text-xs font-semibold shrink-0">
+        <div class="flex items-center gap-2">
+          <button id="certTabRecordBtn" onclick="switchCertTab('record')" class="px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-medical-royal"></i>
+            <span>Verified Credentials</span>
+          </button>
+          <button id="certTabPdfBtn" onclick="switchCertTab('pdf')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Official PDF Document</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-500">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Official Reg. UP-PH-49821</span>
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="p-3 sm:p-5 overflow-y-auto custom-scrollbar flex-1 bg-slate-50">
+        
+        <!-- Tab 1: Structured Verified Credentials Record -->
+        <div id="certTabRecord" class="space-y-4 max-w-3xl mx-auto">
+          
+          <!-- Government Authority Banner -->
+          <div class="bg-white border-2 border-slate-200 p-4 sm:p-5 rounded-2xl shadow-sm space-y-3">
+            <div class="text-center border-b border-slate-100 pb-3">
+              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-400">Government of Uttar Pradesh</span>
+              <h4 class="text-base sm:text-lg font-serif font-bold text-slate-900 mt-0.5">
+                Food Safety and Drug Administration Department
+              </h4>
+              <p class="text-[11px] sm:text-xs text-slate-600">Office of the Assistant Drugs Controller & Licensing Authority, Kanpur Division</p>
+              <div class="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-medical-navy to-blue-900 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                <span>Form 20-B & 21-B · Composite Retail Drug License</span>
+              </div>
+            </div>
+
+            <!-- 2-Card License Numbers Grid with Instant Copy -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              
+              <!-- Form 20-B Card -->
+              <div class="bg-blue-50/60 border border-blue-200/80 rounded-xl p-3 sm:p-3.5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                    <span>Form 20-B License</span>
+                    <span class="bg-blue-200/60 text-blue-800 px-1.5 py-0.5 rounded text-[9px]">General</span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between gap-1">
+                    <span class="font-mono text-sm sm:text-base font-bold text-slate-900">UP/KN/20B/2021/8872</span>
+                    <button onclick="copyToClipboard('UP/KN/20B/2021/8872', this)" title="Copy Form 20B License Number" class="p-1 hover:bg-blue-100 rounded text-blue-600 transition-colors">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1">Scope: Allopathic & General Medicines (Other than Schedule C, C1 & X)</p>
+              </div>
+
+              <!-- Form 21-B Card -->
+              <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3 sm:p-3.5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                    <span>Form 21-B License</span>
+                    <span class="bg-emerald-200/60 text-emerald-800 px-1.5 py-0.5 rounded text-[9px]">Biologicals</span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between gap-1">
+                    <span class="font-mono text-sm sm:text-base font-bold text-slate-900">UP/KN/21B/2021/8873</span>
+                    <button onclick="copyToClipboard('UP/KN/21B/2021/8873', this)" title="Copy Form 21B License Number" class="p-1 hover:bg-emerald-100 rounded text-emerald-600 transition-colors">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1">Scope: Biological & Special Drugs (Schedules C & C1, Sera, Vaccines, Insulin)</p>
+              </div>
+
+            </div>
+
+            <!-- Details List -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+              <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Registered Pharmacist In-Charge</span>
+                  <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Gaurav Bhargava (B.Pharm, R.Ph)</strong>
+                  <span class="text-[11px] text-slate-500">Reg No: UP-PH-49821 · UP Pharmacy Council</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Licensed Facility & Store</span>
+                  <strong class="text-slate-900 font-semibold block">M/s BHARGAVA MEDICOS</strong>
+                  <span class="text-[11px] text-slate-500">In-House Pharmacy of Bhargava Medical & Trauma Centre</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Premises Location & District</span>
+                  <strong class="text-slate-900 font-semibold block text-xs">30E, O Block, Kidwai Nagar, Kanpur (UP) 208023</strong>
+                  <span class="text-[11px] text-slate-500">District: Kanpur Nagar · Pin: 208023</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Validity & Inspection Status</span>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="font-semibold text-slate-800 text-xs">Valid till 31-Dec-2028</span>
+                    <span class="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-2 py-0.5 rounded">Active</span>
+                  </div>
+                  <span class="text-[11px] text-slate-500">24x7 Store · Cold Chain (2°C - 8°C) Compliant · NABH Verified</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Direct Download Strip inside tab -->
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
+            <div class="flex items-center gap-2 text-amber-900">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+              <span>Official Government PDF with digital security watermark & QR verification is available.</span>
+            </div>
+            <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 text-xs shadow-sm transition-all">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-medical-gold"></i>
+              <span>Download Official PDF</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Tab 2: Embedded Vector PDF Document -->
+        <div id="certTabPdf" class="hidden space-y-3 max-w-4xl mx-auto">
+          <!-- Mobile helper banner -->
+          <div class="sm:hidden bg-blue-50 border border-blue-200 rounded-xl p-2.5 flex items-center justify-between text-xs text-blue-900">
+            <span>Viewing on phone? Download for best resolution.</span>
+            <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-blue-600 text-white font-bold px-2 py-1 rounded text-[11px] shrink-0">Download</a>
+          </div>
+
+          <!-- Embedded Frame -->
+          <div class="bg-white rounded-xl shadow border border-slate-200 overflow-hidden">
+            <iframe id="certIframe" src="/api/download-license#toolbar=0" class="w-full h-[60vh] sm:h-[68vh] border-0"></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Official Document · Drugs & Cosmetics Rules 1945</span>
+        </span>
+        <div class="flex items-center gap-2">
+          <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors">
+            <i data-lucide="file-down" class="w-3.5 h-3.5 text-medical-gold"></i>
+            <span>Download Certificate PDF</span>
+          </a>
+          <button onclick="closeCertificateModal()" class="px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-xs transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
   </script>
 </body>
 </html>

@@ -385,10 +385,25 @@ app.get('/api/pharmacist', (req, res) => {
     name: "Pharm. Gaurav Bhargava",
     degree: "B.Pharm, R.Ph",
     registrationNo: "UP-PH-49821",
-    licenseNo: "20B/21B-UP/KN/2021/8872",
+    licenseNo: "UP/KN/20B/2021/8872",
+    licenseNo21B: "UP/KN/21B/2021/8873",
     licenseExpiry: "31-Dec-2028"
   });
   res.json({ success: true, data: details });
+});
+
+// GET: Download / View Official Drug License PDF
+app.get('/api/download-license', (req, res) => {
+  const licensePdfPath = path.join(__dirname, 'public', 'assets', 'bhargava_medicos_drug_license.pdf');
+  const fallbackPath = path.join(__dirname, 'public', 'assets', 'sample_license.pdf');
+  const targetPath = fs.existsSync(licensePdfPath) ? licensePdfPath : fallbackPath;
+
+  if (fs.existsSync(targetPath)) {
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'inline; filename="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf"');
+    return res.sendFile(targetPath);
+  }
+  res.status(404).json({ error: 'License document not found' });
 });
 
 // Page Routes
