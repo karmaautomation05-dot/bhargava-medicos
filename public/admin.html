@@ -97,7 +97,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Pharmacy Staff User ID</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="usernameInput" required placeholder="User ID (e.g. admin)" 
+            <input type="text" id="usernameInput" required placeholder="Enter Staff User ID" 
                    class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
           </div>
         </div>
@@ -106,20 +106,8 @@
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Password</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="password" id="passwordInput" required placeholder="••••••••" 
+            <input type="password" id="passwordInput" required placeholder="Enter Password" 
                    class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
-          </div>
-        </div>
-
-        <!-- Authorized Credentials Helper Card -->
-        <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 space-y-1">
-          <div class="flex items-center gap-1.5 font-bold text-slate-800">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medical-royal"></i>
-            <span>Authorized Pharmacy Staff Credentials</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
-            <span>User ID: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200 text-medical-royal">admin</code></span>
-            <span>Password: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200 text-medical-royal">medicos123</code></span>
           </div>
         </div>
 
@@ -468,10 +456,16 @@
                   <span class="text-[11px] text-slate-600 font-mono">Mobile: +91 8318329959</span>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Registered Pharmacist</span>
-                  <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Moni Sahu</strong>
-                  <span class="text-[11px] text-emerald-700 font-mono font-semibold block">Reg No: reg/041025/0177249</span>
-                  <span class="text-[10px] text-slate-500 block">Renewed: 19/01/2026 · Valid till: 31/12/2030 · Mob: +91 8090963660</span>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Registered Pharmacists</span>
+                  <div class="border-b border-slate-200/80 pb-1.5 mb-1.5">
+                    <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Moni Sahu</strong>
+                    <span class="text-[11px] text-emerald-700 font-mono font-semibold block">Reg No: reg/041025/0177249</span>
+                    <span class="text-[10px] text-slate-500 block">Renewed: 19/01/2026 · Valid till: 31/12/2030</span>
+                  </div>
+                  <div>
+                    <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Mohd Kalim Siddique</strong>
+                    <span class="text-[10px] text-emerald-700 font-semibold block">Registered Pharmacist (R.Ph)</span>
+                  </div>
                 </div>
                 <div>
                   <span class="text-[10px] uppercase font-bold text-slate-400 block">Proprietor</span>
@@ -640,7 +634,7 @@
           loadAdminInventory();
         } else {
           if (errorElem) {
-            errorElem.textContent = data.error || 'Invalid User ID or Password. Default: admin / medicos123';
+            errorElem.textContent = data.error || 'Invalid User ID or Password. Please try again.';
             errorElem.classList.remove('hidden');
           }
         }

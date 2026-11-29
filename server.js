@@ -295,7 +295,7 @@ app.post('/api/login', (req, res) => {
   const authConfig = readJson(AUTH_FILE, { 
     username: 'admin', 
     password: 'medicos123',
-    displayName: 'Pharmacy Staff Admin (Moni Sahu / Ritesh Kumar Awasthi)' 
+    displayName: 'Pharmacy Staff Admin (Moni Sahu / Mohd Kalim Siddique / Ritesh Kumar Awasthi)' 
   });
 
   const validUsers = [
@@ -304,6 +304,9 @@ app.post('/api/login', (req, res) => {
     'pharmacy',
     'ritesh',
     'moni',
+    'kalim',
+    'siddique',
+    'mohd kalim siddique',
     'admin@bhargava.com'
   ];
 
@@ -328,7 +331,7 @@ app.post('/api/login', (req, res) => {
 
   return res.status(401).json({ 
     success: false, 
-    error: 'Invalid User ID or Password. Default: ID admin / Password medicos123' 
+    error: 'Invalid User ID or Password. Please check your credentials.' 
   });
 });
 
@@ -347,7 +350,7 @@ app.get('/api/check-auth', (req, res) => {
   if (verified || token === activeSessionToken) {
     const authConfig = readJson(AUTH_FILE, { 
       username: 'admin',
-      displayName: 'Pharmacy Staff Admin (Moni Sahu / Ritesh Kumar Awasthi)' 
+      displayName: 'Pharmacy Staff Admin (Moni Sahu / Mohd Kalim Siddique / Ritesh Kumar Awasthi)' 
     });
     return res.json({ 
       success: true, 
@@ -538,9 +541,13 @@ app.get('/api/pharmacist', (req, res) => {
     proprietor: "Gaurav Bhargava",
     inchargeName: "Mr. Ritesh Kumar Awasthi",
     inchargePhone: "+91-8318329959",
-    pharmacistName: "Pharm. Moni Sahu",
+    pharmacistName: "Pharm. Moni Sahu & Pharm. Mohd Kalim Siddique",
     pharmacistPhone: "+91-8090963660",
-    name: "Pharm. Moni Sahu",
+    name: "Pharm. Moni Sahu & Pharm. Mohd Kalim Siddique",
+    pharmacists: [
+      { name: "Pharm. Moni Sahu", degree: "D.Pharm, R.Ph", registrationNo: "reg/041025/0177249", phone: "+91-8090963660" },
+      { name: "Pharm. Mohd Kalim Siddique", degree: "R.Ph", role: "Registered Pharmacist" }
+    ],
     degree: "D.Pharm, R.Ph",
     registrationNo: "reg/041025/0177249",
     renewalDate: "19/01/2026",

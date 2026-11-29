@@ -142,7 +142,7 @@
               Incharge: <span id="inchargeDisplay" class="font-bold text-white">Mr. Ritesh Kumar Awasthi</span>
             </div>
             <div class="text-white/85 text-[11px] truncate">
-              Pharmacist: <span id="pharmacistDisplay" class="text-emerald-300 font-bold">Pharm. Moni Sahu</span>
+              Pharmacists: <span id="pharmacistDisplay" class="text-emerald-300 font-bold">Pharm. Moni Sahu · Pharm. Mohd Kalim Siddique</span>
             </div>
           </div>
         </div>
@@ -199,22 +199,38 @@
             <i data-lucide="map-pin" class="w-4 h-4 text-medical-royal shrink-0 mt-0.5"></i>
             <span class="leading-relaxed font-medium text-slate-700">133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur (UP) 208023</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-100">
-            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Pharmacy In-Charge</span>
-              <strong class="text-slate-900 text-xs block truncate">Mr. Ritesh Kumar Awasthi</strong>
-              <a href="tel:+918318329959" class="text-medical-royal hover:underline font-bold text-xs flex items-center gap-1.5 mt-1 font-mono">
+          <!-- Pharmacy Staff & Pharmacists Section -->
+          <div class="space-y-2 pt-1 border-t border-slate-100">
+            <!-- In-Charge Card -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Pharmacy In-Charge</span>
+                <strong class="text-slate-900 text-xs block truncate">Mr. Ritesh Kumar Awasthi</strong>
+              </div>
+              <a href="tel:+918318329959" class="text-medical-royal hover:underline font-bold text-xs flex items-center gap-1.5 font-mono bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm shrink-0">
                 <i data-lucide="phone" class="w-3.5 h-3.5 text-medical-gold"></i>
                 <span>+91 8318329959</span>
               </a>
             </div>
-            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Registered Pharmacist</span>
-              <strong class="text-slate-900 text-xs block truncate">Pharm. Moni Sahu</strong>
-              <a href="tel:+918090963660" class="text-emerald-700 hover:underline font-bold text-xs flex items-center gap-1.5 mt-1 font-mono">
-                <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>+91 8090963660</span>
-              </a>
+
+            <!-- Two Registered Pharmacists Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Registered Pharmacist</span>
+                <strong class="text-slate-900 text-xs block truncate">Pharm. Moni Sahu</strong>
+                <a href="tel:+918090963660" class="text-emerald-700 hover:underline font-bold text-xs flex items-center gap-1.5 mt-1 font-mono">
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  <span>+91 8090963660</span>
+                </a>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Registered Pharmacist</span>
+                <strong class="text-slate-900 text-xs block truncate">Pharm. Mohd Kalim Siddique</strong>
+                <span class="text-emerald-700 font-semibold text-[11px] flex items-center gap-1 mt-1">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  <span>Staff Pharmacist (R.Ph)</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -449,10 +465,16 @@
                   <span class="text-[11px] text-slate-600 font-mono">Mobile: +91 8318329959</span>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Registered Pharmacist</span>
-                  <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Moni Sahu</strong>
-                  <span class="text-[11px] text-emerald-700 font-mono font-semibold block">Reg No: reg/041025/0177249</span>
-                  <span class="text-[10px] text-slate-500 block">Renewed: 19/01/2026 · Valid till: 31/12/2030 · Mob: +91 8090963660</span>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Registered Pharmacists</span>
+                  <div class="border-b border-slate-200/80 pb-1.5 mb-1.5">
+                    <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Moni Sahu</strong>
+                    <span class="text-[11px] text-emerald-700 font-mono font-semibold block">Reg No: reg/041025/0177249</span>
+                    <span class="text-[10px] text-slate-500 block">Renewed: 19/01/2026 · Valid till: 31/12/2030</span>
+                  </div>
+                  <div>
+                    <strong class="text-slate-900 font-semibold block text-xs sm:text-sm">Pharm. Mohd Kalim Siddique</strong>
+                    <span class="text-[10px] text-emerald-700 font-semibold block">Registered Pharmacist (R.Ph)</span>
+                  </div>
                 </div>
                 <div>
                   <span class="text-[10px] uppercase font-bold text-slate-400 block">Proprietor</span>
@@ -573,7 +595,7 @@
             document.getElementById('inchargeDisplay').textContent = d.inchargeName || 'Mr. Ritesh Kumar Awasthi';
           }
           if (document.getElementById('pharmacistDisplay')) {
-            document.getElementById('pharmacistDisplay').textContent = d.pharmacistName || d.name || 'Pharm. Moni Sahu';
+            document.getElementById('pharmacistDisplay').textContent = d.pharmacistName || d.name || 'Pharm. Moni Sahu · Pharm. Mohd Kalim Siddique';
           }
           if (document.getElementById('licenseNumber')) {
             document.getElementById('licenseNumber').textContent = `${d.licenseNo || 'UP78200002144'} / ${d.licenseNo21B || 'UP78210002144'}`;

@@ -3,9 +3,25 @@
   "inchargeName": "Mr. Ritesh Kumar Awasthi",
   "inchargePhone": "+91-8318329959",
   "inchargeRole": "Pharmacy In-Charge",
-  "pharmacistName": "Pharm. Moni Sahu",
+  "pharmacistName": "Pharm. Moni Sahu & Pharm. Mohd Kalim Siddique",
   "pharmacistPhone": "+91-8090963660",
-  "name": "Pharm. Moni Sahu",
+  "pharmacists": [
+    {
+      "name": "Pharm. Moni Sahu",
+      "degree": "D.Pharm, R.Ph",
+      "role": "Registered Pharmacist",
+      "registrationNo": "reg/041025/0177249",
+      "renewalDate": "19/01/2026",
+      "validTill": "31/12/2030",
+      "phone": "+91-8090963660"
+    },
+    {
+      "name": "Pharm. Mohd Kalim Siddique",
+      "degree": "R.Ph",
+      "role": "Registered Pharmacist"
+    }
+  ],
+  "name": "Pharm. Moni Sahu & Pharm. Mohd Kalim Siddique",
   "degree": "D.Pharm, R.Ph",
   "registrationNo": "reg/041025/0177249",
   "renewalDate": "19/01/2026",
