@@ -111,7 +111,19 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full bg-medical-navy hover:bg-blue-950 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
+        <!-- Authorized Credentials Helper Card -->
+        <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 space-y-1">
+          <div class="flex items-center gap-1.5 font-bold text-slate-800">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medical-royal"></i>
+            <span>Authorized Pharmacy Staff Credentials</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+            <span>User ID: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200 text-medical-royal">admin</code></span>
+            <span>Password: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200 text-medical-royal">medicos123</code></span>
+          </div>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="w-full bg-medical-navy hover:bg-blue-950 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm mt-2 active:scale-[0.99]">
           <i data-lucide="log-in" class="w-4 h-4 text-medical-gold"></i>
           <span>Login to Pharmacy Portal</span>
         </button>
@@ -335,319 +347,6 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT: AUTH & EXCEL UPLOAD LOGIC -->
-  <!-- ========================================== -->
-  <script>
-    let adminMedicines = [];
-    let currentAuthToken = localStorage.getItem('bmtc_admin_token') || null;
-
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      checkAuthStatus();
-      setupAdminDropzone();
-    });
-
-    // Check if session token is still valid
-    async function checkAuthStatus() {
-      if (!currentAuthToken) {
-        showLoginScreen();
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/check-auth', {
-          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
-        });
-        const data = await res.json();
-        if (data.success) {
-          showDashboard(data.displayName || data.username);
-          loadAdminInventory();
-        } else {
-          showLoginScreen();
-        }
-      } catch (e) {
-        showLoginScreen();
-      }
-    }
-
-    function showLoginScreen() {
-      document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('adminDashboard').classList.add('hidden');
-      localStorage.removeItem('bmtc_admin_token');
-      currentAuthToken = null;
-    }
-
-    function showDashboard(userName) {
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('adminDashboard').classList.remove('hidden');
-      document.getElementById('adminUserDisplay').textContent = userName || 'Staff User';
-      lucide.createIcons();
-    }
-
-    // Handle Login
-    async function handleLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('usernameInput').value.trim();
-      const password = document.getElementById('passwordInput').value.trim();
-      const errorElem = document.getElementById('loginErrorMsg');
-
-      errorElem.classList.add('hidden');
-
-      try {
-        const res = await fetch('/api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-        const data = await res.json();
-        if (data.success) {
-          currentAuthToken = data.token;
-          localStorage.setItem('bmtc_admin_token', currentAuthToken);
-          showDashboard(data.user.displayName);
-          loadAdminInventory();
-        } else {
-          errorElem.textContent = data.error || 'Invalid credentials.';
-          errorElem.classList.remove('hidden');
-        }
-      } catch (err) {
-        errorElem.textContent = 'Server connection error.';
-        errorElem.classList.remove('hidden');
-      }
-    }
-
-    // Handle Logout
-    async function handleLogout() {
-      try {
-        await fetch('/api/logout', { method: 'POST' });
-      } catch (e) {}
-      showLoginScreen();
-    }
-
-    // Load Admin Inventory with 5 Columns
-    async function loadAdminInventory() {
-      try {
-        const res = await fetch('/api/admin/inventory', {
-          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
-        });
-        const data = await res.json();
-        if (data.success) {
-          adminMedicines = data.medicines || [];
-          renderAdminTable();
-          updateAdminKPIs();
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    // Render Admin Table (Strict 5 Columns in exact Excel order)
-    function renderAdminTable() {
-      const tbody = document.getElementById('adminTableBody');
-      tbody.innerHTML = '';
-
-      if (adminMedicines.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-14 text-center">
-              <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
-                <i data-lucide="file-spreadsheet" class="w-10 h-10 text-slate-300"></i>
-                <p class="font-bold text-sm text-slate-700">No Pharmacy Inventory Uploaded Yet</p>
-                <p class="text-xs text-slate-400 max-w-sm">Upload your Excel spreadsheet (.xlsx / .xls) above. The medicines will be parsed and displayed in exact sequential order in both Admin and Patient portals.</p>
-              </div>
-            </td>
-          </tr>
-        `;
-        document.getElementById('adminShowingCount').textContent = `0 medicines in current inventory`;
-        lucide.createIcons();
-        return;
-      }
-
-      adminMedicines.forEach((m, idx) => {
-        const ptrVal = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
-        const ptcVal = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
-
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/70 border-b border-slate-100 transition-colors';
-        tr.innerHTML = `
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-center text-slate-400 font-mono text-xs">${m.sno || (idx + 1)}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-700 font-medium">${m.manufacturer || 'Standard'}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 font-bold text-slate-900">${m.brand || m.name || '-'}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-600 text-xs">${m.generic || '-'}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-semibold text-slate-800 font-mono">
-            ${ptrVal > 0 ? '₹' + ptrVal.toFixed(2) : '-'}
-          </td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 bg-emerald-50/30 font-mono">
-            ${ptcVal > 0 ? '₹' + ptcVal.toFixed(2) : '-'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById('adminShowingCount').textContent = `Showing all ${adminMedicines.length} medicines (In exact Excel order)`;
-      lucide.createIcons();
-    }
-
-    // Update KPI Summary (No profit margins exposed)
-    function updateAdminKPIs() {
-      let totalUnitsSum = 0;
-      let totalPtrSum = 0;
-      let totalPtcSum = 0;
-
-      adminMedicines.forEach(m => {
-        const qty = parseInt(m.qty) || 100;
-        const ptr = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
-        const ptc = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
-
-        totalUnitsSum += qty;
-        totalPtrSum += (ptr * qty);
-        totalPtcSum += (ptc * qty);
-      });
-
-      document.getElementById('adminKpiTotal').textContent = adminMedicines.length.toLocaleString();
-      document.getElementById('adminKpiUnits').textContent = totalUnitsSum.toLocaleString();
-      document.getElementById('adminKpiCost').textContent = '₹' + Math.round(totalPtrSum).toLocaleString('en-IN');
-      document.getElementById('adminKpiSell').textContent = '₹' + Math.round(totalPtcSum).toLocaleString('en-IN');
-    }
-
-    // Setup Drag and Drop Uploader
-    function setupAdminDropzone() {
-      const dropzone = document.getElementById('adminDropzone');
-      const fileInput = document.getElementById('adminExcelInput');
-
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('border-emerald-600', 'bg-emerald-100/50');
-      });
-
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
-      });
-
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
-        if (e.dataTransfer.files.length) {
-          uploadWeeklyExcel(e.dataTransfer.files[0]);
-        }
-      });
-
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files.length) {
-          uploadWeeklyExcel(e.target.files[0]);
-        }
-      });
-    }
-
-    async function uploadWeeklyExcel(file) {
-      if (!file) return;
-
-      const formData = new FormData();
-      formData.append('excelFile', file);
-
-      const banner = document.getElementById('uploadResultBanner');
-      const bannerText = document.getElementById('uploadResultText');
-
-      banner.classList.remove('hidden');
-      bannerText.textContent = `Uploading and parsing ${file.name}...`;
-
-      try {
-        const res = await fetch('/api/upload-excel', {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${currentAuthToken}` },
-          body: formData
-        });
-
-        const data = await res.json();
-        if (data.success) {
-          adminMedicines = data.medicines || [];
-          renderAdminTable();
-          updateAdminKPIs();
-
-          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
-          bannerText.textContent = `✅ Successfully uploaded ${file.name} (${data.count} medicines synced in proper order with patient view)`;
-        } else {
-          banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
-          bannerText.textContent = `❌ Upload failed: ${data.error}`;
-        }
-      } catch (err) {
-        banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
-        bannerText.textContent = '❌ Server connection error during upload.';
-      }
-    }
-
-      try {
-        const res = await fetch('/api/upload-excel', {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${currentAuthToken}` },
-          body: formData
-        });
-
-        const data = await res.json();
-        if (data.success) {
-          adminMedicines = data.medicines || [];
-          renderAdminTable();
-          updateAdminKPIs();
-
-          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
-          bannerText.textContent = `✅ Successfully uploaded ${file.name} for ${month} · ${week} (${data.count} medicines synced in proper order with patient view)`;
-        } else {
-          banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
-          bannerText.textContent = `❌ Upload failed: ${data.error}`;
-        }
-      } catch (err) {
-        banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
-        bannerText.textContent = '❌ Server connection error during upload.';
-      }
-    }
-
-    function downloadAdminExcel() {
-      window.location.href = `/api/admin/export-excel?token=${currentAuthToken}`;
-    }
-
-    function openCertificateModal() {
-      document.getElementById('certificateModal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-    function closeCertificateModal() {
-      document.getElementById('certificateModal').classList.add('hidden');
-    }
-
-    function switchCertTab(tab) {
-      const recordTab = document.getElementById('certTabRecord');
-      const pdfTab = document.getElementById('certTabPdf');
-      const recordBtn = document.getElementById('certTabRecordBtn');
-      const pdfBtn = document.getElementById('certTabPdfBtn');
-
-      if (tab === 'record') {
-        recordTab.classList.remove('hidden');
-        pdfTab.classList.add('hidden');
-        recordBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
-        pdfBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
-      } else {
-        recordTab.classList.add('hidden');
-        pdfTab.classList.remove('hidden');
-        pdfBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
-        recordBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
-      }
-      lucide.createIcons();
-    }
-
-    function copyToClipboard(text, btnElement) {
-      navigator.clipboard.writeText(text).then(() => {
-        const originalHtml = btnElement.innerHTML;
-        btnElement.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>';
-        lucide.createIcons();
-        setTimeout(() => {
-          btnElement.innerHTML = originalHtml;
-          lucide.createIcons();
-        }, 1800);
-      }).catch(err => {
-        alert('License Number: ' + text);
-      });
-    }
-  </script>
-
-  <!-- ========================================== -->
   <!-- MODAL: PHARMACY DRUG LICENSE CERTIFICATE (FORM 20B & 21B) -->
   <!-- ========================================== -->
   <div id="certificateModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-y-auto">
@@ -853,6 +552,317 @@
 
     </div>
   </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: AUTH & EXCEL UPLOAD LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    let adminMedicines = [];
+    let currentAuthToken = localStorage.getItem('bmtc_admin_token') || null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      checkAuthStatus();
+      setupAdminDropzone();
+    });
+
+    // Check if session token is still valid
+    async function checkAuthStatus() {
+      if (!currentAuthToken) {
+        showLoginScreen();
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/check-auth', {
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          showDashboard(data.displayName || data.username);
+          loadAdminInventory();
+        } else {
+          showLoginScreen();
+        }
+      } catch (e) {
+        showLoginScreen();
+      }
+    }
+
+    function showLoginScreen() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      localStorage.removeItem('bmtc_admin_token');
+      currentAuthToken = null;
+    }
+
+    function showDashboard(userName) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      document.getElementById('adminUserDisplay').textContent = userName || 'Staff User';
+      lucide.createIcons();
+    }
+
+    // Handle Login
+    async function handleLogin(e) {
+      e.preventDefault();
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const username = usernameInput ? usernameInput.value.trim() : '';
+      const password = passwordInput ? passwordInput.value.trim() : '';
+      const errorElem = document.getElementById('loginErrorMsg');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      if (errorElem) errorElem.classList.add('hidden');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-medical-gold inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span>Authenticating Staff...</span>
+        `;
+      }
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data.success && data.token) {
+          currentAuthToken = data.token;
+          localStorage.setItem('bmtc_admin_token', currentAuthToken);
+          showDashboard((data.user && data.user.displayName) || 'Pharmacy Staff');
+          loadAdminInventory();
+        } else {
+          if (errorElem) {
+            errorElem.textContent = data.error || 'Invalid User ID or Password. Default: admin / medicos123';
+            errorElem.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        if (errorElem) {
+          errorElem.textContent = 'Server connection error. Please try again.';
+          errorElem.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4 text-medical-gold"></i><span>Login to Pharmacy Portal</span>';
+          lucide.createIcons();
+        }
+      }
+    }
+
+    // Handle Logout
+    async function handleLogout() {
+      try {
+        await fetch('/api/logout', { method: 'POST' });
+      } catch (e) {}
+      showLoginScreen();
+    }
+
+    // Load Admin Inventory with 5 Columns
+    async function loadAdminInventory() {
+      try {
+        const res = await fetch('/api/admin/inventory', {
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = data.medicines || [];
+          renderAdminTable();
+          updateAdminKPIs();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Render Admin Table (Strict 5 Columns in exact Excel order)
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      if (adminMedicines.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-14 text-center">
+              <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
+                <i data-lucide="file-spreadsheet" class="w-10 h-10 text-slate-300"></i>
+                <p class="font-bold text-sm text-slate-700">No Pharmacy Inventory Uploaded Yet</p>
+                <p class="text-xs text-slate-400 max-w-sm">Upload your Excel spreadsheet (.xlsx / .xls) above. The medicines will be parsed and displayed in exact sequential order in both Admin and Patient portals.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        document.getElementById('adminShowingCount').textContent = `0 medicines in current inventory`;
+        lucide.createIcons();
+        return;
+      }
+
+      adminMedicines.forEach((m, idx) => {
+        const ptrVal = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
+        const ptcVal = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 border-b border-slate-100 transition-colors';
+        tr.innerHTML = `
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-center text-slate-400 font-mono text-xs">${m.sno || (idx + 1)}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-700 font-medium">${m.manufacturer || 'Standard'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 font-bold text-slate-900">${m.brand || m.name || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-600 text-xs">${m.generic || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-semibold text-slate-800 font-mono">
+            ${ptrVal > 0 ? '₹' + ptrVal.toFixed(2) : '-'}
+          </td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 bg-emerald-50/30 font-mono">
+            ${ptcVal > 0 ? '₹' + ptcVal.toFixed(2) : '-'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('adminShowingCount').textContent = `Showing all ${adminMedicines.length} medicines (In exact Excel order)`;
+      lucide.createIcons();
+    }
+
+    // Update KPI Summary (No profit margins exposed)
+    function updateAdminKPIs() {
+      let totalUnitsSum = 0;
+      let totalPtrSum = 0;
+      let totalPtcSum = 0;
+
+      adminMedicines.forEach(m => {
+        const qty = parseInt(m.qty) || 100;
+        const ptr = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
+        const ptc = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
+
+        totalUnitsSum += qty;
+        totalPtrSum += (ptr * qty);
+        totalPtcSum += (ptc * qty);
+      });
+
+      document.getElementById('adminKpiTotal').textContent = adminMedicines.length.toLocaleString();
+      document.getElementById('adminKpiUnits').textContent = totalUnitsSum.toLocaleString();
+      document.getElementById('adminKpiCost').textContent = '₹' + Math.round(totalPtrSum).toLocaleString('en-IN');
+      document.getElementById('adminKpiSell').textContent = '₹' + Math.round(totalPtcSum).toLocaleString('en-IN');
+    }
+
+    // Setup Drag and Drop Uploader
+    function setupAdminDropzone() {
+      const dropzone = document.getElementById('adminDropzone');
+      const fileInput = document.getElementById('adminExcelInput');
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-emerald-600', 'bg-emerald-100/50');
+        if (e.dataTransfer.files.length) {
+          uploadWeeklyExcel(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          uploadWeeklyExcel(e.target.files[0]);
+        }
+      });
+    }
+
+    async function uploadWeeklyExcel(file) {
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('excelFile', file);
+
+      const banner = document.getElementById('uploadResultBanner');
+      const bannerText = document.getElementById('uploadResultText');
+
+      banner.classList.remove('hidden');
+      bannerText.textContent = `Uploading and parsing ${file.name}...`;
+
+      try {
+        const res = await fetch('/api/upload-excel', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = data.medicines || [];
+          renderAdminTable();
+          updateAdminKPIs();
+
+          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
+          bannerText.textContent = `✅ Successfully uploaded ${file.name} (${data.count} medicines synced in proper order with patient view)`;
+        } else {
+          banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+          bannerText.textContent = `❌ Upload failed: ${data.error}`;
+        }
+      } catch (err) {
+        banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+        bannerText.textContent = '❌ Server connection error during upload.';
+      }
+    }
+
+    function downloadAdminExcel() {
+      window.location.href = `/api/admin/export-excel?token=${currentAuthToken}`;
+    }
+
+    function openCertificateModal() {
+      document.getElementById('certificateModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function switchCertTab(tab) {
+      const recordTab = document.getElementById('certTabRecord');
+      const pdfTab = document.getElementById('certTabPdf');
+      const recordBtn = document.getElementById('certTabRecordBtn');
+      const pdfBtn = document.getElementById('certTabPdfBtn');
+
+      if (tab === 'record') {
+        recordTab.classList.remove('hidden');
+        pdfTab.classList.add('hidden');
+        recordBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
+        pdfBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
+      } else {
+        recordTab.classList.add('hidden');
+        pdfTab.classList.remove('hidden');
+        pdfBtn.className = "px-3 py-1.5 rounded-lg bg-white text-medical-navy shadow-sm border border-slate-200 font-bold flex items-center gap-1.5 transition-all";
+        recordBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all";
+      }
+      lucide.createIcons();
+    }
+
+    function copyToClipboard(text, btnElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btnElement.innerHTML = originalHtml;
+          lucide.createIcons();
+        }, 1800);
+      }).catch(err => {
+        alert('License Number: ' + text);
+      });
+    }
   </script>
 </body>
 </html>
