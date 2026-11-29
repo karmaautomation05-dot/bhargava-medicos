@@ -90,7 +90,8 @@ function requireAuth(req, res, next) {
   return res.status(401).json({ success: false, error: 'Unauthorized. Please login as pharmacy staff.' });
 }
 
-// Function to Parse Excel Buffer or File
+// Function to Parse Excel Buffer or File with 5 Required Columns:
+// 1. Manufacture Name, 2. Brand Name, 3. Generic Drug Name, 4. PTR (Hospital), 5. PTC (Consumer)
 function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
   const workbook = XLSX.read(buffer, { type: 'buffer' });
   const firstSheetName = workbook.SheetNames[0];
@@ -105,11 +106,15 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
     if (!Array.isArray(rows[i])) continue;
     const rowStr = rows[i].map(c => String(c || '').toLowerCase()).join(' ');
     if (
+      rowStr.includes('brand') ||
+      rowStr.includes('manufactur') ||
+      rowStr.includes('generic') ||
+      rowStr.includes('ptr') ||
+      rowStr.includes('ptc') ||
       rowStr.includes('medicine') ||
       rowStr.includes('name') ||
-      rowStr.includes('item') ||
-      rowStr.includes('cost') ||
       rowStr.includes('mrp') ||
+      rowStr.includes('cost') ||
       rowStr.includes('price')
     ) {
       headerRowIdx = i;
@@ -121,38 +126,80 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
   const headers = rows[headerRowIdx].map(h => String(h || '').trim().toLowerCase());
 
   const colIndex = {
-    id: headers.findIndex(h => h.includes('id') || h.includes('code')),
-    name: headers.findIndex(h => h.includes('medicine') || h.includes('name') || h.includes('item') || h.includes('product')),
-    category: headers.findIndex(h => h.includes('category') || h.includes('type') || h.includes('form')),
+    manufacturer: headers.findIndex(h => h.includes('manufactur') || h.includes('mfg') || h.includes('mfr') || h.includes('company') || h.includes('make') || h.includes('producer')),
+    brand: headers.findIndex(h => h.includes('brand') || h.includes('trade') || h.includes('product') || h.includes('medicine') || h.includes('item') || (h.includes('name') && !h.includes('generic') && !h.includes('manufactur'))),
+    generic: headers.findIndex(h => h.includes('generic') || h.includes('salt') || h.includes('composition') || h.includes('molecule') || h.includes('formula') || h.includes('drug') || h.includes('category') || h.includes('type')),
+    ptr: headers.findIndex(h => h.includes('ptr') || h.includes('price to retail') || h.includes('retail price') || h.includes('hospital') || h.includes('purchase') || h.includes('cost') || /\bcp\b/.test(h)),
+    ptc: headers.findIndex(h => h.includes('ptc') || h.includes('price to consumer') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h) || h.includes('patient') || h.includes('sale')),
+    qty: headers.findIndex(h => h.includes('quantity') || h.includes('qty') || h.includes('stock')),
     batch: headers.findIndex(h => h.includes('batch') || h.includes('lot')),
     expiry: headers.findIndex(h => h.includes('expiry') || h.includes('exp')),
-    qty: headers.findIndex(h => h.includes('quantity') || h.includes('qty') || h.includes('stock')),
-    cost: headers.findIndex(h => h.includes('cost') || h.includes('purchase') || h.includes('cp') || h.includes('buy')),
-    sell: headers.findIndex(h => h.includes('sell') || h.includes('sale') || h.includes('mrp') || h.includes('sp') || h.includes('retail'))
+    id: headers.findIndex(h => h.includes('id') || h.includes('code'))
   };
+
+  // If ptr and ptc matched the same column, resolve them properly
+  if (colIndex.ptr !== -1 && colIndex.ptr === colIndex.ptc) {
+    const altPtc = headers.findIndex((h, idx) => idx !== colIndex.ptr && (h.includes('ptc') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h)));
+    if (altPtc !== -1) {
+      colIndex.ptc = altPtc;
+    } else {
+      const altPtr = headers.findIndex((h, idx) => idx !== colIndex.ptc && (h.includes('ptr') || h.includes('retail') || h.includes('hospital') || h.includes('purchase') || h.includes('cost') || /\bcp\b/.test(h)));
+      if (altPtr !== -1) colIndex.ptr = altPtr;
+    }
+  }
 
   const parsed = [];
   for (let r = headerRowIdx + 1; r < rows.length; r++) {
     const row = rows[r];
     if (!row || row.length === 0) continue;
 
-    let name = '';
-    if (colIndex.name !== -1 && row[colIndex.name]) {
-      name = String(row[colIndex.name]).trim();
+    // 1. Manufacturer Name
+    let manufacturer = '';
+    if (colIndex.manufacturer !== -1 && row[colIndex.manufacturer]) {
+      manufacturer = String(row[colIndex.manufacturer]).trim();
+    }
+
+    // 2. Brand Name
+    let brand = '';
+    if (colIndex.brand !== -1 && row[colIndex.brand]) {
+      brand = String(row[colIndex.brand]).trim();
     } else {
+      // Fallback: search for first non-numeric text column
       for (let c = 0; c < row.length; c++) {
-        if (row[c] && isNaN(row[c]) && String(row[c]).trim().length > 1) {
-          name = String(row[c]).trim();
+        if (c !== colIndex.manufacturer && row[c] && isNaN(row[c]) && String(row[c]).trim().length > 1) {
+          brand = String(row[c]).trim();
           break;
         }
       }
     }
 
-    if (!name) continue;
+    if (!brand && !manufacturer) continue;
+    if (!brand) brand = 'Unnamed Item ' + (parsed.length + 1);
+    if (!manufacturer) manufacturer = 'Standard Healthcare';
 
-    const cost = colIndex.cost !== -1 ? parseFloat(row[colIndex.cost]) : 0;
-    const sell = colIndex.sell !== -1 ? parseFloat(row[colIndex.sell]) : 0;
-    const qty = colIndex.qty !== -1 ? parseInt(row[colIndex.qty]) : 0;
+    // 3. Generic Drug Name
+    let generic = '';
+    if (colIndex.generic !== -1 && row[colIndex.generic]) {
+      generic = String(row[colIndex.generic]).trim();
+    } else {
+      generic = '-';
+    }
+
+    // 4. PTR - Price to Retail (Hospital)
+    let ptr = 0;
+    if (colIndex.ptr !== -1 && row[colIndex.ptr]) {
+      ptr = parseFloat(String(row[colIndex.ptr]).replace(/[^0-9.]/g, '')) || 0;
+    }
+
+    // 5. PTC - Price to Consumer (Patient MRP)
+    let ptc = 0;
+    if (colIndex.ptc !== -1 && row[colIndex.ptc]) {
+      ptc = parseFloat(String(row[colIndex.ptc]).replace(/[^0-9.]/g, '')) || 0;
+    } else if (ptr > 0) {
+      ptc = ptr; // fallback
+    }
+
+    const qty = colIndex.qty !== -1 ? parseInt(row[colIndex.qty]) : 100;
     const batch = colIndex.batch !== -1 && row[colIndex.batch] ? String(row[colIndex.batch]).trim() : '-';
     let expiry = colIndex.expiry !== -1 && row[colIndex.expiry] ? row[colIndex.expiry] : '-';
 
@@ -161,18 +208,22 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
       expiry = d.toISOString().split('T')[0];
     }
 
-    const category = colIndex.category !== -1 && row[colIndex.category] ? String(row[colIndex.category]).trim() : 'General';
-    const id = colIndex.id !== -1 && row[colIndex.id] ? String(row[colIndex.id]).trim() : 'ITEM-' + (parsed.length + 1);
+    const id = colIndex.id !== -1 && row[colIndex.id] ? String(row[colIndex.id]).trim() : 'MED-' + (parsed.length + 1);
 
     parsed.push({
       id,
-      name,
-      category,
-      batch,
-      expiry: String(expiry),
-      qty: isNaN(qty) ? 0 : qty,
-      cost: isNaN(cost) ? 0 : cost,
-      sell: isNaN(sell) ? 0 : sell
+      manufacturer,
+      brand,
+      name: brand, // alias
+      generic,
+      category: generic, // alias
+      ptr: isNaN(ptr) ? 0 : ptr,
+      cost: isNaN(ptr) ? 0 : ptr, // alias
+      ptc: isNaN(ptc) ? 0 : ptc,
+      sell: isNaN(ptc) ? 0 : ptc, // alias
+      qty: isNaN(qty) ? 100 : qty,
+      batch: String(batch),
+      expiry: String(expiry)
     });
   }
 
@@ -243,61 +294,64 @@ app.get('/api/check-auth', (req, res) => {
 });
 
 // -------------------------------------------------------------
-// 1. PATIENT PUBLIC ROUTES (SIMPLE, READ-ONLY, ONLY WEEKLY REPORT)
+// 1. PATIENT PUBLIC ROUTES (SIMPLE, READ-ONLY, DOWNLOAD CURRENTLY AVAILABLE)
 // -------------------------------------------------------------
 
-// GET: Patient public list (strictly shows Medicine Name, Category, Stock Status & MRP - NO COST PRICE)
+// GET: Patient public list of currently available medicines (5 columns)
 app.get('/api/patient-medicines', (req, res) => {
   const inv = readJson(INVENTORY_FILE, { medicines: [] });
-  const meds = (inv.medicines || []).map(m => ({
-    name: m.name,
-    category: m.category,
-    status: m.qty > 20 ? 'In Stock' : (m.qty > 0 ? 'Limited Stock' : 'Out of Stock'),
-    price: m.sell
+  const meds = (inv.medicines || []).map((m, idx) => ({
+    sno: idx + 1,
+    manufacturer: m.manufacturer || 'Standard',
+    brand: m.brand || m.name || '-',
+    generic: m.generic || m.category || '-',
+    ptr: parseFloat(m.ptr || m.cost || 0),
+    ptc: parseFloat(m.ptc || m.sell || 0),
+    status: (m.qty === undefined || m.qty > 0) ? 'Available' : 'Out of Stock'
   }));
 
   res.json({
     success: true,
-    lastUpdated: inv.lastUpdated || 'Current Week',
+    lastUpdated: inv.lastUpdated || 'Current Inventory',
     count: meds.length,
     medicines: meds
   });
 });
 
-// GET: Patient Download Weekly Report (.xlsx)
-app.get('/api/download-weekly-report', (req, res) => {
+// GET: Patient Download Currently Available Medicines (.xlsx)
+app.get(['/api/download-available-medicines', '/api/download-weekly-report'], (req, res) => {
   try {
-    const selectedMonth = req.query.month || 'November 2026';
-    const selectedWeek = req.query.week || 'Week 4 (22nd - 28th)';
     const inv = readJson(INVENTORY_FILE, { medicines: [] });
     const meds = inv.medicines || [];
 
     const reportRows = [
-      ['BHARGAVA MEDICOS - WEEKLY MEDICINE AVAILABILITY REPORT'],
+      ['BHARGAVA MEDICOS - CURRENTLY AVAILABLE MEDICINES IN PHARMACY'],
       ['Bhargava Medical and Trauma Centre, 30E, O Block, Kidwai Nagar, Kanpur | 24x7 Helpline: +91-7309038872'],
-      [`Report Period: ${selectedMonth} · ${selectedWeek} | Generated On: ${new Date().toLocaleDateString('en-IN')}`],
+      [`Hospital In-House Pharmacy Price List | Generated On: ${new Date().toLocaleDateString('en-IN')}`],
       [''],
-      ['S.No', 'Medicine / Product Name', 'Category', 'Availability Status', 'MRP / Retail Price (₹)']
+      ['S.No', 'Manufacture Name', 'Brand Name', 'Generic Drug Name', 'PTR - Price to Retail (Hospital) (₹)', 'PTC - Price to Consumer (₹)']
     ];
 
     meds.forEach((m, idx) => {
-      const status = m.qty > 20 ? 'Available (In Stock)' : (m.qty > 0 ? 'Limited Stock' : 'Out of Stock');
+      const ptrVal = parseFloat(m.ptr || m.cost || 0);
+      const ptcVal = parseFloat(m.ptc || m.sell || 0);
       reportRows.push([
         idx + 1,
-        m.name,
-        m.category,
-        status,
-        m.sell ? `₹${parseFloat(m.sell).toFixed(2)}` : 'On Request'
+        m.manufacturer || 'Standard',
+        m.brand || m.name || '-',
+        m.generic || m.category || '-',
+        ptrVal > 0 ? `₹${ptrVal.toFixed(2)}` : 'On Request',
+        ptcVal > 0 ? `₹${ptcVal.toFixed(2)}` : 'On Request'
       ]);
     });
 
     const ws = XLSX.utils.aoa_to_sheet(reportRows);
-    ws['!cols'] = [{ wch: 6 }, { wch: 38 }, { wch: 16 }, { wch: 22 }, { wch: 22 }];
+    ws['!cols'] = [{ wch: 6 }, { wch: 28 }, { wch: 32 }, { wch: 32 }, { wch: 28 }, { wch: 26 }];
 
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Weekly_Report');
+    XLSX.utils.book_append_sheet(wb, ws, 'Available_Medicines');
 
-    const safeFilename = `Bhargava_Medicos_Report_${selectedMonth.replace(/[^a-zA-Z0-9]/g, '_')}_${selectedWeek.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`;
+    const safeFilename = `Bhargava_Medicos_Available_Medicines.xlsx`;
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
     res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -311,37 +365,43 @@ app.get('/api/download-weekly-report', (req, res) => {
 // 2. PHARMACY ADMIN ROUTES (PROTECTED WITH USER ID & PASSWORD)
 // -------------------------------------------------------------
 
-// GET: Full Admin Inventory with Cost Price & Selling Price (Protected)
+// GET: Full Admin Inventory with 5 requested columns (Protected)
 app.get('/api/admin/inventory', requireAuth, (req, res) => {
   const inv = readJson(INVENTORY_FILE, { medicines: [] });
   res.json({
     success: true,
-    sourceFile: inv.sourceFile || 'weekly_sheet.xlsx',
+    sourceFile: inv.sourceFile || 'pharmacy_stock.xlsx',
     lastUpdated: inv.lastUpdated || '-',
     count: (inv.medicines || []).length,
-    medicines: inv.medicines || []
+    medicines: (inv.medicines || []).map((m, idx) => ({
+      sno: idx + 1,
+      id: m.id || `MED-${idx + 1}`,
+      manufacturer: m.manufacturer || 'Standard',
+      brand: m.brand || m.name || '-',
+      generic: m.generic || m.category || '-',
+      ptr: parseFloat(m.ptr || m.cost || 0),
+      ptc: parseFloat(m.ptc || m.sell || 0),
+      qty: m.qty !== undefined ? m.qty : 100,
+      batch: m.batch || '-',
+      expiry: m.expiry || '-'
+    }))
   });
 });
 
-// POST: Pharmacy Admin Uploads Weekly Excel Sheet
+// POST: Pharmacy Admin Uploads Pharmacy Inventory Excel Sheet
 app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ success: false, error: 'No Excel file provided.' });
     }
 
-    const month = req.body.month || 'November 2026';
-    const week = req.body.week || 'Week 4 (22nd - 28th)';
-
     const parsedMedicines = parseExcelData(req.file.buffer, req.file.originalname);
     if (parsedMedicines.length === 0) {
-      return res.status(400).json({ success: false, error: 'Could not extract valid medicine records from this Excel file. Ensure columns include Medicine Name, Price, Qty.' });
+      return res.status(400).json({ success: false, error: 'Could not extract valid medicine records. Ensure columns include Brand/Medicine Name and Prices.' });
     }
 
     const payload = {
       sourceFile: req.file.originalname,
-      month: month,
-      week: week,
       lastUpdated: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
       medicines: parsedMedicines
     };
@@ -351,11 +411,9 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
 
     // Save physical backup copy to weekly_excel/
     try {
-      const safeMonth = month.replace(/[^a-zA-Z0-9]/g, '_');
-      const safeWeek = week.replace(/[^a-zA-Z0-9]/g, '_');
       const backupDir = process.env.VERCEL ? '/tmp' : BACKEND_EXCEL_DIR;
       if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
-      const backupPath = path.join(backupDir, `${safeMonth}_${safeWeek}_${req.file.originalname}`);
+      const backupPath = path.join(backupDir, `uploaded_${Date.now()}_${req.file.originalname}`);
       fs.writeFileSync(backupPath, req.file.buffer);
     } catch (e) {
       console.warn('Backup save warning:', e.message);
@@ -363,10 +421,8 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
 
     res.json({
       success: true,
-      message: `Successfully uploaded ${req.file.originalname} for ${month} · ${week}.`,
+      message: `Successfully uploaded ${req.file.originalname} (${parsedMedicines.length} medicines synced).`,
       filename: req.file.originalname,
-      month: month,
-      week: week,
       count: parsedMedicines.length,
       medicines: parsedMedicines
     });
@@ -376,24 +432,25 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
   }
 });
 
-// GET: Admin Export Full Financial Stock Sheet
+// GET: Admin Export Stock Sheet
 app.get('/api/admin/export-excel', requireAuth, (req, res) => {
   try {
     const inv = readJson(INVENTORY_FILE, { medicines: [] });
     const meds = inv.medicines || [];
 
-    const exportRows = meds.map(m => {
+    const exportRows = meds.map((m, idx) => {
+      const ptrVal = parseFloat(m.ptr || m.cost || 0);
+      const ptcVal = parseFloat(m.ptc || m.sell || 0);
       return {
-        'Item ID': m.id,
-        'Medicine Name': m.name,
-        'Category': m.category,
-        'Batch No': m.batch,
-        'Expiry Date': m.expiry,
-        'Stock Qty': m.qty,
-        'Cost Price (₹)': m.cost,
-        'Selling Price (₹)': m.sell,
-        'Total Cost Value (₹)': (m.cost * m.qty).toFixed(2),
-        'Total Sales Value (₹)': (m.sell * m.qty).toFixed(2)
+        'S.No': idx + 1,
+        'Manufacture Name': m.manufacturer || 'Standard',
+        'Brand Name': m.brand || m.name || '-',
+        'Generic Drug Name': m.generic || m.category || '-',
+        'PTR - Price to Retail (Hospital) (₹)': ptrVal,
+        'PTC - Price to Consumer (₹)': ptcVal,
+        'Stock Qty': m.qty !== undefined ? m.qty : 100,
+        'Batch No': m.batch || '-',
+        'Expiry Date': m.expiry || '-'
       };
     });
 
@@ -402,7 +459,7 @@ app.get('/api/admin/export-excel', requireAuth, (req, res) => {
     XLSX.utils.book_append_sheet(wb, ws, 'Bhargava_Medicos_Stock');
 
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
-    res.setHeader('Content-Disposition', 'attachment; filename="Bhargava_Medicos_Admin_Stock.xlsx"');
+    res.setHeader('Content-Disposition', 'attachment; filename="Bhargava_Medicos_Stock.xlsx"');
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.send(buffer);
   } catch (err) {

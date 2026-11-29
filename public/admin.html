@@ -191,57 +191,14 @@
               <i data-lucide="upload" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="font-serif font-bold text-slate-900 text-base sm:text-lg">Upload Weekly Pharmacy Excel Sheet</h3>
-              <p class="text-xs text-slate-500">Upload new medicine stock with Cost Prices & Selling Prices for the week</p>
+              <h3 class="font-serif font-bold text-slate-900 text-base sm:text-lg">Upload Pharmacy Inventory Excel Sheet</h3>
+              <p class="text-xs text-slate-500">Upload stock spreadsheet with 5 columns: Manufacturer, Brand, Generic Drug, PTR (Hospital) & PTC (Consumer)</p>
             </div>
           </div>
 
           <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 w-fit">
             Protected Pharmacy Uploader
           </span>
-        </div>
-
-        <!-- Month & Week Selectors for Target Excel Report -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-          <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
-            <i data-lucide="calendar" class="w-4 h-4 text-emerald-600"></i>
-            <span>Select Target Period for this Weekly Excel Upload:</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div>
-              <label for="adminUploadMonth" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
-                1. Select Month
-              </label>
-              <select id="adminUploadMonth" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-medical-royal">
-                <option value="November 2026" selected>November 2026</option>
-                <option value="December 2026">December 2026</option>
-                <option value="January 2027">January 2027</option>
-                <option value="February 2027">February 2027</option>
-                <option value="March 2027">March 2027</option>
-                <option value="April 2027">April 2027</option>
-                <option value="May 2027">May 2027</option>
-                <option value="June 2027">June 2027</option>
-                <option value="July 2027">July 2027</option>
-                <option value="August 2027">August 2027</option>
-                <option value="September 2027">September 2027</option>
-                <option value="October 2027">October 2027</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="adminUploadWeek" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
-                2. Select Week of Month
-              </label>
-              <select id="adminUploadWeek" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-medical-royal">
-                <option value="Week 4 (22nd - 28th)" selected>Week 4 (22nd - 28th) · Current</option>
-                <option value="Week 1 (1st - 7th)">Week 1 (1st - 7th)</option>
-                <option value="Week 2 (8th - 14th)">Week 2 (8th - 14th)</option>
-                <option value="Week 3 (15th - 21st)">Week 3 (15th - 21st)</option>
-                <option value="Week 5 (29th - End)">Week 5 (29th - End of Month)</option>
-              </select>
-            </div>
-          </div>
         </div>
 
         <!-- Dropzone -->
@@ -254,14 +211,14 @@
             </div>
             <div>
               <p class="text-base font-bold text-slate-800">
-                Click to Browse or Drag & Drop Weekly Spreadsheet
+                Click to Browse or Drag & Drop Pharmacy Spreadsheet (.xlsx / .xls)
               </p>
               <p class="text-xs text-slate-500 mt-1">
-                Reads: <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Medicine Name</code>, 
-                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Cost Price</code>, 
-                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Selling Price</code>, 
-                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Quantity</code>, 
-                <code class="bg-white px-1 py-0.5 rounded border text-slate-700">Batch</code>
+                Reads 5 Columns: <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Manufacture Name</code>, 
+                <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Brand Name</code>, 
+                <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Generic Drug Name</code>, 
+                <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">PTR (Hospital)</code>, 
+                <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">PTC (Consumer)</code>
               </p>
             </div>
             <button type="button" onclick="document.getElementById('adminExcelInput').click()" 
@@ -276,7 +233,7 @@
         <div id="uploadResultBanner" class="hidden items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900">
           <div class="flex items-center gap-2">
             <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
-            <span id="uploadResultText">Successfully synced weekly inventory!</span>
+            <span id="uploadResultText">Successfully synced pharmacy inventory!</span>
           </div>
         </div>
 
@@ -304,32 +261,35 @@
 
         <!-- Total Cost Price -->
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Cost Valuation (CP)</span>
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total PTR Valuation (Hospital)</span>
           <div class="flex items-baseline justify-between mt-1">
             <span id="adminKpiCost" class="text-xl sm:text-2xl font-bold text-blue-900">₹0</span>
-            <span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-semibold">Purchase</span>
+            <span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-semibold">PTR Total</span>
           </div>
         </div>
 
         <!-- Total Selling Value -->
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Retail Valuation (SP)</span>
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total PTC Valuation (Consumer)</span>
           <div class="flex items-baseline justify-between mt-1">
             <span id="adminKpiSell" class="text-xl sm:text-2xl font-bold text-emerald-700">₹0</span>
-            <span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">Sales/MRP</span>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">PTC Total</span>
           </div>
         </div>
       </div>
 
-      <!-- FULL INTERNAL MEDICINE COST & SELL PRICE TABLE -->
+      <!-- FULL INTERNAL MEDICINE COST & SELL PRICE TABLE (5 COLUMNS, NO SEARCH BAR) -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
         
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50/50">
-          <!-- Search -->
-          <div class="relative flex-1 max-w-md">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="adminSearchInput" placeholder="Search medicine, batch, salt..." 
-                   class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 bg-slate-50/50">
+          <div>
+            <h3 class="font-serif font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span>Pharmacy Master Stock & Pricing Table</span>
+              <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-200">
+                Admin Master View
+              </span>
+            </h3>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Displaying medicines in exact sequential order of uploaded Excel sheet</p>
           </div>
 
           <!-- Actions -->
@@ -345,15 +305,16 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto custom-scrollbar max-h-[520px]">
-          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
-            <thead class="bg-slate-100 text-slate-600 uppercase text-[11px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-200">
+        <div class="overflow-x-auto custom-scrollbar max-h-[560px]">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[720px]">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] sm:text-[11px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-200">
               <tr>
-                <th class="py-3 px-4">Item & Category</th>
-                <th class="py-3 px-3">Batch & Expiry</th>
-                <th class="py-3 px-3 text-center">Stock Qty</th>
-                <th class="py-3 px-3 text-right text-blue-900 bg-blue-50/50">Cost Price (CP)</th>
-                <th class="py-3 px-3 text-right text-emerald-900 bg-emerald-50/50">Selling Price (SP)</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4 w-12 text-center">#</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4">Manufacture Name</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4">Brand Name</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4">Generic Drug Name</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4 text-right">PTR - Price to Retail (Hospital)</th>
+                <th class="py-2.5 sm:py-3 px-3 sm:px-4 text-right bg-emerald-50/50 text-emerald-900">PTC - Price to Consumer</th>
               </tr>
             </thead>
             <tbody id="adminTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -363,8 +324,8 @@
         </div>
 
         <div class="p-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-          <span id="adminShowingCount">Loading...</span>
-          <span class="text-slate-400 text-[11px]">Strictly confidential to pharmacy management</span>
+          <span id="adminShowingCount">Loading inventory...</span>
+          <span class="text-slate-400 text-[11px]">Strictly confidential to pharmacy management · PTR / PTC exact rates</span>
         </div>
 
       </div>
@@ -384,8 +345,6 @@
       lucide.createIcons();
       checkAuthStatus();
       setupAdminDropzone();
-
-      document.getElementById('adminSearchInput').addEventListener('input', renderAdminTable);
     });
 
     // Check if session token is still valid
@@ -464,7 +423,7 @@
       showLoginScreen();
     }
 
-    // Load Admin Inventory with Cost & Sell Rates
+    // Load Admin Inventory with 5 Columns
     async function loadAdminInventory() {
       try {
         const res = await fetch('/api/admin/inventory', {
@@ -481,20 +440,19 @@
       }
     }
 
-    // Render Admin Table
+    // Render Admin Table (Strict 5 Columns in exact Excel order)
     function renderAdminTable() {
-      const q = document.getElementById('adminSearchInput').value.toLowerCase().trim();
       const tbody = document.getElementById('adminTableBody');
       tbody.innerHTML = '';
 
       if (adminMedicines.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" class="py-14 text-center">
+            <td colspan="6" class="py-14 text-center">
               <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
                 <i data-lucide="file-spreadsheet" class="w-10 h-10 text-slate-300"></i>
-                <p class="font-bold text-sm text-slate-700">No Weekly Inventory Uploaded Yet</p>
-                <p class="text-xs text-slate-400 max-w-sm">Select the Month and Week above and upload your weekly Excel spreadsheet (.xlsx/.xls) to populate inventory records in proper order.</p>
+                <p class="font-bold text-sm text-slate-700">No Pharmacy Inventory Uploaded Yet</p>
+                <p class="text-xs text-slate-400 max-w-sm">Upload your Excel spreadsheet (.xlsx / .xls) above. The medicines will be parsed and displayed in exact sequential order in both Admin and Patient portals.</p>
               </div>
             </td>
           </tr>
@@ -504,72 +462,51 @@
         return;
       }
 
-      const filtered = adminMedicines.filter(m => 
-        (m.name && m.name.toLowerCase().includes(q)) || 
-        (m.batch && m.batch.toLowerCase().includes(q)) ||
-        (m.category && m.category.toLowerCase().includes(q))
-      );
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-12 text-center text-slate-400">
-              No medicines found matching "${q}".
-            </td>
-          </tr>
-        `;
-        document.getElementById('adminShowingCount').textContent = `Showing 0 of ${adminMedicines.length} medicines`;
-        return;
-      }
-
-      filtered.forEach((m, idx) => {
-        const costVal = parseFloat(m.cost) || 0;
-        const sellVal = parseFloat(m.sell) || 0;
+      adminMedicines.forEach((m, idx) => {
+        const ptrVal = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
+        const ptcVal = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 border-b border-slate-100';
+        tr.className = 'hover:bg-slate-50/70 border-b border-slate-100 transition-colors';
         tr.innerHTML = `
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono text-slate-400 font-semibold">#${idx + 1}</span>
-              <span class="font-bold text-slate-900">${m.name}</span>
-            </div>
-            <div class="text-[10px] text-slate-500 font-semibold pl-6">${m.category || 'General'} · Code: ${m.id}</div>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-center text-slate-400 font-mono text-xs">${m.sno || (idx + 1)}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-700 font-medium">${m.manufacturer || 'Standard'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 font-bold text-slate-900">${m.brand || m.name || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-600 text-xs">${m.generic || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-semibold text-slate-800 font-mono">
+            ${ptrVal > 0 ? '₹' + ptrVal.toFixed(2) : '-'}
           </td>
-          <td class="py-3 px-3">
-            <div class="font-mono text-xs font-semibold text-slate-800">${m.batch || '-'}</div>
-            <div class="text-[11px] text-slate-400">${m.expiry || '-'}</div>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 bg-emerald-50/30 font-mono">
+            ${ptcVal > 0 ? '₹' + ptcVal.toFixed(2) : '-'}
           </td>
-          <td class="py-3 px-3 text-center font-bold text-slate-800">${m.qty}</td>
-          <td class="py-3 px-3 text-right bg-blue-50/20 font-bold text-blue-900">₹${costVal.toFixed(2)}</td>
-          <td class="py-3 px-3 text-right bg-emerald-50/20 font-bold text-emerald-800">₹${sellVal.toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById('adminShowingCount').textContent = `Showing ${filtered.length} of ${adminMedicines.length} medicines (Ordered by Excel sheet)`;
+      document.getElementById('adminShowingCount').textContent = `Showing all ${adminMedicines.length} medicines (In exact Excel order)`;
+      lucide.createIcons();
     }
 
     // Update KPI Summary (No profit margins exposed)
     function updateAdminKPIs() {
       let totalUnitsSum = 0;
-      let totalCostSum = 0;
-      let totalSellSum = 0;
+      let totalPtrSum = 0;
+      let totalPtcSum = 0;
 
       adminMedicines.forEach(m => {
-        const qty = parseInt(m.qty) || 0;
-        const cost = parseFloat(m.cost) || 0;
-        const sell = parseFloat(m.sell) || 0;
+        const qty = parseInt(m.qty) || 100;
+        const ptr = parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0;
+        const ptc = parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0;
 
         totalUnitsSum += qty;
-        totalCostSum += (cost * qty);
-        totalSellSum += (sell * qty);
+        totalPtrSum += (ptr * qty);
+        totalPtcSum += (ptc * qty);
       });
 
       document.getElementById('adminKpiTotal').textContent = adminMedicines.length.toLocaleString();
       document.getElementById('adminKpiUnits').textContent = totalUnitsSum.toLocaleString();
-      document.getElementById('adminKpiCost').textContent = '₹' + Math.round(totalCostSum).toLocaleString('en-IN');
-      document.getElementById('adminKpiSell').textContent = '₹' + Math.round(totalSellSum).toLocaleString('en-IN');
+      document.getElementById('adminKpiCost').textContent = '₹' + Math.round(totalPtrSum).toLocaleString('en-IN');
+      document.getElementById('adminKpiSell').textContent = '₹' + Math.round(totalPtcSum).toLocaleString('en-IN');
     }
 
     // Setup Drag and Drop Uploader
@@ -604,19 +541,39 @@
     async function uploadWeeklyExcel(file) {
       if (!file) return;
 
-      const month = document.getElementById('adminUploadMonth').value;
-      const week = document.getElementById('adminUploadWeek').value;
-
       const formData = new FormData();
       formData.append('excelFile', file);
-      formData.append('month', month);
-      formData.append('week', week);
 
       const banner = document.getElementById('uploadResultBanner');
       const bannerText = document.getElementById('uploadResultText');
 
       banner.classList.remove('hidden');
-      bannerText.textContent = `Uploading and parsing ${file.name} for ${month} · ${week}...`;
+      bannerText.textContent = `Uploading and parsing ${file.name}...`;
+
+      try {
+        const res = await fetch('/api/upload-excel', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = data.medicines || [];
+          renderAdminTable();
+          updateAdminKPIs();
+
+          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
+          bannerText.textContent = `✅ Successfully uploaded ${file.name} (${data.count} medicines synced in proper order with patient view)`;
+        } else {
+          banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+          bannerText.textContent = `❌ Upload failed: ${data.error}`;
+        }
+      } catch (err) {
+        banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
+        bannerText.textContent = '❌ Server connection error during upload.';
+      }
+    }
 
       try {
         const res = await fetch('/api/upload-excel', {

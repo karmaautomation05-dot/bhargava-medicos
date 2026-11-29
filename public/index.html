@@ -195,7 +195,7 @@
         </div>
       </div>
 
-      <!-- ONLY PATIENT ACTION: DOWNLOAD WEEKLY REPORT WITH DROPDOWN -->
+      <!-- ONLY PATIENT ACTION: DOWNLOAD AVAILABLE MEDICINES -->
       <div class="lg:col-span-8 bg-gradient-to-br from-blue-900 via-medical-navy to-[#051325] text-white rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-luxury relative overflow-hidden">
         <div class="relative z-10 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -203,51 +203,32 @@
               <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
               Official Patient Medicine Portal
             </span>
-            <span class="text-xs text-white/60">Updated Weekly by Pharmacist</span>
+            <span id="patientLastUpdatedText" class="text-xs text-white/60">Live Hospital Pharmacy Stock</span>
           </div>
 
           <h2 class="text-xl sm:text-2xl md:text-3xl font-serif font-bold leading-tight">
-            Weekly Medicine Availability & Price Report
+            Currently Available Medicines & Price List
           </h2>
           <p class="text-white/70 text-xs sm:text-sm leading-relaxed max-w-2xl">
-            Choose the month and week from the dropdown below to download the official verified medicine availability list.
+            Download the official verified list of medicines currently available in the pharmacy. All transparent hospital pricing including Price to Retail (PTR) and Price to Consumer (PTC) are listed in exact sequential order.
           </p>
-
-          <!-- Week & Month Dropdown Selectors (Responsive Grid) -->
-          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
-            <div>
-              <label for="monthSelect" class="block text-[11px] font-bold text-white/80 uppercase tracking-wider mb-1">
-                1. Select Month
-              </label>
-              <select id="monthSelect" class="w-full bg-white/10 hover:bg-white/15 transition-colors border border-white/20 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-medium focus:outline-none focus:ring-2 focus:ring-medical-gold">
-                <option value="November 2026" class="text-slate-900" selected>November 2026 (Current)</option>
-                <option value="October 2026" class="text-slate-900">October 2026</option>
-                <option value="September 2026" class="text-slate-900">September 2026</option>
-                <option value="December 2026" class="text-slate-900">December 2026 (Upcoming)</option>
-              </select>
-            </div>
-            <div>
-              <label for="weekSelect" class="block text-[11px] font-bold text-white/80 uppercase tracking-wider mb-1">
-                2. Select Week of Month
-              </label>
-              <select id="weekSelect" class="w-full bg-white/10 hover:bg-white/15 transition-colors border border-white/20 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-medium focus:outline-none focus:ring-2 focus:ring-medical-gold">
-                <option value="Week 4 (22nd - 28th)" class="text-slate-900" selected>Week 4 (22nd - 28th) · Current</option>
-                <option value="Week 3 (15th - 21st)" class="text-slate-900">Week 3 (15th - 21st)</option>
-                <option value="Week 2 (8th - 14th)" class="text-slate-900">Week 2 (8th - 14th)</option>
-                <option value="Week 1 (1st - 7th)" class="text-slate-900">Week 1 (1st - 7th)</option>
-                <option value="Week 5 (29th - End)" class="text-slate-900">Week 5 (29th - End of Month)</option>
-              </select>
-            </div>
-          </div>
         </div>
 
         <!-- Download Buttons (Full Width on Mobile, Inline on Desktop) -->
         <div class="relative z-10 pt-4 sm:pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
-          <button onclick="downloadReportForSelectedWeek()" class="w-full sm:w-auto bg-gradient-to-r from-medical-gold to-yellow-400 hover:from-yellow-400 hover:to-medical-gold text-medical-navy font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
+          <button onclick="downloadAvailableMedicines()" class="w-full sm:w-auto bg-gradient-to-r from-medical-gold to-yellow-400 hover:from-yellow-400 hover:to-medical-gold text-medical-navy font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
             <i data-lucide="download" class="w-5 h-5 text-medical-navy"></i>
-            <span>Download Selected Weekly Report (.xlsx)</span>
+            <span>Download Available Medicines (.xlsx)</span>
           </button>
           <button onclick="window.print()" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-3.5 rounded-xl border border-white/20 transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print List</span>
+          </button>
+        </div>
+
+        <!-- Subtle glow -->
+        <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+      </div>
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>Print Report</span>
           </button>
@@ -259,40 +240,50 @@
 
     </div>
 
-    <!-- 2. MEDICINE SEARCH & AVAILABILITY TABLE -->
+    <!-- 2. MEDICINE AVAILABILITY & PRICE TABLE (EXACT 5 COLUMNS) -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
       
-      <!-- Search Toolbar -->
-      <div class="p-3.5 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-50/50">
+      <!-- Table Header Bar (No Search Bar) -->
+      <div class="p-3.5 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-50/50">
         <div>
-          <h3 class="font-serif font-bold text-slate-900 text-sm sm:text-base">Check Medicine Availability</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500">Search to confirm if a prescribed medicine is currently available</p>
+          <h3 class="font-serif font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <span>Currently Available Pharmacy Medicines</span>
+            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+              In Stock List
+            </span>
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Transparent hospital retail & consumer prices (PTR & PTC) in official inventory order</p>
         </div>
 
-        <!-- Search Bar -->
-        <div class="relative w-full sm:w-80">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="patientSearch" placeholder="Search medicine name..." 
-                 class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <button onclick="downloadAvailableMedicines()" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded-xl shadow-sm transition-colors flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-medical-royal"></i>
+            <span>Export Excel</span>
+          </button>
+          <button onclick="window.print()" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded-xl shadow-sm transition-colors flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print</span>
+          </button>
         </div>
       </div>
 
       <!-- Mobile Swipe Cue -->
       <div class="sm:hidden px-3.5 py-1.5 bg-slate-100 text-[10px] text-slate-500 flex items-center justify-between border-b border-slate-200">
-        <span>Swipe horizontally to view full table</span>
+        <span>Swipe horizontally to view all 5 columns</span>
         <i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-slate-400"></i>
       </div>
 
       <!-- Medicine List Table (with responsive scroll) -->
-      <div class="overflow-x-auto custom-scrollbar max-h-[520px]">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[580px]">
+      <div class="overflow-x-auto custom-scrollbar max-h-[560px]">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[720px]">
           <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] sm:text-[11px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-200">
             <tr>
-              <th class="py-2.5 sm:py-3 px-3 sm:px-4 w-12">#</th>
-              <th class="py-2.5 sm:py-3 px-3 sm:px-4">Medicine / Product Name</th>
-              <th class="py-2.5 sm:py-3 px-2 sm:px-3">Category</th>
-              <th class="py-2.5 sm:py-3 px-2 sm:px-3 text-center">Availability Status</th>
-              <th class="py-2.5 sm:py-3 px-3 sm:px-4 text-right">MRP / Retail Price</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4 w-12 text-center">#</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4">Manufacture Name</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4">Brand Name</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4">Generic Drug Name</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4 text-right">PTR - Price to Retail (Hospital)</th>
+              <th class="py-2.5 sm:py-3 px-3 sm:px-4 text-right bg-emerald-50/50 text-emerald-900">PTC - Price to Consumer</th>
             </tr>
           </thead>
           <tbody id="patientTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -304,7 +295,7 @@
       <!-- Table Footer -->
       <div class="p-3 sm:p-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] sm:text-xs text-slate-500 gap-2">
         <span id="patientCountText">Loading available medicines...</span>
-        <span class="text-slate-400 text-[10px] sm:text-[11px]">Retail prices are subject to standard hospital pharmacy guidelines</span>
+        <span class="text-slate-400 text-[10px] sm:text-[11px]">PTR = Hospital Purchase / Price to Retail · PTC = Patient Price to Consumer / MRP</span>
       </div>
 
     </div>
@@ -535,8 +526,6 @@
       lucide.createIcons();
       loadPharmacistInfo();
       loadPatientMedicines();
-
-      document.getElementById('patientSearch').addEventListener('input', renderPatientTable);
     });
 
     async function loadPharmacistInfo() {
@@ -556,6 +545,9 @@
         const data = await res.json();
         if (data.success && Array.isArray(data.medicines)) {
           patientMeds = data.medicines;
+          if (data.lastUpdated && document.getElementById('patientLastUpdatedText')) {
+            document.getElementById('patientLastUpdatedText').textContent = `Last Updated: ${data.lastUpdated}`;
+          }
           renderPatientTable();
         }
       } catch (e) {
@@ -564,74 +556,48 @@
     }
 
     function renderPatientTable() {
-      const q = document.getElementById('patientSearch').value.toLowerCase().trim();
       const tbody = document.getElementById('patientTableBody');
       tbody.innerHTML = '';
 
       if (patientMeds.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" class="py-14 text-center">
+            <td colspan="6" class="py-14 text-center">
               <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
                 <i data-lucide="package-search" class="w-10 h-10 text-slate-300"></i>
-                <p class="font-bold text-sm text-slate-700">No Weekly Medicine List Uploaded Yet</p>
-                <p class="text-xs text-slate-400 max-w-sm">The hospital pharmacy updates the weekly availability list every week. Please check back shortly or call the pharmacy counter.</p>
+                <p class="font-bold text-sm text-slate-700">No Pharmacy Stock Uploaded Yet</p>
+                <p class="text-xs text-slate-400 max-w-sm">The hospital pharmacy inventory is currently being updated. When the staff uploads the latest stock spreadsheet, available medicines will appear here automatically.</p>
               </div>
             </td>
           </tr>
         `;
-        document.getElementById('patientCountText').textContent = '0 available medicines';
+        document.getElementById('patientCountText').textContent = '0 available medicines in stock';
         lucide.createIcons();
         return;
       }
 
-      const filtered = patientMeds.filter(m => 
-        (m.name && m.name.toLowerCase().includes(q)) || 
-        (m.category && m.category.toLowerCase().includes(q))
-      );
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-8 text-center text-slate-400">
-              No medicines found matching "${q}". Please check spelling or contact the pharmacy counter.
-            </td>
-          </tr>
-        `;
-        document.getElementById('patientCountText').textContent = `Showing 0 of ${patientMeds.length} medicines`;
-        return;
-      }
-
-      filtered.forEach((m, idx) => {
-        const isAvailable = m.status === 'In Stock';
-        const isLimited = m.status === 'Limited Stock';
-        
-        let badge = '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Available</span>';
-        if (isLimited) {
-          badge = '<span class="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Limited Stock</span>';
-        } else if (!isAvailable) {
-          badge = '<span class="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap">Out of Stock</span>';
-        }
+      patientMeds.forEach((m, idx) => {
+        const ptrVal = parseFloat(m.ptr) || 0;
+        const ptcVal = parseFloat(m.ptc) || 0;
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/70 border-b border-slate-100';
+        tr.className = 'hover:bg-slate-50/70 border-b border-slate-100 transition-colors';
         tr.innerHTML = `
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-400 font-mono text-xs">${idx + 1}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 font-bold text-slate-900">${m.name}</td>
-          <td class="py-2.5 sm:py-3 px-2 sm:px-3">
-            <span class="bg-slate-100 text-slate-600 text-[10px] font-semibold px-2 py-0.5 rounded border border-slate-200 whitespace-nowrap">
-              ${m.category || 'General'}
-            </span>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-center text-slate-400 font-mono text-xs">${m.sno || (idx + 1)}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-700 font-medium">${m.manufacturer || 'Standard'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 font-bold text-slate-900">${m.brand || m.name || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-slate-600 text-xs">${m.generic || '-'}</td>
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-semibold text-slate-800 font-mono">
+            ${ptrVal > 0 ? '₹' + ptrVal.toFixed(2) : '-'}
           </td>
-          <td class="py-2.5 sm:py-3 px-2 sm:px-3 text-center">${badge}</td>
-          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 whitespace-nowrap">
-            ${m.price ? '₹' + parseFloat(m.price).toFixed(2) : '-'}
+          <td class="py-2.5 sm:py-3 px-3 sm:px-4 text-right font-bold text-emerald-700 bg-emerald-50/30 font-mono">
+            ${ptcVal > 0 ? '₹' + ptcVal.toFixed(2) : '-'}
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById('patientCountText').textContent = `Displaying ${filtered.length} of ${patientMeds.length} medicines`;
+      document.getElementById('patientCountText').textContent = `Displaying ${patientMeds.length} currently available medicines (In official order)`;
     }
 
     function openCertificateModal() {
@@ -676,11 +642,8 @@
       });
     }
 
-    function downloadReportForSelectedWeek() {
-      const month = document.getElementById('monthSelect').value;
-      const week = document.getElementById('weekSelect').value;
-      const downloadUrl = `/api/download-weekly-report?month=${encodeURIComponent(month)}&week=${encodeURIComponent(week)}`;
-      window.location.href = downloadUrl;
+    function downloadAvailableMedicines() {
+      window.location.href = '/api/download-available-medicines';
     }
   </script>
 </body>
