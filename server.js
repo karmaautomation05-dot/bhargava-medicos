@@ -75,10 +75,12 @@ function readJson(filePath, defaultValue = {}) {
     }
     const tmpPath = path.join('/tmp', path.basename(filePath));
     if (process.env.VERCEL && fs.existsSync(tmpPath)) {
-      return JSON.parse(fs.readFileSync(tmpPath, 'utf8'));
+      const raw = fs.readFileSync(tmpPath, 'utf8').replace(/^\uFEFF/, '');
+      return JSON.parse(raw);
     }
     if (fs.existsSync(filePath)) {
-      return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+      return JSON.parse(raw);
     }
   } catch (err) {
     console.error(`Error reading ${filePath}:`, err);
@@ -126,26 +128,29 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
   const workbook = XLSX.read(buffer, { type: 'buffer' });
   const firstSheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[firstSheetName];
-  const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+  // defval: '' guarantees empty cells become empty strings rather than missing properties in sparse arrays
+  const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
 
   if (!rows || rows.length < 2) return [];
 
-  // Detect header row
+  // Detect header row by scanning first 15 rows
   let headerRowIdx = -1;
-  for (let i = 0; i < Math.min(rows.length, 8); i++) {
+  for (let i = 0; i < Math.min(rows.length, 15); i++) {
     if (!Array.isArray(rows[i])) continue;
     const rowStr = rows[i].map(c => String(c || '').toLowerCase()).join(' ');
     if (
+      rowStr.includes('item name') ||
+      rowStr.includes('purch rate') ||
+      rowStr.includes('mrp') ||
       rowStr.includes('brand') ||
       rowStr.includes('manufactur') ||
       rowStr.includes('generic') ||
       rowStr.includes('ptr') ||
       rowStr.includes('ptc') ||
-      rowStr.includes('medicine') ||
-      rowStr.includes('name') ||
-      rowStr.includes('mrp') ||
-      rowStr.includes('cost') ||
-      rowStr.includes('price')
+      rowStr.includes('cost price') ||
+      rowStr.includes('selling price') ||
+      rowStr.includes('product name') ||
+      rowStr.includes('medicine')
     ) {
       headerRowIdx = i;
       break;
@@ -153,86 +158,142 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
   }
   if (headerRowIdx === -1) headerRowIdx = 0;
 
-  const headers = rows[headerRowIdx].map(h => String(h || '').trim().toLowerCase());
+  const headerRow = Array.from(rows[headerRowIdx] || []);
+  const headers = headerRow.map(h => String(h || '').trim().toLowerCase());
 
   const colIndex = {
-    manufacturer: headers.findIndex(h => h.includes('manufactur') || h.includes('mfg') || h.includes('mfr') || h.includes('company') || h.includes('make') || h.includes('producer')),
-    brand: headers.findIndex(h => h.includes('brand') || h.includes('trade') || h.includes('product') || h.includes('medicine') || h.includes('item') || (h.includes('name') && !h.includes('generic') && !h.includes('manufactur'))),
-    generic: headers.findIndex(h => h.includes('generic') || h.includes('salt') || h.includes('composition') || h.includes('molecule') || h.includes('formula') || h.includes('drug') || h.includes('category') || h.includes('type')),
-    ptr: headers.findIndex(h => h.includes('ptr') || h.includes('price to retail') || h.includes('retail price') || h.includes('hospital') || h.includes('purchase') || h.includes('cost') || /\bcp\b/.test(h)),
-    ptc: headers.findIndex(h => h.includes('ptc') || h.includes('price to consumer') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h) || h.includes('patient') || h.includes('sale')),
-    qty: headers.findIndex(h => h.includes('quantity') || h.includes('qty') || h.includes('stock')),
-    batch: headers.findIndex(h => h.includes('batch') || h.includes('lot')),
-    expiry: headers.findIndex(h => h.includes('expiry') || h.includes('exp')),
-    id: headers.findIndex(h => h.includes('id') || h.includes('code'))
+    manufacturer: headers.findIndex(h => h && (
+      h.includes('manufactur') || h.includes('mfg') || h.includes('mfr') || h.includes('company') || h.includes('make') || h.includes('producer')
+    )),
+    brand: headers.findIndex(h => h && (
+      h.includes('item name') || 
+      h.includes('brand') || 
+      h.includes('trade') || 
+      h.includes('product name') || 
+      h.includes('medicine') || 
+      (h.includes('product') && !h.includes('id')) || 
+      (h.includes('item') && !h.includes('id') && !h.includes('code')) || 
+      (h.includes('name') && !h.includes('generic') && !h.includes('manufactur') && !h.includes('company'))
+    )),
+    generic: headers.findIndex(h => h && (
+      h.includes('generic') || h.includes('salt') || h.includes('composition') || h.includes('molecule') || h.includes('formula') || h.includes('drug') || h.includes('category') || h.includes('type')
+    )),
+    ptr: headers.findIndex(h => h && (
+      h.includes('ptr') || h.includes('price to retail') || h.includes('retail price') || h.includes('hospital') || h.includes('purch') || h.includes('cost') || /\bcp\b/.test(h)
+    )),
+    ptc: headers.findIndex(h => h && (
+      h.includes('ptc') || h.includes('price to consumer') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h) || h.includes('patient') || h.includes('sale')
+    )),
+    qty: headers.findIndex(h => h && (
+      h.includes('quantity') || h.includes('qty') || h.includes('stock') || h.includes('balance')
+    )),
+    batch: headers.findIndex(h => h && (
+      h.includes('batch') || h.includes('lot')
+    )),
+    expiry: headers.findIndex(h => h && (
+      h.includes('expiry') || h.includes('exp')
+    )),
+    id: headers.findIndex(h => h && (
+      h.includes('item id') || h.includes('s.no') || h.includes('sno') || h.includes('code') || h === 'id'
+    ))
   };
 
   // If ptr and ptc matched the same column, resolve them properly
   if (colIndex.ptr !== -1 && colIndex.ptr === colIndex.ptc) {
-    const altPtc = headers.findIndex((h, idx) => idx !== colIndex.ptr && (h.includes('ptc') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h)));
+    const altPtc = headers.findIndex((h, idx) => idx !== colIndex.ptr && h && (h.includes('ptc') || h.includes('consumer') || h.includes('mrp') || h.includes('selling') || /\bsp\b/.test(h)));
     if (altPtc !== -1) {
       colIndex.ptc = altPtc;
     } else {
-      const altPtr = headers.findIndex((h, idx) => idx !== colIndex.ptc && (h.includes('ptr') || h.includes('retail') || h.includes('hospital') || h.includes('purchase') || h.includes('cost') || /\bcp\b/.test(h)));
+      const altPtr = headers.findIndex((h, idx) => idx !== colIndex.ptc && h && (h.includes('ptr') || h.includes('retail') || h.includes('hospital') || h.includes('purch') || h.includes('cost') || /\bcp\b/.test(h)));
       if (altPtr !== -1) colIndex.ptr = altPtr;
     }
   }
 
   const parsed = [];
+  let lastBrand = '';
+  let lastManufacturer = '';
+
   for (let r = headerRowIdx + 1; r < rows.length; r++) {
-    const row = rows[r];
+    const row = Array.from(rows[r] || []);
     if (!row || row.length === 0) continue;
 
-    // 1. Manufacturer Name
-    let manufacturer = '';
-    if (colIndex.manufacturer !== -1 && row[colIndex.manufacturer]) {
-      manufacturer = String(row[colIndex.manufacturer]).trim();
+    const rowStr = row.map(c => String(c || '').trim()).filter(Boolean).join(' ');
+    if (!rowStr) continue;
+
+    // Filter summary rows & report boundaries
+    const lowerRowStr = rowStr.toLowerCase();
+    if (
+      lowerRowStr.includes('total :') ||
+      lowerRowStr.includes('grand total') ||
+      lowerRowStr.includes('department total') ||
+      lowerRowStr.includes('end of report') ||
+      lowerRowStr.includes('printed on')
+    ) {
+      continue;
     }
 
-    // 2. Brand Name
+    const ptrCell = colIndex.ptr !== -1 ? String(row[colIndex.ptr] || '').trim() : '';
+    const ptcCell = colIndex.ptc !== -1 ? String(row[colIndex.ptc] || '').trim() : '';
+    const hasPrice = ptrCell !== '' || ptcCell !== '';
+
+    let rawBrand = colIndex.brand !== -1 && row[colIndex.brand] ? String(row[colIndex.brand]).trim() : '';
+    let rawMfr = colIndex.manufacturer !== -1 && row[colIndex.manufacturer] ? String(row[colIndex.manufacturer]).trim() : '';
+    let rawGeneric = colIndex.generic !== -1 && row[colIndex.generic] ? String(row[colIndex.generic]).trim() : '';
+
     let brand = '';
-    if (colIndex.brand !== -1 && row[colIndex.brand]) {
-      brand = String(row[colIndex.brand]).trim();
+    let manufacturer = '';
+
+    if (rawBrand) {
+      brand = rawBrand;
+      lastBrand = brand;
+      if (rawMfr && rawMfr.toUpperCase() !== 'NA') {
+        manufacturer = rawMfr;
+        lastManufacturer = manufacturer;
+      } else {
+        manufacturer = rawMfr || 'Standard';
+        lastManufacturer = manufacturer;
+      }
+    } else if (lastBrand && (rawGeneric || hasPrice)) {
+      // Sub-batch continuation row of the previous brand
+      brand = lastBrand;
+      manufacturer = lastManufacturer || 'Standard';
     } else {
-      // Fallback: search for first non-numeric text column
+      // If no brand directly in column and no previous brand, skip if no price
+      if (!hasPrice) continue;
+      // Fallback search for first non-numeric text cell
       for (let c = 0; c < row.length; c++) {
-        if (c !== colIndex.manufacturer && row[c] && isNaN(row[c]) && String(row[c]).trim().length > 1) {
-          brand = String(row[c]).trim();
+        const val = String(row[c] || '').trim();
+        if (c !== colIndex.manufacturer && isNaN(val) && val.length > 1) {
+          brand = val;
           break;
         }
       }
     }
 
-    if (!brand && !manufacturer) continue;
-    if (!brand) brand = 'Unnamed Item ' + (parsed.length + 1);
-    if (!manufacturer) manufacturer = 'Standard Healthcare';
-
-    // 3. Generic Drug Name
-    let generic = '';
-    if (colIndex.generic !== -1 && row[colIndex.generic]) {
-      generic = String(row[colIndex.generic]).trim();
-    } else {
-      generic = '-';
+    if (!brand) continue;
+    if (!manufacturer || manufacturer.toUpperCase() === 'NA') {
+      manufacturer = 'Standard';
     }
 
-    // 4. PTR - Price to Retail (Hospital)
     let ptr = 0;
-    if (colIndex.ptr !== -1 && row[colIndex.ptr]) {
+    if (colIndex.ptr !== -1 && row[colIndex.ptr] !== undefined && row[colIndex.ptr] !== '') {
       ptr = parseFloat(String(row[colIndex.ptr]).replace(/[^0-9.]/g, '')) || 0;
     }
 
-    // 5. PTC - Price to Consumer (Patient MRP)
     let ptc = 0;
-    if (colIndex.ptc !== -1 && row[colIndex.ptc]) {
+    if (colIndex.ptc !== -1 && row[colIndex.ptc] !== undefined && row[colIndex.ptc] !== '') {
       ptc = parseFloat(String(row[colIndex.ptc]).replace(/[^0-9.]/g, '')) || 0;
     } else if (ptr > 0) {
-      ptc = ptr; // fallback
+      ptc = ptr;
     }
 
-    const qty = colIndex.qty !== -1 ? parseInt(row[colIndex.qty]) : 100;
+    let qty = 100;
+    if (colIndex.qty !== -1 && row[colIndex.qty] !== undefined && row[colIndex.qty] !== '') {
+      qty = parseFloat(String(row[colIndex.qty]).replace(/[^0-9.]/g, '')) || 0;
+    }
+
     const batch = colIndex.batch !== -1 && row[colIndex.batch] ? String(row[colIndex.batch]).trim() : '-';
     let expiry = colIndex.expiry !== -1 && row[colIndex.expiry] ? row[colIndex.expiry] : '-';
-
     if (typeof expiry === 'number') {
       const d = new Date(Math.round((expiry - 25569) * 86400 * 1000));
       expiry = d.toISOString().split('T')[0];
@@ -241,16 +302,17 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
     const id = colIndex.id !== -1 && row[colIndex.id] ? String(row[colIndex.id]).trim() : 'MED-' + (parsed.length + 1);
 
     parsed.push({
+      sno: parsed.length + 1,
       id,
       manufacturer,
       brand,
-      name: brand, // alias
-      generic,
-      category: generic, // alias
+      name: brand,
+      generic: rawGeneric || '-',
+      category: rawGeneric || '-',
       ptr: isNaN(ptr) ? 0 : ptr,
-      cost: isNaN(ptr) ? 0 : ptr, // alias
+      cost: isNaN(ptr) ? 0 : ptr,
       ptc: isNaN(ptc) ? 0 : ptc,
-      sell: isNaN(ptc) ? 0 : ptc, // alias
+      sell: isNaN(ptc) ? 0 : ptc,
       qty: isNaN(qty) ? 100 : qty,
       batch: String(batch),
       expiry: String(expiry)
