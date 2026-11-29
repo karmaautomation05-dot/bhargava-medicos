@@ -495,12 +495,13 @@ app.get('/api/pharmacist', (req, res) => {
 // GET: Download / View Official Drug License PDF
 app.get('/api/download-license', (req, res) => {
   const licensePdfPath = path.join(__dirname, 'public', 'assets', 'bhargava_medicos_drug_license.pdf');
-  const fallbackPath = path.join(__dirname, 'public', 'assets', 'sample_license.pdf');
+  const fallbackPath = path.join(__dirname, 'public', 'assets', 'original_drug_license.pdf');
   const targetPath = fs.existsSync(licensePdfPath) ? licensePdfPath : fallbackPath;
 
   if (fs.existsSync(targetPath)) {
+    const isDownload = req.query.download === '1' || req.query.download === 'true';
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', 'inline; filename="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf"');
+    res.setHeader('Content-Disposition', `${isDownload ? 'attachment' : 'inline'}; filename="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf"`);
     return res.sendFile(targetPath);
   }
   res.status(404).json({ error: 'License document not found' });

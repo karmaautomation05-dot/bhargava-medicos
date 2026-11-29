@@ -343,18 +343,18 @@
           </div>
           <div class="min-w-0">
             <h3 class="font-serif font-bold text-sm sm:text-lg text-white truncate flex items-center gap-2">
-              <span>Government Drug License Certificate</span>
+              <span>Government Drug License Certificate (Original Copy)</span>
               <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 hidden sm:inline">Active & Verified</span>
             </h3>
-            <p class="text-[10px] sm:text-xs text-white/70 truncate">Form 20-B & 21-B · Food Safety & Drug Administration, Uttar Pradesh</p>
+            <p class="text-[10px] sm:text-xs text-white/70 truncate">Form 20 & 21 · Certificate GBKA322662L · Food Safety & Drug Administration, Uttar Pradesh</p>
           </div>
         </div>
         
         <!-- Header Actions -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-gradient-to-r from-medical-gold to-yellow-400 hover:brightness-105 text-medical-navy font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition-all active:scale-95">
+          <a href="/api/download-license?download=1" download="Bhargava_Medicos_Original_Drug_License_Form_20_21.pdf" class="bg-gradient-to-r from-medical-gold to-yellow-400 hover:brightness-105 text-medical-navy font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition-all active:scale-95">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Download PDF</span>
+            <span class="hidden sm:inline">Download Original PDF</span>
           </a>
           <a href="/api/download-license" target="_blank" title="Open Full Screen in New Tab" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-white/20 flex items-center gap-1 transition-colors">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -375,7 +375,7 @@
           </button>
           <button id="certTabPdfBtn" onclick="switchCertTab('pdf')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5 transition-all">
             <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span>Official PDF Document</span>
+            <span>Original Government PDF Document</span>
           </button>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-500">
@@ -489,12 +489,12 @@
           <!-- Bottom Direct Download Strip inside tab -->
           <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
             <div class="flex items-center gap-2 text-amber-900">
-              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
-              <span>Official Government PDF with digital security watermark & QR verification is available.</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span>Official Government Scanned Drug License PDF (Form 20, 21 & Cert. GBKA322662L).</span>
             </div>
-            <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 text-xs shadow-sm transition-all">
+            <a href="/api/download-license?download=1" download="Bhargava_Medicos_Original_Drug_License_Form_20_21.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 text-xs shadow-sm transition-all">
               <i data-lucide="download" class="w-3.5 h-3.5 text-medical-gold"></i>
-              <span>Download Official PDF</span>
+              <span>Download Original PDF</span>
             </a>
           </div>
 
@@ -504,13 +504,13 @@
         <div id="certTabPdf" class="hidden space-y-3 max-w-4xl mx-auto">
           <!-- Mobile helper banner -->
           <div class="sm:hidden bg-blue-50 border border-blue-200 rounded-xl p-2.5 flex items-center justify-between text-xs text-blue-900">
-            <span>Viewing on phone? Download for best resolution.</span>
-            <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-blue-600 text-white font-bold px-2 py-1 rounded text-[11px] shrink-0">Download</a>
+            <span>Viewing original license? Download for full-resolution multi-page view.</span>
+            <a href="/api/download-license?download=1" download="Bhargava_Medicos_Original_Drug_License_Form_20_21.pdf" class="bg-blue-600 text-white font-bold px-2 py-1 rounded text-[11px] shrink-0">Download</a>
           </div>
 
-          <!-- Embedded Frame -->
+          <!-- Embedded Frame with Original 3-page Government PDF -->
           <div class="bg-white rounded-xl shadow border border-slate-200 overflow-hidden">
-            <iframe id="certIframe" src="/api/download-license#toolbar=0" class="w-full h-[60vh] sm:h-[68vh] border-0"></iframe>
+            <iframe id="certIframe" src="/api/download-license#toolbar=1" class="w-full h-[65vh] sm:h-[72vh] border-0"></iframe>
           </div>
         </div>
 
@@ -520,12 +520,12 @@
       <div class="bg-slate-50 px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>Official Document · Drugs & Cosmetics Rules 1945</span>
+          <span>Official Original Document · Food Safety & Drug Administration UP</span>
         </span>
         <div class="flex items-center gap-2">
-          <a href="/api/download-license" download="Bhargava_Medicos_Drug_License_Form_20B_21B.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors">
+          <a href="/api/download-license?download=1" download="Bhargava_Medicos_Original_Drug_License_Form_20_21.pdf" class="bg-medical-navy hover:bg-blue-950 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors">
             <i data-lucide="file-down" class="w-3.5 h-3.5 text-medical-gold"></i>
-            <span>Download Certificate PDF</span>
+            <span>Download Original PDF</span>
           </a>
           <button onclick="closeCertificateModal()" class="px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-xs transition-colors">
             Close
