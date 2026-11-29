@@ -82,9 +82,9 @@
     <div class="bg-black/30 border-b border-white/5 py-1.5 px-3 sm:px-6 text-[11px] sm:text-xs font-medium text-white/70">
       <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 sm:gap-2">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span class="flex items-center gap-1.5 text-emerald-400">
+          <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            24x7 In-Hospital Medical Store Operational
+            NABH Accredited · 24x7 In-Hospital Medical Store Operational
           </span>
           <span class="hidden md:inline text-white/30">|</span>
           <span class="hidden md:flex items-center gap-1 text-white/60">
@@ -109,21 +109,25 @@
     <div class="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
       
       <!-- Brand & Zoomed Logo (Uncluttered, No Overlapping Buttons) -->
-      <div class="flex items-center gap-3 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
         <!-- Zoomed Logo Container -->
-        <div class="h-14 sm:h-16 px-3 py-1.5 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-white/25 shrink-0 overflow-hidden">
-          <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-11 sm:max-h-13 object-contain transform hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=100&auto=format&fit=crop&q=60';">
+        <div class="h-12 sm:h-16 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-white/25 shrink-0 overflow-hidden">
+          <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-10 sm:max-h-13 object-contain transform hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='assets/hospital_store.png';">
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl md:text-3xl font-serif font-bold tracking-tight text-white flex items-center gap-1.5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h1 class="text-lg sm:text-2xl md:text-3xl font-serif font-bold tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
               Bhargava <span class="text-medical-gold">MEDICOS</span>
             </h1>
-            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
-              NABH
-            </span>
+            
+            <!-- Highly Visible & Professional NABH Accredited Badge -->
+            <div class="inline-flex items-center gap-1.5 bg-white text-emerald-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-md border border-emerald-400/60 shrink-0">
+              <img src="assets/nabh-logo.png" alt="NABH Accreditation Logo" class="h-3.5 sm:h-4.5 w-auto object-contain" onerror="this.style.display='none'">
+              <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-emerald-900 uppercase">NABH</span>
+              <span class="inline text-[9px] sm:text-[10px] font-bold text-emerald-700 border-l border-emerald-300 pl-1">Accredited</span>
+            </div>
           </div>
-          <p class="text-[11px] sm:text-xs text-white/70 font-medium">
+          <p class="text-[10px] sm:text-xs text-white/80 font-medium truncate sm:whitespace-normal mt-0.5">
             Bhargava Medical & Trauma Centre Pharmacy · Prop. Gaurav Bhargava
           </p>
         </div>
@@ -246,6 +250,23 @@
 
         <!-- Store Details & Staff Contacts (No Phone Numbers in Header, Only Below Image) -->
         <div class="p-3.5 sm:p-4 space-y-2.5 text-xs text-slate-600">
+          
+          <!-- NABH Official Accreditation Strip (100% visible on Mobile & Desktop) -->
+          <div class="flex items-center justify-between gap-2.5 bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300/80 px-3 py-2 rounded-xl shadow-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white p-1 border border-emerald-200 flex items-center justify-center shrink-0 shadow-xs">
+                <img src="assets/nabh-logo.png" alt="NABH Accredited" class="h-full w-auto object-contain">
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <strong class="text-emerald-950 font-bold text-xs tracking-tight">NABH Accredited Medical Store</strong>
+                </div>
+                <span class="text-[10px] text-emerald-700 block truncate font-medium">Quality Verified Hospital Pharmacy · 24x7</span>
+              </div>
+            </div>
+            <span class="bg-emerald-600 text-white font-extrabold text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow-xs">Active</span>
+          </div>
+
           <div class="flex items-start gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-medical-royal shrink-0 mt-0.5"></i>
             <span class="leading-relaxed font-medium text-slate-700">133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur (UP) 208023</span>
