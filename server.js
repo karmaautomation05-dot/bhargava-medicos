@@ -470,12 +470,24 @@ app.get('/api/admin/export-excel', requireAuth, (req, res) => {
 // GET: Pharmacist & License Details (Public)
 app.get('/api/pharmacist', (req, res) => {
   const details = readJson(PHARMACIST_FILE, {
-    name: "Pharm. Gaurav Bhargava",
-    degree: "B.Pharm, R.Ph",
-    registrationNo: "UP-PH-49821",
-    licenseNo: "UP/KN/20B/2021/8872",
-    licenseNo21B: "UP/KN/21B/2021/8873",
-    licenseExpiry: "31-Dec-2028"
+    proprietor: "Gaurav Bhargava",
+    inchargeName: "Mr. Ritesh Kumar Awasthi",
+    inchargePhone: "+91-8318329959",
+    pharmacistName: "Pharm. Moni Sahu",
+    pharmacistPhone: "+91-8090963660",
+    name: "Pharm. Moni Sahu",
+    degree: "D.Pharm, R.Ph",
+    registrationNo: "reg/041025/0177249",
+    renewalDate: "19/01/2026",
+    validTill: "31/12/2030",
+    licenseNo: "UP78200002144",
+    licenseNo21B: "UP78210002144",
+    oldLicenseNo20: "257/2012",
+    oldLicenseNo21: "258/2012",
+    certificateNo: "GBKA322662L",
+    licenseExpiry: "29-Jun-2027",
+    address: "133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur, Uttar Pradesh 208023",
+    helpline: "+91-7309038872"
   });
   res.json({ success: true, data: details });
 });

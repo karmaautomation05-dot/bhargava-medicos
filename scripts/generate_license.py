@@ -182,13 +182,13 @@ def create_official_license():
 
     # Card 1 Content (Form 20-B)
     page.insert_text(fitz.Point(40, 142), "FORM 20-B LICENSE NUMBER", fontsize=7.2, fontname="hebo", color=(100/255, 116/255, 139/255))
-    page.insert_text(fitz.Point(40, 157), "UP/KN/20B/2021/8872", fontsize=12, fontname="hebo", color=(15/255, 23/255, 42/255))
-    page.insert_text(fitz.Point(40, 169), "Scope: General Drugs (Non-Schedules C, C(1) & X)", fontsize=6.8, fontname="helv", color=(71/255, 85/255, 105/255))
+    page.insert_text(fitz.Point(40, 157), "UP78200002144", fontsize=12, fontname="hebo", color=(15/255, 23/255, 42/255))
+    page.insert_text(fitz.Point(40, 169), "Old: 257/2012 · General Drugs (Non-Schedules C, C(1) & X)", fontsize=6.8, fontname="helv", color=(71/255, 85/255, 105/255))
 
     # Card 2 Content (Form 21-B)
     page.insert_text(fitz.Point(width/2 + 14, 142), "FORM 21-B LICENSE NUMBER", fontsize=7.2, fontname="hebo", color=(100/255, 116/255, 139/255))
-    page.insert_text(fitz.Point(width/2 + 14, 157), "UP/KN/21B/2021/8873", fontsize=12, fontname="hebo", color=(15/255, 23/255, 42/255))
-    page.insert_text(fitz.Point(width/2 + 14, 169), "Scope: Biological & Special Drugs (Schedules C & C(1))", fontsize=6.8, fontname="helv", color=(71/255, 85/255, 105/255))
+    page.insert_text(fitz.Point(width/2 + 14, 157), "UP78210002144", fontsize=12, fontname="hebo", color=(15/255, 23/255, 42/255))
+    page.insert_text(fitz.Point(width/2 + 14, 169), "Old: 258/2012 · Biological & Special Drugs (Schedules C & C(1))", fontsize=6.8, fontname="helv", color=(71/255, 85/255, 105/255))
 
     # 8. Main Details Block (Clean 2-Column Table with ample breathing space)
     table_y = 181
@@ -213,28 +213,28 @@ def create_official_license():
     page.insert_text(fitz.Point(38, table_y + 11), "1. PARTICULARS OF THE LICENSEE & PREMISES", fontsize=7.2, fontname="hebo", color=(30/255, 58/255, 138/255))
     
     cur_y = table_y + 15
-    draw_clean_row(cur_y, "Name of the Licensed Firm:", "M/s BHARGAVA MEDICOS", "In-House Hospital Pharmacy")
+    draw_clean_row(cur_y, "Name of the Licensed Firm:", "M/s BHARGAVA MEDICOS (Prop. Gaurav Bhargava)", "In-House Hospital Pharmacy")
     cur_y += 23
     draw_clean_row(cur_y, "Parent Healthcare Entity:", "Bhargava Medical and Trauma Centre", "NABH Accredited Hospital")
     cur_y += 23
-    draw_clean_row(cur_y, "Address of Licensed Premises:", "30E, O Block, Kidwai Nagar, Kanpur (U.P.) - 208023", "Dist: Kanpur Nagar")
+    draw_clean_row(cur_y, "Address of Licensed Premises:", "133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur - 208023", "Dist: Kanpur Nagar")
     cur_y += 23
     draw_clean_row(cur_y, "Nature of Facility:", "24x7 In-Hospital Retail Medical Store & Trauma Centre", "Emergency 24 Hrs")
 
-    # Section 2: Pharmacist In-Charge
+    # Section 2: Pharmacy Incharge & Registered Pharmacist
     cur_y += 28
     s2_shape = page.new_shape()
     s2_shape.draw_rect(fitz.Rect(30, cur_y, width - 30, cur_y + 15))
     s2_shape.finish(fill=(254/255, 243/255, 199/255), color=(253/255, 230/255, 138/255), width=0.5)
     s2_shape.commit()
-    page.insert_text(fitz.Point(38, cur_y + 11), "2. REGISTERED PHARMACIST & COMPETENT PERSON IN-CHARGE", fontsize=7.2, fontname="hebo", color=(146/255, 64/255, 14/255))
+    page.insert_text(fitz.Point(38, cur_y + 11), "2. PHARMACY IN-CHARGE & REGISTERED PHARMACIST CREDENTIALS", fontsize=7.2, fontname="hebo", color=(146/255, 64/255, 14/255))
 
     cur_y += 15
-    draw_clean_row(cur_y, "Registered Pharmacist:", "Pharm. Gaurav Bhargava (B.Pharm, R.Ph)", "In-Charge Pharmacist")
+    draw_clean_row(cur_y, "Pharmacy In-Charge:", "Mr. Ritesh Kumar Awasthi", "Mob: +91 8318329959")
     cur_y += 23
-    draw_clean_row(cur_y, "Pharmacy Council Reg. No.:", "UP-PH-49821", "State: Uttar Pradesh")
+    draw_clean_row(cur_y, "Registered Pharmacist:", "Pharm. Moni Sahu", "Mob: +91 8090963660")
     cur_y += 23
-    draw_clean_row(cur_y, "Professional Qualification:", "Bachelor of Pharmacy (B.Pharm) - 4 Year Degree", "Status: Active R.Ph")
+    draw_clean_row(cur_y, "Pharmacy Council Reg. No.:", "reg/041025/0177249", "Renewed 19/01/2026 till 31/12/2030")
 
     # Section 3: Statutory Validity & Compliance
     cur_y += 28
@@ -245,9 +245,9 @@ def create_official_license():
     page.insert_text(fitz.Point(38, cur_y + 11), "3. VALIDITY, REFRIGERATION & STATUTORY CONDITIONS", fontsize=7.2, fontname="hebo", color=(22/255, 101/255, 52/255))
 
     cur_y += 15
-    draw_clean_row(cur_y, "Date of Grant / Renewal:", "01-January-2024", "Initial Grant: 2021")
+    draw_clean_row(cur_y, "Certificate Number:", "GBKA322662L", "Issue Date: 30/06/2012")
     cur_y += 23
-    draw_clean_row(cur_y, "License Validity Period:", "01-Jan-2024  to  31-Dec-2028  (Five Years)", "Status: ACTIVE & VALID")
+    draw_clean_row(cur_y, "License Validity Period:", "Renewed on 30/06/2022  till  29/06/2027", "Status: ACTIVE & VALID")
     cur_y += 23
     draw_clean_row(cur_y, "Refrigeration & Storage:", "Dedicated 2°C - 8°C Pharmaceutical Refrigerator", "Cold Chain Compliant")
 
@@ -283,33 +283,33 @@ def create_official_license():
     if os.path.exists(seal_tmp_path):
         os.remove(seal_tmp_path)
 
-    # Right: Registered Pharmacist In-Charge Signature Box
-    page.insert_text(fitz.Point(width - 185, footer_y + 11), "PHARMACIST IN-CHARGE & LICENSEE", fontsize=7.2, fontname="hebo", color=(15/255, 23/255, 42/255))
-    page.insert_text(fitz.Point(width - 185, footer_y + 21), "Pharm. Gaurav Bhargava (B.Pharm, R.Ph)", fontsize=6.8, fontname="hebo", color=(30/255, 58/255, 138/255))
-    page.insert_text(fitz.Point(width - 185, footer_y + 30), "Reg. No: UP-PH-49821 · Uttar Pradesh", fontsize=6.8, fontname="helv", color=(71/255, 85/255, 105/255))
-    page.insert_text(fitz.Point(width - 185, footer_y + 43), "M/s Bhargava MEDICOS Pharmacy Store", fontsize=6.8, fontname="hebo", color=(100/255, 116/255, 139/255))
+    # Right: Registered Pharmacist & In-Charge Box
+    page.insert_text(fitz.Point(width - 195, footer_y + 11), "PHARMACY IN-CHARGE & PHARMACIST", fontsize=7.2, fontname="hebo", color=(15/255, 23/255, 42/255))
+    page.insert_text(fitz.Point(width - 195, footer_y + 21), "Pharm. Moni Sahu / Mr. Ritesh Awasthi", fontsize=6.8, fontname="hebo", color=(30/255, 58/255, 138/255))
+    page.insert_text(fitz.Point(width - 195, footer_y + 30), "Reg: reg/041025/0177249 (Till 31/12/2030)", fontsize=6.5, fontname="helv", color=(71/255, 85/255, 105/255))
+    page.insert_text(fitz.Point(width - 195, footer_y + 43), "M/s Bhargava MEDICOS · Mob: +91 8090963660", fontsize=6.5, fontname="hebo", color=(100/255, 116/255, 139/255))
 
     # 10. QR code & Barcode at bottom
-    qr_img = generate_qr_code_image("https://bhargava-medicos.hospital/verify?dl=UP-KN-20B-2021-8872")
+    qr_img = generate_qr_code_image("https://bhargava-medicos.hospital/verify?cert=GBKA322662L&dl=UP78200002144")
     qr_tmp_path = os.path.join(assets_dir, 'temp_qr.png')
     qr_img.save(qr_tmp_path)
     page.insert_image(fitz.Rect(38, height - 76, 78, height - 36), filename=qr_tmp_path, keep_proportion=True)
     if os.path.exists(qr_tmp_path):
         os.remove(qr_tmp_path)
 
-    page.insert_text(fitz.Point(84, height - 60), "Scan QR to verify Drug License on UP Govt Portal", fontsize=6.5, fontname="hebo", color=(15/255, 23/255, 42/255))
-    page.insert_text(fitz.Point(84, height - 50), "Verification URL: fsda.up.gov.in/verify/UP-KN-2021-8872", fontsize=6, fontname="cour", color=(71/255, 85/255, 105/255))
-    page.insert_text(fitz.Point(84, height - 40), "Certificate Issue Token: 7309038872-KN-20B21B-NABH", fontsize=6, fontname="cour", color=(100/255, 116/255, 139/255))
+    page.insert_text(fitz.Point(84, height - 60), "Scan QR to verify Drug License Certificate GBKA322662L", fontsize=6.5, fontname="hebo", color=(15/255, 23/255, 42/255))
+    page.insert_text(fitz.Point(84, height - 50), "Verification: fsda.up.gov.in · License: UP78200002144 & UP78210002144", fontsize=6, fontname="cour", color=(71/255, 85/255, 105/255))
+    page.insert_text(fitz.Point(84, height - 40), "Pharmacist Reg: reg/041025/0177249 · Contact: +91 8090963660 / +91 8318329959", fontsize=6, fontname="cour", color=(100/255, 116/255, 139/255))
 
     # Bottom security barcode
-    bc_img = generate_barcode_image("UP-KN-2021-8872-8873")
+    bc_img = generate_barcode_image("UP78200002144-UP78210002144")
     bc_tmp_path = os.path.join(assets_dir, 'temp_bc.png')
     bc_img.save(bc_tmp_path)
     page.insert_image(fitz.Rect(width - 165, height - 74, width - 35, height - 42), filename=bc_tmp_path, keep_proportion=True)
     if os.path.exists(bc_tmp_path):
         os.remove(bc_tmp_path)
         
-    page.insert_text(fitz.Point(width - 160, height - 35), "* UP-KN-2021-8872-8873 *", fontsize=6, fontname="cour", color=(100/255, 116/255, 139/255))
+    page.insert_text(fitz.Point(width - 160, height - 35), "* UP78200002144-UP78210002144 *", fontsize=6, fontname="cour", color=(100/255, 116/255, 139/255))
 
     # Save output to both destination paths
     out1 = os.path.join(assets_dir, 'bhargava_medicos_drug_license.pdf')
