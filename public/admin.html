@@ -294,6 +294,92 @@
 
       </div>
 
+      <!-- PHARMACY FACILITY SHOWCASE (ALL 4 VERIFIED STORE PHOTOS) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-medical-navy/10 text-medical-royal flex items-center justify-center font-bold shrink-0">
+              <i data-lucide="store" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                <span>Pharmacy Facility & Physical Counter Infrastructure</span>
+                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+                  4 Verified Views
+                </span>
+              </h3>
+              <p class="text-[11px] text-slate-500">Live photographic verification of the hospital pharmacy counters, storage shelving, and clinical inventory</p>
+            </div>
+          </div>
+          <span class="text-[11px] text-slate-400 font-medium">Click any photo to enlarge</span>
+        </div>
+
+        <!-- 4-Image Responsive Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
+          
+          <!-- Image 1: Window / Storefront -->
+          <div class="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 cursor-pointer" onclick="openAdminLightbox(0)" title="Click to view full image">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/pharmacy_window.jpg" alt="Dispensing Counter Window" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+              Storefront
+            </span>
+            <div class="absolute bottom-2 left-2 right-2 text-white pointer-events-none">
+              <p class="text-xs font-bold leading-tight truncate">Service Counter Window</p>
+              <p class="text-[10px] text-white/70 truncate">24x7 Dispensing Station</p>
+            </div>
+          </div>
+
+          <!-- Image 2: Pharmacist Counter -->
+          <div class="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 cursor-pointer" onclick="openAdminLightbox(1)" title="Click to view full image">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/pharmacy_counter.jpg" alt="Pharmacist Counter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2 left-2 bg-emerald-600/90 backdrop-blur-md text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+              Staff Station
+            </span>
+            <div class="absolute bottom-2 left-2 right-2 text-white pointer-events-none">
+              <p class="text-xs font-bold leading-tight truncate">Pharmacist Counter</p>
+              <p class="text-[10px] text-white/70 truncate">Verification & Dispensing</p>
+            </div>
+          </div>
+
+          <!-- Image 3: Interior Shelves -->
+          <div class="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 cursor-pointer" onclick="openAdminLightbox(2)" title="Click to view full image">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/pharmacy_interior.jpg" alt="Medicine Shelves" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2 left-2 bg-blue-600/90 backdrop-blur-md text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+              Cold Chain
+            </span>
+            <div class="absolute bottom-2 left-2 right-2 text-white pointer-events-none">
+              <p class="text-xs font-bold leading-tight truncate">Full Stock Shelving</p>
+              <p class="text-[10px] text-white/70 truncate">LASA & Temperature Racks</p>
+            </div>
+          </div>
+
+          <!-- Image 4: Nutritional / Care Rack -->
+          <div class="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 cursor-pointer" onclick="openAdminLightbox(3)" title="Click to view full image">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="assets/pharmacy_shelf.jpg" alt="Nutritional Care Shelves" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2 left-2 bg-amber-600/90 backdrop-blur-md text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+              Nutrition
+            </span>
+            <div class="absolute bottom-2 left-2 right-2 text-white pointer-events-none">
+              <p class="text-xs font-bold leading-tight truncate">Clinical Care Rack</p>
+              <p class="text-[10px] text-white/70 truncate">Prohance, Syrups & Baby</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <!-- FINANCIAL SUMMARY KPI CARDS (RESPONSIVE GRID) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Total Medicines -->
@@ -603,11 +689,106 @@
   </div>
 
   <!-- ========================================== -->
+  <!-- MODAL: ADMIN PHARMACY PHOTO LIGHTBOX -->
+  <!-- ========================================== -->
+  <div id="adminLightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6" onclick="closeAdminLightbox(event)">
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <!-- Close button -->
+      <button onclick="closeAdminLightbox()" aria-label="Close Lightbox" class="self-end mb-2 text-white/80 hover:text-white px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-1.5 text-xs font-semibold border border-white/20 shadow-md">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Close</span>
+      </button>
+
+      <!-- Main Lightbox Image Frame -->
+      <div class="relative w-full max-h-[72vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black border border-white/15 shadow-2xl">
+        <img id="adminLightboxImg" src="assets/pharmacy_window.jpg" alt="Enlarged Pharmacy View" class="max-h-[72vh] w-auto max-w-full object-contain select-none">
+        
+        <!-- Lightbox Prev / Next -->
+        <button type="button" onclick="prevAdminLightbox()" aria-label="Previous Photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="nextAdminLightbox()" aria-label="Next Photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Lightbox Caption & Thumbnails -->
+      <div class="w-full mt-3 p-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-white">
+        <div class="text-center sm:text-left min-w-0">
+          <p id="adminLightboxCaption" class="font-serif font-bold text-sm sm:text-base text-white truncate">Customer Service Window & Medical Store</p>
+          <p id="adminLightboxSub" class="text-xs text-white/70 truncate">Storefront Counter · Open 24x7 Dispensing Window</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="adminLightboxIndex" class="text-xs font-mono font-bold text-medical-gold bg-black/40 px-2.5 py-1 rounded-lg border border-white/10">1 of 4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
   <!-- JAVASCRIPT: AUTH & EXCEL UPLOAD LOGIC -->
   <!-- ========================================== -->
   <script>
     let adminMedicines = [];
     let currentAuthToken = localStorage.getItem('bmtc_admin_token') || null;
+
+    // All 4 Real Pharmacy Facility Photos
+    const adminPhotos = [
+      {
+        src: 'assets/pharmacy_window.jpg',
+        title: 'Customer Service Window & Medical Store',
+        sub: 'Exterior view of the active patient service window and dispensing station'
+      },
+      {
+        src: 'assets/pharmacy_counter.jpg',
+        title: 'Pharmacist Counter & Dispensing Station',
+        sub: 'Hospital registered pharmacist station ensuring rigorous prescription verification and patient counseling'
+      },
+      {
+        src: 'assets/pharmacy_interior.jpg',
+        title: 'Comprehensive Medicine & Injections Storage',
+        sub: 'Systematic Look-Alike / Sound-Alike categorized storage racks with 24x7 temperature-controlled cold chain'
+      },
+      {
+        src: 'assets/pharmacy_shelf.jpg',
+        title: 'Nutritional, Baby Care & Healthcare Supplies',
+        sub: 'Organized display of Prohance medical nutrition, pediatric formulas, surgical antiseptics & essential care'
+      }
+    ];
+
+    let currentAdminPhotoIdx = 0;
+
+    function openAdminLightbox(idx) {
+      currentAdminPhotoIdx = idx;
+      const modal = document.getElementById('adminLightboxModal');
+      const img = document.getElementById('adminLightboxImg');
+      const caption = document.getElementById('adminLightboxCaption');
+      const sub = document.getElementById('adminLightboxSub');
+      const count = document.getElementById('adminLightboxIndex');
+      const p = adminPhotos[idx];
+
+      if (img) img.src = p.src;
+      if (caption) caption.textContent = p.title;
+      if (sub) sub.textContent = p.sub;
+      if (count) count.textContent = `${idx + 1} of ${adminPhotos.length}`;
+      if (modal) modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAdminLightbox(e) {
+      const modal = document.getElementById('adminLightboxModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function nextAdminLightbox() {
+      currentAdminPhotoIdx = (currentAdminPhotoIdx + 1) % adminPhotos.length;
+      openAdminLightbox(currentAdminPhotoIdx);
+    }
+
+    function prevAdminLightbox() {
+      currentAdminPhotoIdx = (currentAdminPhotoIdx - 1 + adminPhotos.length) % adminPhotos.length;
+      openAdminLightbox(currentAdminPhotoIdx);
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();

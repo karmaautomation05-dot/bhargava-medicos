@@ -176,29 +176,81 @@
   <!-- ========================================== -->
   <main class="max-w-[1400px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 space-y-4 sm:space-y-6">
 
-    <!-- 1. PATIENT ACTION HERO: DOWNLOAD WEEKLY REPORT & STORE DETAILS -->
+    <!-- 1. PATIENT ACTION HERO: 4-IMAGE PHARMACY GALLERY & STORE DETAILS -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
       
-      <!-- Store Image & Quick Details -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col justify-between">
-        <div class="relative h-44 sm:h-52 bg-slate-900 overflow-hidden group">
-          <img src="assets/pharmacy.png" alt="Bhargava MEDICOS Storefront & Counter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='assets/pharmacy_counter.jpg';">
-          <div class="absolute inset-0 bg-gradient-to-t from-medical-navy/95 via-transparent to-transparent"></div>
-          <div class="absolute bottom-3 left-4 right-4 text-white flex items-end justify-between">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-medical-gold font-bold">24x7 In-Hospital Medical Store</span>
-              <h3 class="text-sm sm:text-base font-serif font-bold">Bhargava MEDICOS Counter</h3>
+      <!-- 4-Image Pharmacy Facility Showcase & Staff Card -->
+      <div class="lg:col-span-5 xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col justify-between">
+        
+        <!-- Interactive 4-Image Pharmacy Carousel -->
+        <div class="relative bg-slate-950 overflow-hidden group select-none">
+          <!-- Main Display Image Container -->
+          <div class="relative h-56 sm:h-64 overflow-hidden cursor-pointer" onclick="openImageLightbox()" title="Click to view full photo">
+            <img id="galleryMainImg" src="assets/pharmacy_window.jpg" alt="Bhargava MEDICOS Pharmacy" class="w-full h-full object-cover transition-all duration-500 ease-out transform group-hover:scale-105" onerror="this.onerror=null; this.src='assets/pharmacy_counter.jpg';">
+            
+            <!-- Dark Overlay Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent pointer-events-none"></div>
+            
+            <!-- Top Facility Tag & Zoom Hint -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[11px] pointer-events-none">
+              <span class="inline-flex items-center gap-1.5 bg-emerald-500/95 backdrop-blur-md text-white font-bold px-2.5 py-1 rounded-full shadow-md">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span>24x7 Hospital Store</span>
+              </span>
+              <span class="inline-flex items-center gap-1 bg-black/60 backdrop-blur-md text-white/90 text-[10px] font-semibold px-2 py-1 rounded-full border border-white/20">
+                <i data-lucide="zoom-in" class="w-3 h-3 text-medical-gold"></i>
+                <span class="hidden sm:inline">Tap to enlarge</span>
+              </span>
             </div>
-            <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
-              Open 24x7
-            </span>
+
+            <!-- Bottom Caption & Active Counter -->
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between pointer-events-none">
+              <div class="min-w-0 pr-2">
+                <span id="galleryTag" class="text-[10px] uppercase tracking-wider text-medical-gold font-bold block truncate">1 / 4 · Storefront & Dispensing Window</span>
+                <h3 id="galleryTitle" class="text-white font-serif font-bold text-sm sm:text-base leading-snug truncate drop-shadow-md">Customer Service Window & Medical Store</h3>
+              </div>
+              <span id="galleryIndexBadge" class="bg-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border border-white/20 shrink-0">
+                1 of 4
+              </span>
+            </div>
+          </div>
+
+          <!-- Carousel Nav Buttons (Prev/Next) -->
+          <button type="button" onclick="prevGalleryImage(event)" aria-label="Previous Image" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition-all opacity-80 group-hover:opacity-100 shadow-md">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="nextGalleryImage(event)" aria-label="Next Image" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm border border-white/20 transition-all opacity-80 group-hover:opacity-100 shadow-md">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+
+          <!-- 4 Interactive Thumbnail Buttons -->
+          <div class="grid grid-cols-4 gap-1.5 p-2 bg-slate-900/90 border-t border-white/10">
+            <button type="button" onclick="selectGalleryImage(0)" id="thumbBtn0" class="gallery-thumb relative rounded-lg overflow-hidden border-2 border-medical-gold ring-2 ring-medical-gold/40 aspect-[4/3] transition-all opacity-100 scale-[1.02]">
+              <img src="assets/pharmacy_window.jpg" alt="Window Counter" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] text-white font-medium py-0.5 text-center truncate">Storefront</span>
+            </button>
+            <button type="button" onclick="selectGalleryImage(1)" id="thumbBtn1" class="gallery-thumb relative rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 aspect-[4/3] transition-all">
+              <img src="assets/pharmacy_counter.jpg" alt="Pharmacist Counter" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] text-white font-medium py-0.5 text-center truncate">Station</span>
+            </button>
+            <button type="button" onclick="selectGalleryImage(2)" id="thumbBtn2" class="gallery-thumb relative rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 aspect-[4/3] transition-all">
+              <img src="assets/pharmacy_interior.jpg" alt="Stock Shelves" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] text-white font-medium py-0.5 text-center truncate">Storage</span>
+            </button>
+            <button type="button" onclick="selectGalleryImage(3)" id="thumbBtn3" class="gallery-thumb relative rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 aspect-[4/3] transition-all">
+              <img src="assets/pharmacy_shelf.jpg" alt="Nutritional Care" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] text-white font-medium py-0.5 text-center truncate">Care Stock</span>
+            </button>
           </div>
         </div>
+
+        <!-- Store Details & Staff Contacts (No Phone Numbers in Header, Only Below Image) -->
         <div class="p-3.5 sm:p-4 space-y-2.5 text-xs text-slate-600">
           <div class="flex items-start gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-medical-royal shrink-0 mt-0.5"></i>
             <span class="leading-relaxed font-medium text-slate-700">133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur (UP) 208023</span>
           </div>
+
           <!-- Pharmacy Staff & Pharmacists Section -->
           <div class="space-y-2 pt-1 border-t border-slate-100">
             <!-- In-Charge Card -->
@@ -237,7 +289,7 @@
       </div>
 
       <!-- ONLY PATIENT ACTION: DOWNLOAD AVAILABLE MEDICINES -->
-      <div class="lg:col-span-8 bg-gradient-to-br from-blue-900 via-medical-navy to-[#051325] text-white rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-luxury relative overflow-hidden">
+      <div class="lg:col-span-7 xl:col-span-8 bg-gradient-to-br from-blue-900 via-medical-navy to-[#051325] text-white rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-luxury relative overflow-hidden">
         <div class="relative z-10 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
@@ -264,14 +316,6 @@
           <button onclick="window.print()" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-3.5 rounded-xl border border-white/20 transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm">
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>Print List</span>
-          </button>
-        </div>
-
-        <!-- Subtle glow -->
-        <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-      </div>
-            <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>Print Report</span>
           </button>
         </div>
 
@@ -557,6 +601,43 @@
   </div>
 
   <!-- ========================================== -->
+  <!-- MODAL: PHARMACY PHOTO LIGHTBOX (ALL 4 IMAGES) -->
+  <!-- ========================================== -->
+  <div id="imageLightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6" onclick="closeImageLightbox(event)">
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <!-- Close button -->
+      <button onclick="closeImageLightbox()" aria-label="Close Lightbox" class="self-end mb-2 text-white/80 hover:text-white px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-1.5 text-xs font-semibold border border-white/20 shadow-md">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Close</span>
+      </button>
+
+      <!-- Main Lightbox Image Frame -->
+      <div class="relative w-full max-h-[72vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black border border-white/15 shadow-2xl">
+        <img id="lightboxImg" src="assets/pharmacy_window.jpg" alt="Enlarged Pharmacy View" class="max-h-[72vh] w-auto max-w-full object-contain select-none">
+        
+        <!-- Lightbox Prev / Next -->
+        <button type="button" onclick="prevLightboxImage()" aria-label="Previous Photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="nextLightboxImage()" aria-label="Next Photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 transition-all shadow-lg hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Lightbox Caption & Thumbnails -->
+      <div class="w-full mt-3 p-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-white">
+        <div class="text-center sm:text-left min-w-0">
+          <p id="lightboxCaption" class="font-serif font-bold text-sm sm:text-base text-white truncate">Customer Service Window & Medical Store</p>
+          <p id="lightboxSub" class="text-xs text-white/70 truncate">Storefront Counter · Open 24x7 Dispensing Window</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lightboxIndex" class="text-xs font-mono font-bold text-medical-gold bg-black/40 px-2.5 py-1 rounded-lg border border-white/10">1 of 4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
   <!-- FOOTER -->
   <!-- ========================================== -->
   <footer class="bg-medical-navy text-white/70 text-xs py-6 border-t border-white/10 mt-8 sm:mt-10">
@@ -579,11 +660,136 @@
   <script>
     let patientMeds = [];
 
+    // All 4 Real Pharmacy Facility Photos
+    const pharmacyPhotos = [
+      {
+        src: 'assets/pharmacy_window.jpg',
+        title: 'Customer Service Window & Medical Store',
+        tag: '1 / 4 · Storefront & Dispensing Window',
+        sub: 'Exterior view of the active patient service counter window and medicine dispensing station'
+      },
+      {
+        src: 'assets/pharmacy_counter.jpg',
+        title: 'Pharmacist Counter & Dispensing Station',
+        tag: '2 / 4 · In-House Pharmacist Station',
+        sub: 'Hospital registered pharmacist station ensuring rigorous prescription verification and patient counseling'
+      },
+      {
+        src: 'assets/pharmacy_interior.jpg',
+        title: 'Comprehensive Medicine & Injections Storage',
+        tag: '3 / 4 · Full Cold-Chain & Storage Racks',
+        sub: 'Systematic Look-Alike / Sound-Alike categorized storage racks with 24x7 temperature-controlled cold chain'
+      },
+      {
+        src: 'assets/pharmacy_shelf.jpg',
+        title: 'Nutritional, Baby Care & Healthcare Supplies',
+        tag: '4 / 4 · Patient Care & Nutritional Shelves',
+        sub: 'Organized display of Prohance medical nutrition, pediatric formulas, surgical antiseptics & essential care'
+      }
+    ];
+
+    let currentPhotoIdx = 0;
+    let galleryInterval = null;
+
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       loadPharmacistInfo();
       loadPatientMedicines();
+      startGalleryTimer();
     });
+
+    // Gallery controller functions
+    function selectGalleryImage(idx) {
+      currentPhotoIdx = idx;
+      updateGalleryDisplay();
+      startGalleryTimer();
+    }
+
+    function nextGalleryImage(e) {
+      if (e) e.stopPropagation();
+      currentPhotoIdx = (currentPhotoIdx + 1) % pharmacyPhotos.length;
+      updateGalleryDisplay();
+      startGalleryTimer();
+    }
+
+    function prevGalleryImage(e) {
+      if (e) e.stopPropagation();
+      currentPhotoIdx = (currentPhotoIdx - 1 + pharmacyPhotos.length) % pharmacyPhotos.length;
+      updateGalleryDisplay();
+      startGalleryTimer();
+    }
+
+    function updateGalleryDisplay() {
+      const p = pharmacyPhotos[currentPhotoIdx];
+      const mainImg = document.getElementById('galleryMainImg');
+      const title = document.getElementById('galleryTitle');
+      const tag = document.getElementById('galleryTag');
+      const badge = document.getElementById('galleryIndexBadge');
+
+      if (mainImg) {
+        mainImg.style.opacity = '0.35';
+        setTimeout(() => {
+          mainImg.src = p.src;
+          mainImg.style.opacity = '1';
+        }, 120);
+      }
+      if (title) title.textContent = p.title;
+      if (tag) tag.textContent = p.tag;
+      if (badge) badge.textContent = `${currentPhotoIdx + 1} of ${pharmacyPhotos.length}`;
+
+      for (let i = 0; i < pharmacyPhotos.length; i++) {
+        const btn = document.getElementById(`thumbBtn${i}`);
+        if (btn) {
+          if (i === currentPhotoIdx) {
+            btn.className = "gallery-thumb relative rounded-lg overflow-hidden border-2 border-medical-gold ring-2 ring-medical-gold/40 aspect-[4/3] transition-all opacity-100 scale-[1.02]";
+          } else {
+            btn.className = "gallery-thumb relative rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 aspect-[4/3] transition-all";
+          }
+        }
+      }
+    }
+
+    function startGalleryTimer() {
+      if (galleryInterval) clearInterval(galleryInterval);
+      galleryInterval = setInterval(() => {
+        currentPhotoIdx = (currentPhotoIdx + 1) % pharmacyPhotos.length;
+        updateGalleryDisplay();
+      }, 5500);
+    }
+
+    // Lightbox modal functions
+    function openImageLightbox() {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      const sub = document.getElementById('lightboxSub');
+      const idx = document.getElementById('lightboxIndex');
+      const p = pharmacyPhotos[currentPhotoIdx];
+
+      if (img) img.src = p.src;
+      if (caption) caption.textContent = p.title;
+      if (sub) sub.textContent = p.sub;
+      if (idx) idx.textContent = `${currentPhotoIdx + 1} of ${pharmacyPhotos.length}`;
+      if (modal) modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeImageLightbox(e) {
+      const modal = document.getElementById('imageLightboxModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function nextLightboxImage() {
+      currentPhotoIdx = (currentPhotoIdx + 1) % pharmacyPhotos.length;
+      updateGalleryDisplay();
+      openImageLightbox();
+    }
+
+    function prevLightboxImage() {
+      currentPhotoIdx = (currentPhotoIdx - 1 + pharmacyPhotos.length) % pharmacyPhotos.length;
+      updateGalleryDisplay();
+      openImageLightbox();
+    }
 
     async function loadPharmacistInfo() {
       try {
