@@ -9,3 +9,5 @@ Thumbs.db
 weekly_excel/uploaded_*
 uploads/
 .vercel
+__pycache__/
+*.py[cod]

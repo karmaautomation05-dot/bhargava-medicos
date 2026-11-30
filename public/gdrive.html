@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Drive Cloud Backup Settings | Bhargava MEDICOS</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/hospital_store.png">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            medical: {
+              navy: '#0A2540',
+              royal: '#0052CC',
+              gold: '#D4AF37'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .gradient-header {
+      background: linear-gradient(135deg, #0A2540 0%, #003366 50%, #001F3F 100%);
+    }
+    .shadow-luxury {
+      box-shadow: 0 10px 30px -10px rgba(10, 37, 64, 0.25);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen flex flex-col antialiased selection:bg-medical-royal selection:text-white">
+
+  <!-- ========================================== -->
+  <!-- HEADER -->
+  <!-- ========================================== -->
+  <header class="gradient-header text-white border-b border-white/10 sticky top-0 z-40 shadow-luxury">
+    
+    <!-- Top Bar -->
+    <div class="bg-black/40 border-b border-white/10 py-1.5 px-3 sm:px-6 text-[11px] sm:text-xs font-medium text-white/70">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-2">
+          <span class="flex items-center gap-1.5 text-emerald-400 font-semibold shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span>Google Drive Automated Cloud Archive</span>
+          </span>
+          <span class="hidden sm:inline text-white/30">|</span>
+          <span class="hidden sm:inline text-white/60">Bhargava MEDICOS Pharmacy Secure Integration</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/admin" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-white/20 transition-colors flex items-center gap-1 shrink-0">
+            <i data-lucide="shield" class="w-3 h-3 text-medical-gold"></i>
+            <span>Pharmacy Admin</span>
+          </a>
+          <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-white/20 transition-colors flex items-center gap-1 shrink-0">
+            <i data-lucide="external-link" class="w-3 h-3 text-medical-gold"></i>
+            <span>Patient View</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-medical-gold shadow-md shrink-0">
+          <i data-lucide="cloud-cog" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-serif font-bold text-white flex items-center gap-2">
+            <span>Google Drive Storage Configuration</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-medical-gold/20 text-medical-gold border border-medical-gold/30">Direct Access</span>
+          </h1>
+          <p class="text-xs text-white/70 mt-0.5">Automated cloud backup destination for all hospital pharmacy PDF reports & stock spreadsheets</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ========================================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
+
+    <!-- PASSWORD UNLOCK MODAL (IF NOT LOGGED IN) -->
+    <div id="authPromptCard" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-lg p-5 sm:p-6 space-y-4">
+      <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="font-serif font-bold text-base text-slate-900">Administrator Authentication Required</h2>
+          <p class="text-xs text-slate-500">Please enter the pharmacy administrator password to manage Google Drive cloud settings.</p>
+        </div>
+      </div>
+      <form onsubmit="handleQuickAuth(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
+        <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password (medicos123)" required
+               class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+        <button type="submit" class="bg-medical-royal hover:bg-blue-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow transition-colors flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="key" class="w-3.5 h-3.5 text-medical-gold"></i>
+          <span>Unlock Settings</span>
+        </button>
+      </form>
+      <p id="authErrorMsg" class="text-xs font-semibold text-rose-600 hidden"></p>
+    </div>
+
+    <!-- MAIN SETTINGS PANEL -->
+    <div id="settingsPanel" class="space-y-6">
+
+      <!-- Live Connection Status Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="statusIconBg" class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">Cloud Storage Connection Status</h2>
+              <span id="statusBadge" class="bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full font-bold">Checking...</span>
+            </div>
+            <p id="statusDesc" class="text-xs text-slate-500 mt-0.5">Fetching saved webhook endpoint configuration from server...</p>
+          </div>
+        </div>
+        <button type="button" onclick="testConnection()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-4 py-2.5 rounded-xl border border-slate-200 transition-colors flex items-center gap-2 shrink-0 self-start sm:self-center shadow-xs">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+          <span>Test Connection Now</span>
+        </button>
+      </div>
+
+      <!-- Settings Configuration Form -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-slate-900">Webhook & Target Folder Settings</h3>
+            <p class="text-xs text-slate-500">Configure where pharmacy stock summaries are automatically uploaded upon upload.</p>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 hidden sm:inline">
+            Direct Cloud Storage
+          </span>
+        </div>
+
+        <form onsubmit="handleSaveSettings(event)" class="space-y-4">
+          <!-- Webhook URL -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+              <span>Google Apps Script Webhook URL (Required)</span>
+              <span class="text-[11px] text-slate-400 font-normal">Must end with <code class="font-mono bg-slate-100 px-1 py-0.5 rounded">/exec</code></span>
+            </label>
+            <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" required
+                   class="w-full text-xs font-mono px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+            <p class="text-[11px] text-slate-400 mt-1">Generated by deploying the 1-page script in your hospital Google Drive account with <i>"Who has access: Anyone"</i>.</p>
+          </div>
+
+          <!-- Folder Name & Folder ID Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Target Folder Name in Google Drive
+              </label>
+              <input type="text" id="folderNameInput" value="Bhargava_Medicos_Stock_Uploads" required
+                     class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+              <p class="text-[11px] text-slate-400 mt-1">Automatically created in your Drive root if it does not already exist.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Specific Folder ID (Optional)
+              </label>
+              <input type="text" id="folderIdInput" placeholder="Leave empty for auto-create"
+                     class="w-full text-xs font-mono px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-medical-royal">
+              <p class="text-[11px] text-slate-400 mt-1">Paste folder ID from Google Drive URL if you want a specific existing folder.</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons & Status -->
+          <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100">
+            <button type="submit" id="saveBtn" class="bg-medical-royal hover:bg-blue-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow transition-colors flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4 text-medical-gold"></i>
+              <span>Save Configuration</span>
+            </button>
+            <button type="button" onclick="testConnection()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-4 py-2.5 rounded-xl border border-slate-200 transition-colors flex items-center gap-2 shadow-xs">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+              <span>Test Connection</span>
+            </button>
+            <span id="actionResultMsg" class="text-xs font-semibold hidden"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2-Minute Setup Instructions & Copy Script Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold shrink-0">
+              <i data-lucide="file-code" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-base text-slate-900">How to Create Your Webhook URL (2 Minutes)</h3>
+              <p class="text-xs text-slate-500">Requires no API credentials or Google Cloud console setup.</p>
+            </div>
+          </div>
+          <button type="button" onclick="copyScriptCode()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5 transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-medical-royal"></i>
+            <span id="copyBtnText">Copy Apps Script Code</span>
+          </button>
+        </div>
+
+        <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 leading-relaxed">
+          <li>Visit <a href="https://script.google.com" target="_blank" class="text-blue-700 underline font-semibold">script.google.com</a> and click <b>New project</b>.</li>
+          <li>Delete any existing template text in the editor and paste the Google Apps Script code (using the button above).</li>
+          <li>Click the blue <b>Deploy</b> button (top right) &rarr; <b>New deployment</b>.</li>
+          <li>Click the gear ⚙️ icon next to "Select type" &rarr; select <b>Web app</b>.</li>
+          <li>Set:
+            <ul class="list-disc list-inside pl-4 mt-1 space-y-0.5 text-slate-600">
+              <li><b>Execute as:</b> <code class="font-mono bg-slate-100 px-1 rounded">Me (your Google account)</code></li>
+              <li><b>Who has access:</b> <code class="font-mono bg-slate-100 px-1 rounded font-bold text-emerald-800">Anyone</code> <i>(Crucial so uploads can be delivered)</i></li>
+            </ul>
+          </li>
+          <li>Click <b>Deploy</b>, authorize permissions with your Google account, and copy the resulting <b>Web app URL</b> (ending with <code class="font-mono bg-slate-100 px-1 rounded">/exec</code>).</li>
+          <li>Paste the URL into the box above and click <b>Save Configuration</b> &rarr; <b>Test Connection</b>!</li>
+        </ol>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER -->
+  <!-- ========================================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
+    <p>Bhargava MEDICOS Pharmacy · Automated Google Drive Cloud Backup Service · 133/30 E, O Block Kidwai Nagar, Kanpur</p>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- SCRIPT LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    let currentAuthToken = localStorage.getItem('bmtc_admin_token') || null;
+
+    // Full Google Apps Script code to copy
+    const appsScriptCode = `/**
+ * BHARGAVA MEDICOS - Google Drive Automatic Backup Webhook
+ */
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var filename = data.filename || ("Stock_Report_" + Utilities.formatDate(new Date(), "GMT+5:30", "yyyyMMdd_HHmmss") + ".pdf");
+    var mimeType = data.mimeType || "application/pdf";
+    var folderName = data.folderName || "Bhargava_Medicos_Stock_Uploads";
+    
+    // Find or create target folder in Google Drive
+    var folder;
+    if (data.folderId && data.folderId.trim() !== "") {
+      folder = DriveApp.getFolderById(data.folderId.trim());
+    } else {
+      var folders = DriveApp.getFoldersByName(folderName);
+      if (folders.hasNext()) {
+        folder = folders.next();
+      } else {
+        folder = DriveApp.createFolder(folderName);
+      }
+    }
+    
+    // Decode base64 and create file
+    var bytes = Utilities.base64Decode(data.fileData);
+    var blob = Utilities.newBlob(bytes, mimeType, filename);
+    var file = folder.createFile(blob);
+    
+    file.setDescription("Uploaded from Bhargava MEDICOS Pharmacy Portal on " + new Date().toLocaleString());
+    
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      success: true,
+      fileId: file.getId(),
+      fileUrl: file.getUrl(),
+      fileName: file.getName(),
+      folderName: folder.getName(),
+      message: "File successfully saved to Google Drive"
+    })).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      success: false,
+      error: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({
+    status: "online",
+    message: "Bhargava MEDICOS Google Drive Upload Service is operational."
+  })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function copyScriptCode() {
+      navigator.clipboard.writeText(appsScriptCode).then(() => {
+        const text = document.getElementById('copyBtnText');
+        text.textContent = 'Copied to Clipboard! ✅';
+        setTimeout(() => { text.textContent = 'Copy Apps Script Code'; }, 2500);
+      }).catch(err => {
+        alert('Failed to copy. Please open scripts/google_apps_script_drive_uploader.js directly.');
+      });
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/admin/drive-config', {
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+
+        if (res.status === 401) {
+          // Show auth prompt
+          document.getElementById('authPromptCard').classList.remove('hidden');
+          return;
+        }
+
+        const data = await res.json();
+        document.getElementById('authPromptCard').classList.add('hidden');
+
+        const badge = document.getElementById('statusBadge');
+        const iconBg = document.getElementById('statusIconBg');
+        const desc = document.getElementById('statusDesc');
+        const urlInput = document.getElementById('webhookUrlInput');
+        const folderInput = document.getElementById('folderNameInput');
+        const folderIdInput = document.getElementById('folderIdInput');
+
+        if (data.webhookUrl) urlInput.value = data.webhookUrl;
+        if (data.folderName) folderInput.value = data.folderName;
+        if (data.folderId) folderIdInput.value = data.folderId;
+
+        if (data.enabled) {
+          badge.className = 'bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-bold';
+          badge.textContent = 'Active & Connected';
+          iconBg.className = 'w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0';
+          desc.textContent = `Backups active: Files will automatically sync to folder "${data.folderName || 'Bhargava_Medicos_Stock_Uploads'}" in Google Drive.`;
+        } else {
+          badge.className = 'bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full font-bold';
+          badge.textContent = 'Not Configured';
+          iconBg.className = 'w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0';
+          desc.textContent = 'Paste your Google Apps Script Webhook URL below to activate automatic Drive backups.';
+        }
+      } catch (err) {
+        console.warn('Error loading drive config:', err);
+      }
+    }
+
+    async function handleQuickAuth(e) {
+      e.preventDefault();
+      const password = document.getElementById('adminPasswordInput').value.trim();
+      const errorMsg = document.getElementById('authErrorMsg');
+      errorMsg.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'admin', password })
+        });
+        const data = await res.json();
+        if (data.success && data.token) {
+          currentAuthToken = data.token;
+          localStorage.setItem('bmtc_admin_token', currentAuthToken);
+          document.getElementById('authPromptCard').classList.add('hidden');
+          loadConfig();
+        } else {
+          errorMsg.textContent = data.error || 'Invalid password. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Server error during login.';
+        errorMsg.classList.remove('hidden');
+      }
+    }
+
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      const webhookUrl = document.getElementById('webhookUrlInput').value.trim();
+      const folderName = document.getElementById('folderNameInput').value.trim();
+      const folderId = document.getElementById('folderIdInput').value.trim();
+      const msg = document.getElementById('actionResultMsg');
+
+      if (!webhookUrl || webhookUrl.includes('...')) {
+        msg.innerHTML = '❌ Please enter your full Web App URL without "...".';
+        msg.className = 'text-xs font-semibold text-rose-600';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      msg.textContent = 'Saving configuration...';
+      msg.className = 'text-xs font-semibold text-blue-600';
+      msg.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/admin/drive-config', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify({ webhookUrl, folderName, folderId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          msg.textContent = '✅ Settings saved successfully!';
+          msg.className = 'text-xs font-semibold text-emerald-600';
+          loadConfig();
+          setTimeout(() => msg.classList.add('hidden'), 3000);
+        } else {
+          msg.textContent = '❌ ' + (data.message || 'Failed to save settings.');
+          msg.className = 'text-xs font-semibold text-rose-600';
+        }
+      } catch (err) {
+        msg.textContent = '❌ Server connection error while saving.';
+        msg.className = 'text-xs font-semibold text-rose-600';
+      }
+    }
+
+    async function testConnection() {
+      const webhookUrl = document.getElementById('webhookUrlInput').value.trim();
+      const folderName = document.getElementById('folderNameInput').value.trim();
+      const folderId = document.getElementById('folderIdInput').value.trim();
+      const msg = document.getElementById('actionResultMsg');
+
+      if (!webhookUrl || webhookUrl.includes('...')) {
+        msg.innerHTML = '❌ Please paste your full deployed Google Apps Script URL (it should not contain "...").';
+        msg.className = 'text-xs font-semibold text-rose-600';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      msg.textContent = 'Testing connection with Google Drive...';
+      msg.className = 'text-xs font-semibold text-blue-600';
+      msg.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/admin/test-drive-connection', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentAuthToken}` 
+          },
+          body: JSON.stringify({ webhookUrl, folderName, folderId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          msg.innerHTML = `✅ Success! Test file created in Google Drive: <a href="${data.fileUrl}" target="_blank" class="underline font-bold text-emerald-700">Open File ↗</a>`;
+          msg.className = 'text-xs font-semibold text-emerald-600';
+          loadConfig();
+        } else {
+          msg.innerHTML = `❌ ${data.error || data.message || 'Connection failed'}`;
+          msg.className = 'text-xs font-semibold text-rose-600';
+        }
+      } catch (e) {
+        msg.innerHTML = '❌ Connection test failed: ' + e.message;
+        msg.className = 'text-xs font-semibold text-rose-600';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      loadConfig();
+    });
+  </script>
+</body>
+</html>

@@ -135,71 +135,78 @@
     <!-- Top Admin Header -->
     <header class="gradient-header text-white border-b border-white/10 sticky top-0 z-40 shadow-luxury">
       
-      <!-- Top Admin Status Strip (Responsive) -->
-      <div class="bg-black/35 border-b border-white/5 py-1.5 px-3 sm:px-6 text-[11px] sm:text-xs font-medium text-white/70">
-        <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 sm:gap-2">
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              NABH Accredited · Pharmacy Administration Active
+      <!-- Top Admin Status Strip (Responsive & Anti-Overlap) -->
+      <div class="bg-black/40 border-b border-white/10 py-1.5 px-3 sm:px-6 text-[11px] sm:text-xs font-medium text-white/70">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-1.5 sm:gap-2">
+          
+          <!-- Left: Accreditation & Location -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold shrink-0">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span>NABH Accredited · Administration Active</span>
             </span>
-            <span class="hidden md:inline text-white/30">|</span>
-            <span class="hidden md:flex items-center gap-1 text-white/60">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-medical-gold"></i>
-              133/30 E, O Block Sabji Mandi, Kidwai Nagar, Kanpur (UP)
+            <span class="hidden lg:inline text-white/30">|</span>
+            <span class="hidden lg:flex items-center gap-1 text-white/60">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-medical-gold shrink-0"></i>
+              <span>Kidwai Nagar, Kanpur (UP)</span>
             </span>
           </div>
-          <div class="flex flex-wrap items-center justify-between sm:justify-end w-full sm:w-auto gap-2.5 sm:gap-4 text-white/80">
-            <div class="flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medical-gold"></i>
-              <span class="text-white/60">Staff:</span>
-              <span id="adminUserDisplay" class="font-bold text-white text-[11px] sm:text-xs">Pharmacy Staff</span>
+
+          <!-- Right: Staff Badge & Navigation Buttons -->
+          <div class="flex flex-wrap items-center justify-between md:justify-end w-full md:w-auto gap-2.5 sm:gap-4 text-white/80">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-medical-gold shrink-0"></i>
+              <span class="text-white/60 shrink-0">Staff:</span>
+              <span id="adminUserDisplay" class="font-bold text-white text-[11px] sm:text-xs truncate max-w-[200px]" title="Pharmacy Staff Admin">Pharmacy Staff Admin</span>
             </div>
-            <div class="flex items-center gap-2">
-              <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2 py-0.5 rounded-lg border border-white/20 transition-colors flex items-center gap-1">
-                <i data-lucide="external-link" class="w-3 h-3 text-medical-gold"></i>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-white/20 transition-colors flex items-center gap-1 shrink-0">
+                <i data-lucide="external-link" class="w-3 h-3 text-medical-gold shrink-0"></i>
                 <span>Patient View</span>
               </a>
-              <button onclick="handleLogout()" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 text-[11px] font-semibold px-2 py-0.5 rounded-lg border border-red-500/30 transition-colors flex items-center gap-1">
-                <i data-lucide="log-out" class="w-3 h-3"></i>
+              <button onclick="handleLogout()" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-red-500/30 transition-colors flex items-center gap-1 shrink-0">
+                <i data-lucide="log-out" class="w-3 h-3 shrink-0"></i>
                 <span>Logout</span>
               </button>
             </div>
           </div>
+
         </div>
       </div>
 
-      <!-- Main Admin Header Bar -->
-      <div class="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
+      <!-- Main Admin Header Bar (Fully Responsive & Anti-Overlap on all screens) -->
+      <div class="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 sm:gap-4">
         
         <!-- Brand & Zoomed Logo -->
-        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
-          <div class="h-12 sm:h-16 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-white/25 shrink-0 overflow-hidden">
-            <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-10 sm:max-h-13 object-contain transform hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='assets/hospital_store.png';">
-          </div>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <h1 class="text-lg sm:text-2xl md:text-3xl font-serif font-bold tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
-                Bhargava <span class="text-medical-gold">MEDICOS</span>
-              </h1>
-              
-              <!-- Highly Visible & Professional NABH Accredited Badge -->
-              <div class="inline-flex items-center gap-1.5 bg-white text-emerald-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-md border border-emerald-400/60 shrink-0">
-                <img src="assets/nabh-logo.png" alt="NABH Accreditation Logo" class="h-3.5 sm:h-4.5 w-auto object-contain" onerror="this.style.display='none'">
-                <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-emerald-900 uppercase">NABH</span>
-              </div>
-              <span class="bg-red-500/25 text-red-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-500/30">
-                Staff Admin
-              </span>
+        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 w-full xl:w-auto justify-between xl:justify-start">
+          <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <div class="h-12 sm:h-16 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-white/25 shrink-0 overflow-hidden">
+              <img src="assets/logo.png" alt="Bhargava MEDICOS Logo" class="h-full w-auto max-h-10 sm:max-h-13 object-contain transform hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='assets/hospital_store.png';">
             </div>
-            <p class="text-[10px] sm:text-xs text-white/80 font-medium truncate sm:whitespace-normal mt-0.5">
-              Bhargava Medical & Trauma Centre Pharmacy · Stock & Pricing Portal
-            </p>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h1 class="text-lg sm:text-2xl md:text-3xl font-serif font-bold tracking-tight text-white flex items-center gap-1.5">
+                  <span>Bhargava</span> <span class="text-medical-gold">MEDICOS</span>
+                </h1>
+                
+                <!-- Highly Visible & Professional NABH Accredited Badge -->
+                <div class="inline-flex items-center gap-1.5 bg-white text-emerald-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-md border border-emerald-400/60 shrink-0">
+                  <img src="assets/nabh-logo.png" alt="NABH Accreditation Logo" class="h-3.5 sm:h-4.5 w-auto object-contain" onerror="this.style.display='none'">
+                  <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-emerald-900 uppercase">NABH</span>
+                </div>
+                <span class="bg-red-500/25 text-red-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-500/30 shrink-0">
+                  Staff Admin
+                </span>
+              </div>
+              <p class="text-[10px] sm:text-xs text-white/80 font-medium leading-tight mt-0.5">
+                Bhargava Medical & Trauma Centre Pharmacy · Stock & Pricing Portal
+              </p>
+            </div>
           </div>
         </div>
 
         <!-- Credentials: In-Charge, Pharmacists & Drug License with Professional Integrated "View PDF" -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 w-full lg:w-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 w-full xl:w-auto">
           <!-- Pharmacy In-Charge & Pharmacist Badge -->
           <div class="bg-white/10 hover:bg-white/15 transition-all border border-white/15 backdrop-blur-md rounded-xl p-2.5 sm:px-3 sm:py-2 flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-lg bg-medical-gold/20 border border-medical-gold/40 flex items-center justify-center text-medical-gold shrink-0">
@@ -265,17 +272,18 @@
         <!-- Dropzone -->
         <div id="adminDropzone" 
              class="border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all">
-          <input type="file" id="adminExcelInput" accept=".xlsx, .xls, .csv" class="hidden">
+          <input type="file" id="adminExcelInput" accept=".xlsx, .xls, .csv, .pdf" class="hidden">
           <div class="flex flex-col items-center justify-center gap-2.5">
             <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-sm">
-              <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+              <i data-lucide="file-up" class="w-7 h-7"></i>
             </div>
             <div>
               <p class="text-base font-bold text-slate-800">
-                Click to Browse or Drag & Drop Pharmacy Spreadsheet (.xlsx / .xls)
+                Click to Browse or Drag & Drop Pharmacy Spreadsheet or PDF (.xlsx, .xls, .pdf)
               </p>
               <p class="text-xs text-slate-500 mt-1">
-                Reads 5 Columns: <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Manufacture Name</code>, 
+                Supports Excel Sheets & PDF Stock Summaries. Automatically extracts: 
+                <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Manufacture Name</code>, 
                 <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Brand Name</code>, 
                 <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">Generic Drug Name</code>, 
                 <code class="bg-white px-1.5 py-0.5 rounded border text-slate-700 font-semibold">PTR (Hospital)</code>, 
@@ -285,7 +293,7 @@
             <button type="button" onclick="document.getElementById('adminExcelInput').click()" 
                     class="bg-medical-royal hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow transition-colors flex items-center gap-1.5 mt-1">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Select Excel File (.xlsx)</span>
+              <span>Select Excel or PDF File</span>
             </button>
           </div>
         </div>
@@ -293,7 +301,7 @@
         <!-- Status Notification -->
         <div id="uploadResultBanner" class="hidden items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900">
           <div class="flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i>
             <span id="uploadResultText">Successfully synced pharmacy inventory!</span>
           </div>
         </div>
@@ -310,9 +318,6 @@
             <div>
               <h3 class="font-serif font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                 <span>Pharmacy Facility & Physical Counter Infrastructure</span>
-                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
-                  4 Verified Views
-                </span>
               </h3>
               <p class="text-[11px] text-slate-500">Live photographic verification of the hospital pharmacy counters, storage shelving, and clinical inventory</p>
             </div>
@@ -444,6 +449,10 @@
             <button onclick="downloadAdminExcel()" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
               <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
               <span>Export Stock Excel</span>
+            </button>
+            <button onclick="confirmClearInventory()" class="bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm" title="Clear all stock entries for fresh testing">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-500"></i>
+              <span>Clear Stock</span>
             </button>
           </div>
         </div>
@@ -852,7 +861,9 @@
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('adminDashboard').classList.remove('hidden');
       if (document.getElementById('adminUserDisplay')) {
-        document.getElementById('adminUserDisplay').textContent = userName || 'Staff Admin';
+        const cleanName = (userName && userName.length > 25) ? 'Pharmacy Staff Admin' : (userName || 'Pharmacy Staff Admin');
+        document.getElementById('adminUserDisplay').textContent = cleanName;
+        document.getElementById('adminUserDisplay').title = userName || cleanName;
       }
       loadAdminPharmacistInfo();
       lucide.createIcons();
@@ -950,7 +961,7 @@
               <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
                 <i data-lucide="file-spreadsheet" class="w-10 h-10 text-slate-300"></i>
                 <p class="font-bold text-sm text-slate-700">No Pharmacy Inventory Uploaded Yet</p>
-                <p class="text-xs text-slate-400 max-w-sm">Upload your Excel spreadsheet (.xlsx / .xls) above. The medicines will be parsed and displayed in exact sequential order in both Admin and Patient portals.</p>
+                <p class="text-xs text-slate-400 max-w-sm">Upload your Excel spreadsheet (.xlsx / .xls) or PDF stock summary (.pdf) above. The medicines will be parsed and displayed in exact sequential order in both Admin and Patient portals.</p>
               </div>
             </td>
           </tr>
@@ -1061,8 +1072,15 @@
           renderAdminTable();
           updateAdminKPIs();
 
-          banner.className = 'flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
-          bannerText.textContent = `✅ Successfully uploaded ${file.name} (${data.count} medicines synced in proper order with patient view)`;
+          banner.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900';
+          let driveHtml = '';
+          if (data.drive && data.drive.success && data.drive.fileUrl) {
+            driveHtml = `<a href="${data.drive.fileUrl}" target="_blank" class="inline-flex items-center gap-1 font-bold text-blue-700 hover:text-blue-900 bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-xs"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>View on Google Drive</span></a>`;
+          } else if (data.drive && data.drive.configured === false) {
+            driveHtml = `<span class="text-slate-500 text-[11px]">(Stored locally in weekly_excel/)</span>`;
+          }
+          bannerText.innerHTML = `<div class="flex flex-wrap items-center gap-2"><span>${data.message ? '✅ ' + data.message : `✅ Successfully uploaded <b>${file.name}</b> (${data.count} medicines synced)`}</span>${driveHtml}</div>`;
+          lucide.createIcons();
         } else {
           banner.className = 'flex items-center justify-between p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900';
           bannerText.textContent = `❌ Upload failed: ${data.error}`;
@@ -1075,6 +1093,32 @@
 
     function downloadAdminExcel() {
       window.location.href = `/api/admin/export-excel?token=${currentAuthToken}`;
+    }
+
+    async function confirmClearInventory() {
+      if (!confirm('Are you sure you want to clear all medicine entries for testing? You can upload your PDF or Excel file right away to repopulate.')) {
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin/clear-inventory', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${currentAuthToken}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+          adminMedicines = [];
+          renderAdminTable();
+          updateAdminKPIs();
+          const banner = document.getElementById('uploadResultBanner');
+          const bannerText = document.getElementById('uploadResultText');
+          banner.className = 'flex items-center justify-between p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900';
+          bannerText.textContent = '🧹 All medicine entries have been cleared. Ready for your test PDF upload!';
+          banner.classList.remove('hidden');
+          lucide.createIcons();
+        }
+      } catch (err) {
+        alert('Server error while clearing inventory.');
+      }
     }
 
     function openCertificateModal() {

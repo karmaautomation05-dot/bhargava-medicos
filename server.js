@@ -5,6 +5,9 @@ const XLSX = require('xlsx');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const os = require('os');
+const { spawnSync } = require('child_process');
+const driveService = require('./drive-service');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -319,20 +322,144 @@ function parseExcelData(buffer, originalName = 'uploaded_sheet.xlsx') {
     });
   }
 
-  return parsed;
+  return deduplicateMedicines(parsed);
 }
 
-// Initial Sync from backend weekly_excel folder if exists
+// Normalized unique key for completely duplicate entry (must match brand name, manufacturer, and exact rates)
+function getMedicineKey(m) {
+  if (!m) return '';
+  const brand = String(m.brand || m.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const mfr = String(m.manufacturer || 'standard').trim().toLowerCase().replace(/\s+/g, ' ');
+  const ptr = (parseFloat(m.ptr !== undefined ? m.ptr : m.cost) || 0).toFixed(2);
+  const ptc = (parseFloat(m.ptc !== undefined ? m.ptc : m.sell) || 0).toFixed(2);
+  return `${brand}:::${mfr}:::${ptr}:::${ptc}`;
+}
+
+// Deduplicate medicines within a parsed list (merge only completely duplicate entries with identical name and rates)
+function deduplicateMedicines(items) {
+  if (!Array.isArray(items)) return [];
+  const map = new Map();
+
+  items.forEach(item => {
+    const key = getMedicineKey(item);
+    if (!key) return;
+
+    if (!map.has(key)) {
+      map.set(key, { ...item });
+    } else {
+      const existing = map.get(key);
+      // Accumulate stock quantity
+      const existingQty = parseFloat(existing.qty) || 0;
+      const incomingQty = parseFloat(item.qty) || 0;
+      existing.qty = Math.round((existingQty + incomingQty) * 100) / 100;
+
+      // Preserve generic name if existing was empty
+      if ((!existing.generic || existing.generic === '-') && item.generic && item.generic !== '-') {
+        existing.generic = item.generic;
+        existing.category = item.generic;
+      }
+    }
+  });
+
+  const result = Array.from(map.values());
+  result.forEach((m, idx) => {
+    m.sno = idx + 1;
+    m.id = `MED-${idx + 1}`;
+  });
+  return result;
+}
+
+// Reconcile Inventory:
+// 1. Keep only medicines present in the latest uploaded file (remove entries not in latest file)
+// 2. Add new medicines found in the latest file
+// 3. Deduplicate multiple entries inside the latest file
+function reconcileInventory(previousMeds, latestMeds) {
+  const dedupedIncoming = deduplicateMedicines(latestMeds);
+
+  const prevMap = new Map();
+  (previousMeds || []).forEach(m => {
+    const key = getMedicineKey(m);
+    if (key) prevMap.set(key, m);
+  });
+
+  let addedCount = 0;
+  let updatedCount = 0;
+
+  const finalMeds = dedupedIncoming.map((m, idx) => {
+    const key = getMedicineKey(m);
+    if (!prevMap.has(key)) {
+      addedCount++;
+    } else {
+      updatedCount++;
+    }
+    return {
+      ...m,
+      sno: idx + 1,
+      id: `MED-${idx + 1}`
+    };
+  });
+
+  // Calculate removed medicines (in previous inventory but NOT in latest uploaded document)
+  const incomingKeys = new Set(dedupedIncoming.map(m => getMedicineKey(m)));
+  let removedCount = 0;
+  prevMap.forEach((val, key) => {
+    if (!incomingKeys.has(key)) {
+      removedCount++;
+    }
+  });
+
+  return {
+    medicines: finalMeds,
+    stats: {
+      total: finalMeds.length,
+      added: addedCount,
+      updated: updatedCount,
+      removed: removedCount,
+      rawCount: latestMeds.length,
+      duplicatesMerged: latestMeds.length - dedupedIncoming.length
+    }
+  };
+}
+
+// Function to Parse PDF Stock Summary Table into 5 Required Columns
+function parsePdfData(buffer, originalName = 'uploaded_stock.pdf') {
+  const tmpPath = path.join(os.tmpdir(), `upload_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.pdf`);
+  try {
+    fs.writeFileSync(tmpPath, buffer);
+    const scriptPath = path.join(__dirname, 'scripts', 'parse_pdf.py');
+    const res = spawnSync('python', [scriptPath, tmpPath], { encoding: 'utf8', maxBuffer: 15 * 1024 * 1024 });
+    if (res.error) throw res.error;
+    if (res.status !== 0) throw new Error(res.stderr || 'Python PDF extraction failed');
+    const parsed = JSON.parse(res.stdout);
+    return parsed.medicines || [];
+  } catch (err) {
+    console.error('PDF parsing error:', err.message);
+    return [];
+  } finally {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch (e) {}
+  }
+}
+
+// Initial Sync from backend weekly_excel folder if exists (only if inventory.json is missing)
 function syncFromWeeklyExcelFolder() {
   try {
+    const existingInv = readJson(INVENTORY_FILE, null);
+    if (existingInv && Array.isArray(existingInv.medicines)) {
+      return; // Respect current inventory state (including cleared inventory)
+    }
+
     const files = fs.readdirSync(BACKEND_EXCEL_DIR)
-      .filter(f => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.csv'))
+      .filter(f => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.csv') || f.endsWith('.pdf'))
       .map(f => ({ name: f, path: path.join(BACKEND_EXCEL_DIR, f), mtime: fs.statSync(path.join(BACKEND_EXCEL_DIR, f)).mtime }))
       .sort((a, b) => b.mtime - a.mtime);
 
     if (files.length > 0) {
       const buf = fs.readFileSync(files[0].path);
-      const meds = parseExcelData(buf, files[0].name);
+      const isPdf = files[0].name.toLowerCase().endsWith('.pdf');
+      const rawMeds = isPdf ? parsePdfData(buf, files[0].name) : parseExcelData(buf, files[0].name);
+      const meds = deduplicateMedicines(rawMeds);
       if (meds.length > 0) {
         writeJson(INVENTORY_FILE, {
           sourceFile: files[0].name,
@@ -357,7 +484,7 @@ app.post('/api/login', (req, res) => {
   const authConfig = readJson(AUTH_FILE, { 
     username: 'admin', 
     password: 'medicos123',
-    displayName: 'Pharmacy Staff Admin (Moni Sahu / Mohd Kalim Siddique / Ritesh Kumar Awasthi)' 
+    displayName: 'Pharmacy Staff Admin' 
   });
 
   const validUsers = [
@@ -412,7 +539,7 @@ app.get('/api/check-auth', (req, res) => {
   if (verified || token === activeSessionToken) {
     const authConfig = readJson(AUTH_FILE, { 
       username: 'admin',
-      displayName: 'Pharmacy Staff Admin (Moni Sahu / Mohd Kalim Siddique / Ritesh Kumar Awasthi)' 
+      displayName: 'Pharmacy Staff Admin' 
     });
     return res.json({ 
       success: true, 
@@ -518,22 +645,42 @@ app.get('/api/admin/inventory', requireAuth, (req, res) => {
   });
 });
 
-// POST: Pharmacy Admin Uploads Pharmacy Inventory Excel Sheet
-app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req, res) => {
+// POST: Pharmacy Admin Uploads Pharmacy Inventory Sheet or PDF
+app.post(['/api/upload-excel', '/api/upload-inventory', '/api/upload-file', '/api/upload-pdf'], requireAuth, uploadExcel.single('excelFile'), async (req, res) => {
   try {
     if (!req.file) {
-      return res.status(400).json({ success: false, error: 'No Excel file provided.' });
+      return res.status(400).json({ success: false, error: 'No Excel or PDF file provided.' });
     }
 
-    const parsedMedicines = parseExcelData(req.file.buffer, req.file.originalname);
-    if (parsedMedicines.length === 0) {
-      return res.status(400).json({ success: false, error: 'Could not extract valid medicine records. Ensure columns include Brand/Medicine Name and Prices.' });
+    const isPdf = req.file.originalname.toLowerCase().endsWith('.pdf') || req.file.mimetype === 'application/pdf';
+    let parsedMedicines = [];
+
+    if (isPdf) {
+      parsedMedicines = parsePdfData(req.file.buffer, req.file.originalname);
+    } else {
+      parsedMedicines = parseExcelData(req.file.buffer, req.file.originalname);
     }
+
+    if (parsedMedicines.length === 0) {
+      return res.status(400).json({
+        success: false,
+        error: isPdf
+          ? `Could not extract valid medicine records from ${req.file.originalname}. Ensure the PDF contains a readable stock summary table with medicine names and prices.`
+          : 'Could not extract valid medicine records. Ensure columns include Brand/Medicine Name and Prices.'
+      });
+    }
+
+    // Reconcile with current inventory:
+    // 1. Remove medicines not in the latest uploaded file
+    // 2. Add new medicines from the latest uploaded file
+    // 3. Deduplicate and merge multi-batch entries inside the latest file
+    const currentInv = readJson(INVENTORY_FILE, { medicines: [] });
+    const { medicines: reconciledMeds, stats } = reconcileInventory(currentInv.medicines || [], parsedMedicines);
 
     const payload = {
       sourceFile: req.file.originalname,
       lastUpdated: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-      medicines: parsedMedicines
+      medicines: reconciledMeds
     };
 
     // Save to inventory file
@@ -549,17 +696,104 @@ app.post('/api/upload-excel', requireAuth, uploadExcel.single('excelFile'), (req
       console.warn('Backup save warning:', e.message);
     }
 
+    // Attempt automatic backup to Google Drive if configured
+    let driveResult = null;
+    try {
+      driveResult = await driveService.uploadToGoogleDrive(
+        req.file.buffer,
+        req.file.originalname,
+        req.file.mimetype || (isPdf ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      );
+    } catch (driveErr) {
+      console.warn('Drive backup notice:', driveErr.message);
+      driveResult = { success: false, error: driveErr.message };
+    }
+
+    let syncDetails = [];
+    if (stats.added > 0) syncDetails.push(`${stats.added} new added`);
+    if (stats.removed > 0) syncDetails.push(`${stats.removed} removed from previous stock`);
+    if (stats.duplicatesMerged > 0) syncDetails.push(`${stats.duplicatesMerged} duplicate batches merged`);
+    const detailsStr = syncDetails.length > 0 ? ` (${syncDetails.join(', ')})` : '';
+
     res.json({
       success: true,
-      message: `Successfully uploaded ${req.file.originalname} (${parsedMedicines.length} medicines synced).`,
+      message: `Successfully synchronized inventory from ${req.file.originalname}: ${stats.total} medicines active${detailsStr}.`,
       filename: req.file.originalname,
-      count: parsedMedicines.length,
-      medicines: parsedMedicines
+      count: stats.total,
+      stats: stats,
+      medicines: reconciledMeds,
+      drive: driveResult
     });
   } catch (err) {
-    console.error('Excel upload error:', err);
-    res.status(500).json({ success: false, error: 'Failed to process Excel file: ' + err.message });
+    console.error('File upload error:', err);
+    res.status(500).json({ success: false, error: 'Failed to process file: ' + err.message });
   }
+});
+
+// GET: Admin Fetch Google Drive Configuration Status
+app.get('/api/admin/drive-config', requireAuth, (req, res) => {
+  const config = driveService.getDriveConfig();
+  res.json({
+    success: true,
+    enabled: Boolean(config.webhookUrl && config.webhookUrl.trim() !== ''),
+    webhookUrl: config.webhookUrl || '',
+    folderName: config.folderName || 'Bhargava_Medicos_Stock_Uploads',
+    folderId: config.folderId || ''
+  });
+});
+
+// POST: Admin Save Google Drive Configuration
+app.post('/api/admin/drive-config', requireAuth, (req, res) => {
+  const { webhookUrl, folderName, folderId } = req.body;
+  const current = driveService.getDriveConfig();
+  const updated = {
+    ...current,
+    webhookUrl: webhookUrl !== undefined ? String(webhookUrl).trim() : current.webhookUrl,
+    folderName: folderName !== undefined ? String(folderName).trim() : current.folderName,
+    folderId: folderId !== undefined ? String(folderId).trim() : current.folderId
+  };
+  const saved = driveService.saveDriveConfig(updated);
+  res.json({
+    success: saved,
+    message: saved ? 'Google Drive configuration saved successfully.' : 'Failed to save configuration.',
+    enabled: Boolean(updated.webhookUrl && updated.webhookUrl.trim() !== ''),
+    folderName: updated.folderName
+  });
+});
+
+// POST: Admin Test Google Drive Connection
+app.post('/api/admin/test-drive-connection', requireAuth, async (req, res) => {
+  const { webhookUrl, folderName, folderId } = req.body || {};
+  let customConfig = null;
+  if (webhookUrl && webhookUrl.trim()) {
+    customConfig = {
+      enabled: true,
+      webhookUrl: webhookUrl.trim(),
+      folderName: (folderName || 'Bhargava_Medicos_Stock_Uploads').trim(),
+      folderId: (folderId || '').trim()
+    };
+    // Auto-save the provided settings
+    driveService.saveDriveConfig(customConfig);
+  }
+  const testBuffer = Buffer.from('Bhargava MEDICOS Pharmacy Portal - Drive Connection Test\nTimestamp: ' + new Date().toISOString(), 'utf8');
+  const result = await driveService.uploadToGoogleDrive(testBuffer, 'Connection_Test.txt', 'text/plain', customConfig);
+  res.json(result);
+});
+
+// POST: Admin Clears All Inventory Entries (for testing or fresh stock upload)
+app.post('/api/admin/clear-inventory', requireAuth, (req, res) => {
+  const emptyPayload = {
+    sourceFile: null,
+    lastUpdated: null,
+    medicines: []
+  };
+  writeJson(INVENTORY_FILE, emptyPayload);
+  res.json({
+    success: true,
+    message: 'All inventory entries have been cleared successfully. Ready for clean test upload.',
+    count: 0,
+    medicines: []
+  });
 });
 
 // GET: Admin Export Stock Sheet
@@ -644,6 +878,10 @@ app.get('/api/download-license', (req, res) => {
 // Page Routes
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+app.get('/gdrive', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'gdrive.html'));
 });
 
 // Start Server (only when run directly with `node server.js`, not when required by Vercel serverless)
