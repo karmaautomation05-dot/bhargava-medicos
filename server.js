@@ -46,10 +46,10 @@ const SESSION_SECRET = process.env.SESSION_SECRET || 'bmtc_bhargava_medicos_auth
 let activeSessionToken = null;
 let inMemoryInventory = null;
 
-function createSessionToken(username) {
+function createSessionToken(username, role = 'admin') {
   const issuedAt = Date.now();
   const expiresAt = issuedAt + (14 * 24 * 60 * 60 * 1000); // 14 days valid
-  const payload = Buffer.from(JSON.stringify({ u: username, iat: issuedAt, exp: expiresAt })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({ u: username, r: role, iat: issuedAt, exp: expiresAt })).toString('base64url');
   const signature = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `${payload}.${signature}`;
 }
@@ -119,10 +119,25 @@ function requireAuth(req, res, next) {
   }
   const verified = verifySessionToken(token);
   if (verified || token === activeSessionToken) {
-    req.user = verified || { u: 'admin' };
+    req.user = verified || { u: 'admin', r: 'admin' };
+    if (!req.user.r) req.user.r = 'admin';
     return next();
   }
   return res.status(401).json({ success: false, error: 'Unauthorized or expired session. Please login again.' });
+}
+
+// Super Admin Middleware (Restricts Drive config & Clear Stock exclusively to superadmin)
+function requireSuperAdmin(req, res, next) {
+  requireAuth(req, res, () => {
+    const role = (req.user && (req.user.r || req.user.role)) || 'admin';
+    if (role !== 'superadmin') {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden. Super Admin privileges required for this action.'
+      });
+    }
+    return next();
+  });
 }
 
 // Function to Parse Excel Buffer or File with 5 Required Columns:
@@ -475,7 +490,7 @@ function syncFromWeeklyExcelFolder() {
 syncFromWeeklyExcelFolder();
 
 // -------------------------------------------------------------
-// AUTHENTICATION ROUTES (SINGLE USER LOGIN)
+// AUTHENTICATION ROUTES (ADMIN & SUPERADMIN LOGIN)
 // -------------------------------------------------------------
 
 app.post('/api/login', (req, res) => {
@@ -487,6 +502,25 @@ app.post('/api/login', (req, res) => {
     displayName: 'Pharmacy Staff Admin' 
   });
 
+  // 1. Check Super Admin Credentials (superadmin / karma123)
+  const superAdminUser = String(authConfig.superAdminUsername || 'superadmin').trim().toLowerCase();
+  const superAdminPass = String(authConfig.superAdminPassword || 'karma123').trim();
+
+  if (inputUser === superAdminUser && inputPass === superAdminPass) {
+    const token = createSessionToken('superadmin', 'superadmin');
+    activeSessionToken = token;
+    return res.json({
+      success: true,
+      token: token,
+      user: {
+        username: 'superadmin',
+        role: 'superadmin',
+        displayName: 'Super Admin'
+      }
+    });
+  }
+
+  // 2. Check Standard Pharmacy Staff Admin Credentials
   const validUsers = [
     String(authConfig.username || 'admin').trim().toLowerCase(),
     'admin',
@@ -506,14 +540,15 @@ app.post('/api/login', (req, res) => {
 
   if (validUsers.includes(inputUser) && validPasswords.includes(inputPass)) {
     // Generate stateless signed session token
-    const token = createSessionToken(inputUser);
+    const token = createSessionToken(inputUser, 'admin');
     activeSessionToken = token;
     return res.json({
       success: true,
       token: token,
       user: {
         username: inputUser,
-        displayName: authConfig.displayName || 'Pharmacy Administrator'
+        role: 'admin',
+        displayName: authConfig.displayName || 'Pharmacy Staff Admin'
       }
     });
   }
@@ -541,10 +576,12 @@ app.get('/api/check-auth', (req, res) => {
       username: 'admin',
       displayName: 'Pharmacy Staff Admin' 
     });
+    const role = (verified && verified.r) || 'admin';
     return res.json({ 
       success: true, 
-      username: (verified && verified.u) || authConfig.username, 
-      displayName: authConfig.displayName || 'Pharmacy Administrator' 
+      username: (verified && verified.u) || authConfig.username,
+      role: role,
+      displayName: role === 'superadmin' ? 'Super Admin' : (authConfig.displayName || 'Pharmacy Staff Admin')
     });
   }
   return res.json({ success: false });
@@ -730,8 +767,8 @@ app.post(['/api/upload-excel', '/api/upload-inventory', '/api/upload-file', '/ap
   }
 });
 
-// GET: Admin Fetch Google Drive Configuration Status
-app.get('/api/admin/drive-config', requireAuth, (req, res) => {
+// GET: Super Admin Fetch Google Drive Configuration Status
+app.get('/api/admin/drive-config', requireSuperAdmin, (req, res) => {
   const config = driveService.getDriveConfig();
   res.json({
     success: true,
@@ -742,8 +779,8 @@ app.get('/api/admin/drive-config', requireAuth, (req, res) => {
   });
 });
 
-// POST: Admin Save Google Drive Configuration
-app.post('/api/admin/drive-config', requireAuth, (req, res) => {
+// POST: Super Admin Save Google Drive Configuration
+app.post('/api/admin/drive-config', requireSuperAdmin, (req, res) => {
   const { webhookUrl, folderName, folderId } = req.body;
   const current = driveService.getDriveConfig();
   const updated = {
@@ -761,8 +798,8 @@ app.post('/api/admin/drive-config', requireAuth, (req, res) => {
   });
 });
 
-// POST: Admin Test Google Drive Connection
-app.post('/api/admin/test-drive-connection', requireAuth, async (req, res) => {
+// POST: Super Admin Test Google Drive Connection
+app.post('/api/admin/test-drive-connection', requireSuperAdmin, async (req, res) => {
   const { webhookUrl, folderName, folderId } = req.body || {};
   let customConfig = null;
   if (webhookUrl && webhookUrl.trim()) {
@@ -780,8 +817,8 @@ app.post('/api/admin/test-drive-connection', requireAuth, async (req, res) => {
   res.json(result);
 });
 
-// POST: Admin Clears All Inventory Entries (for testing or fresh stock upload)
-app.post('/api/admin/clear-inventory', requireAuth, (req, res) => {
+// POST: Super Admin Clears All Inventory Entries (for testing or fresh stock upload)
+app.post('/api/admin/clear-inventory', requireSuperAdmin, (req, res) => {
   const emptyPayload = {
     sourceFile: null,
     lastUpdated: null,
@@ -878,10 +915,6 @@ app.get('/api/download-license', (req, res) => {
 // Page Routes
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
-});
-
-app.get('/gdrive', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'gdrive.html'));
 });
 
 // Start Server (only when run directly with `node server.js`, not when required by Vercel serverless)
