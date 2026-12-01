@@ -109,7 +109,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Pharmacy Staff User ID</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="usernameInput" required placeholder="Enter Staff User ID" 
+            <input type="text" id="usernameInput" name="username" autocomplete="username" required placeholder="Enter Staff User ID" 
                    class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
           </div>
         </div>
@@ -118,7 +118,7 @@
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1 tracking-wider">Password</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="password" id="passwordInput" required placeholder="Enter Password" 
+            <input type="password" id="passwordInput" name="password" autocomplete="current-password" required placeholder="Enter Password" 
                    class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-medical-royal">
           </div>
         </div>
@@ -578,7 +578,7 @@
               <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
               <span>Export Stock Excel</span>
             </button>
-            <button id="clearStockBtn" onclick="confirmClearInventory()" class="hidden bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm" title="Super Admin Only: Clear all stock entries">
+            <button id="clearStockBtn" onclick="confirmClearInventory()" class="bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm" title="Clear all stock entries for fresh upload">
               <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-500"></i>
               <span>Clear Stock</span>
             </button>
@@ -986,10 +986,8 @@
       currentAuthToken = null;
       currentUserRole = 'admin';
       const superPanel = document.getElementById('superAdminPanel');
-      const clearBtn = document.getElementById('clearStockBtn');
       const urlInput = document.getElementById('driveWebhookUrlInput');
       if (superPanel) superPanel.classList.add('hidden');
-      if (clearBtn) clearBtn.classList.add('hidden');
       if (urlInput) urlInput.value = '';
     }
 
@@ -1018,14 +1016,11 @@
       }
 
       const superPanel = document.getElementById('superAdminPanel');
-      const clearBtn = document.getElementById('clearStockBtn');
       if (isSuperAdmin) {
         if (superPanel) superPanel.classList.remove('hidden');
-        if (clearBtn) clearBtn.classList.remove('hidden');
         loadDriveConfig();
       } else {
         if (superPanel) superPanel.classList.add('hidden');
-        if (clearBtn) clearBtn.classList.add('hidden');
       }
 
       loadAdminPharmacistInfo();
@@ -1261,10 +1256,6 @@
     }
 
     async function confirmClearInventory() {
-      if (currentUserRole !== 'superadmin') {
-        alert('Forbidden: Only Super Admin can clear inventory.');
-        return;
-      }
       if (!confirm('Are you sure you want to clear all medicine entries for testing? You can upload your PDF or Excel file right away to repopulate.')) {
         return;
       }

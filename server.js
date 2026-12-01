@@ -817,8 +817,8 @@ app.post('/api/admin/test-drive-connection', requireSuperAdmin, async (req, res)
   res.json(result);
 });
 
-// POST: Super Admin Clears All Inventory Entries (for testing or fresh stock upload)
-app.post('/api/admin/clear-inventory', requireSuperAdmin, (req, res) => {
+// POST: Admin & Super Admin Clears All Inventory Entries (for fresh stock upload)
+app.post('/api/admin/clear-inventory', requireAuth, (req, res) => {
   const emptyPayload = {
     sourceFile: null,
     lastUpdated: null,
